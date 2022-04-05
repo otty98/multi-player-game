@@ -9,5 +9,8 @@
         <module name="Robot_Worlds" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Robot_Worlds" target="11" />
+    </bytecodeTargetLevel>
   </component>
 </project>
