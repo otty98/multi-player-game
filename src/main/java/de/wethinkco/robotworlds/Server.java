@@ -68,9 +68,6 @@ public class Server
 
                         System.out.println("Total Connected customer :" + Server.customers.size());
                         System.out.println("Details :");
-                        for (Client cust : Server.customers) {
-                            System.out.println(cust.getName());
-                        }
                     }
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -103,13 +100,20 @@ class ClientHandler extends Thread
     {
         String received;
         String toreturn;
+        try {
+            dos.writeUTF("Welcome to Robot Worlds!");
+            dos.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
         while (true)
         {
             try {
 
                 // Ask user what he wants
-                dos.writeUTF("What do you want?[Date | Time]..\n"+
-                        "Type Exit to terminate connection.");
+
+                dos.writeUTF("Enter a command: ");
 
                 // receive the answer from client
                 received = dis.readUTF();

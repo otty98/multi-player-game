@@ -8,14 +8,12 @@ import java.util.Scanner;
 // de.wethinkco.robotworlds.Client class
 public class Client
 {
-    static String name;
     public static void main(String[] args) throws IOException
     {
         try
         {
             Scanner scn = new Scanner(System.in);
-            System.out.println("name: ");
-            name = scn.nextLine();
+
             // getting localhost ip
             InetAddress ip = InetAddress.getByName("localhost");
 
@@ -25,7 +23,7 @@ public class Client
             // obtaining input and out streams
             DataInputStream dis = new DataInputStream(s.getInputStream());
             DataOutputStream dos = new DataOutputStream(s.getOutputStream());
-
+            System.out.println(dis.readUTF());
             // the following loop performs the exchange of
             // information between client and client handler
             while (true)
@@ -57,8 +55,6 @@ public class Client
             e.printStackTrace();
         }
     }
-
-    public String getName(){
-        return name;
-    }
 }
+
+
