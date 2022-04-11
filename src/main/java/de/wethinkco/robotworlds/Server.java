@@ -10,6 +10,7 @@ import java.net.*;
 // de.wethinkco.robotworlds.Server class
 public class Server
 {
+    //a
     static List<Client> customers = new LinkedList<Client>();
     public static void main(String[] args) throws IOException
     {
