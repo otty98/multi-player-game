@@ -2,6 +2,8 @@ package de.wethinkco.robotworlds;// Java implementation of de.wethinkco.robotwor
 // It contains two classes : de.wethinkco.robotworlds.Server and de.wethinkco.robotworlds.ClientHandler
 // Save file as de.wethinkco.robotworlds.Server.java
 
+import com.google.gson.Gson;
+
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -16,7 +18,7 @@ public class Server
     {
         // server is listening on port 5056
 
-        ServerSocket ss = new ServerSocket(5056);
+        ServerSocket ss = new ServerSocket(1744);
         Thread commandListenerThread = new Thread(new CommandListener());
         commandListenerThread.start();
 
@@ -117,11 +119,9 @@ class ClientHandler extends Thread
                 dos.writeUTF("Enter a command: ");
 
                 // receive the answer from client
-                received = dis.readUTF();
-                List<String> splitRecv = Arrays.asList(received.split(" "));
-                splitRecv.stream().map(String::toLowerCase);
-                System.out.println(splitRecv);
-                if(splitRecv.get(0).equalsIgnoreCase("exit"))
+                received = dis.readUTF().toLowerCase();
+                String rcvToSend = received;
+                if(received.equals("exit"))
                 {
                     System.out.println("de.wethinkco.robotworlds.Client " + this.s + " sends exit...");
                     System.out.println("Closing this connection.");
@@ -135,23 +135,22 @@ class ClientHandler extends Thread
 
                 // write on output stream based on the
                 // answer from the client
-                if (splitRecv.size() == 2) {
-                    switch (splitRecv.get(0)) {
+                switch (received) {
 
-                        case "forward":
-                            toreturn = "moved forward " + splitRecv.get(1);
-                            dos.writeUTF(toreturn);
-                            break;
+                    case "forward":
+                        toreturn = "moved forward";
+                        dos.writeUTF(toreturn);
+                        break;
 
-                        case "back":
-                            toreturn = "moved backward " + splitRecv.get(1);
-                            dos.writeUTF(toreturn);
-                            break;
+                    case "back":
+                        toreturn = "moved backward";
+                        dos.writeUTF(toreturn);
+                        break;
 
-                        default:
-                            dos.writeUTF("Invalid input");
-                            break;
-                    }
+                    default:
+                        JSONResponse jsonResponse = new Gson().fromJson(rcvToSend, JSONResponse.class);
+                        dos.writeUTF(jsonResponse.toString());
+                        break;
                 }
             } catch (IOException e) {
                 e.printStackTrace();
@@ -171,3 +170,18 @@ class ClientHandler extends Thread
     }
 }
 
+
+class JSONResponse{
+    private String robot = "HAL";
+    private List<User> user;
+
+    public JSONResponse(List<User> user){
+        this.user = user;
+    }
+
+    @Override
+    public String toString(){
+        return robot + " moved " + user.get(0).getName() + " " + user.get(0).getAge() + " steps";
+    }
+
+}

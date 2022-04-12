@@ -5,6 +5,9 @@ import com.google.gson.Gson;
 
 import java.io.*;
 import java.net.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 // de.wethinkco.robotworlds.Client class
@@ -20,7 +23,7 @@ public class Client
             InetAddress ip = InetAddress.getByName("localhost");
 
             // establish the connection with server port 5056
-            Socket s = new Socket("10.200.109.209", 5056);
+            Socket s = new Socket("192.168.232.131", 1744);
 
             // obtaining input and out streams
             DataInputStream dis = new DataInputStream(s.getInputStream());
@@ -28,15 +31,20 @@ public class Client
             System.out.println(dis.readUTF());
             // the following loop performs the exchange of
             // information between client and client handler
+            Gson gson = new Gson();
 
-            String serializedTest = new Gson().toJson(new test("Pranav", 21));
-            System.out.println(serializedTest);
+//            String serializedTest = new Gson().toJson(new test("Pranav", 21));
+
+
+
 
             while (true)
             {
                 System.out.println(dis.readUTF());
                 String tosend = scn.nextLine();
-                dos.writeUTF(tosend);
+                User user = new User(tosend, 21);
+                String jsonReq = gson.toJson(new JSONRequest(List.of(user)));
+                dos.writeUTF(jsonReq);
 
                 // If client sends exit,close this connection
                 // and then break from the while loop
@@ -63,12 +71,30 @@ public class Client
     }
 }
 
-class test{
-    public String name;
-    public int age;
+class User{
+    private String name;
+    private int age;
 
-    public test(String name, int age) {
+    public User(String name, int age) {
         this.name = name;
         this.age = age;
+    }
+
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+}
+
+class JSONRequest{
+    private String robot = "HAL";
+    private List<User> user;
+
+    public JSONRequest(List<User> user){
+        this.user = user;
     }
 }
