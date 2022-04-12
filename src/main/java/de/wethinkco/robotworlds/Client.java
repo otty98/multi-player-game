@@ -1,6 +1,8 @@
 package de.wethinkco.robotworlds;// Java implementation for a client
 // Save file as de.wethinkco.robotworlds.Client.java
 
+import com.google.gson.Gson;
+
 import java.io.*;
 import java.net.*;
 import java.util.Scanner;
@@ -26,6 +28,10 @@ public class Client
             System.out.println(dis.readUTF());
             // the following loop performs the exchange of
             // information between client and client handler
+
+            String serializedTest = new Gson().toJson(new test("Pranav", 21));
+            System.out.println(serializedTest);
+
             while (true)
             {
                 System.out.println(dis.readUTF());
