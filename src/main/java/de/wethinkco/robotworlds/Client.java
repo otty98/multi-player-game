@@ -18,7 +18,7 @@ public class Client
             InetAddress ip = InetAddress.getByName("localhost");
 
             // establish the connection with server port 5056
-            Socket s = new Socket(ip, 5056);
+            Socket s = new Socket("10.200.109.209", 5056);
 
             // obtaining input and out streams
             DataInputStream dis = new DataInputStream(s.getInputStream());
@@ -34,7 +34,7 @@ public class Client
 
                 // If client sends exit,close this connection
                 // and then break from the while loop
-                if(tosend.equals("Exit"))
+                if(tosend.equalsIgnoreCase("exit"))
                 {
                     System.out.println("Closing this connection : " + s);
                     s.close();
@@ -57,4 +57,12 @@ public class Client
     }
 }
 
+class test{
+    public String name;
+    public int age;
 
+    public test(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+}

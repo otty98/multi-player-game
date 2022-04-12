@@ -15,6 +15,7 @@ public class Server
     public static void main(String[] args) throws IOException
     {
         // server is listening on port 5056
+
         ServerSocket ss = new ServerSocket(5056);
         Thread commandListenerThread = new Thread(new CommandListener());
         commandListenerThread.start();
@@ -117,8 +118,10 @@ class ClientHandler extends Thread
 
                 // receive the answer from client
                 received = dis.readUTF();
-
-                if(received.equals("Exit"))
+                List<String> splitRecv = Arrays.asList(received.split(" "));
+                splitRecv.stream().map(String::toLowerCase);
+                System.out.println(splitRecv);
+                if(splitRecv.get(0).equalsIgnoreCase("exit"))
                 {
                     System.out.println("de.wethinkco.robotworlds.Client " + this.s + " sends exit...");
                     System.out.println("Closing this connection.");
@@ -132,24 +135,27 @@ class ClientHandler extends Thread
 
                 // write on output stream based on the
                 // answer from the client
-                switch (received) {
+                if (splitRecv.size() == 2) {
+                    switch (splitRecv.get(0)) {
 
-                    case "Date" :
-                        toreturn = fordate.format(date);
-                        dos.writeUTF(toreturn);
-                        break;
+                        case "forward":
+                            toreturn = "moved forward " + splitRecv.get(1);
+                            dos.writeUTF(toreturn);
+                            break;
 
-                    case "Time" :
-                        toreturn = fortime.format(date);
-                        dos.writeUTF(toreturn);
-                        break;
+                        case "back":
+                            toreturn = "moved backward " + splitRecv.get(1);
+                            dos.writeUTF(toreturn);
+                            break;
 
-                    default:
-                        dos.writeUTF("Invalid input");
-                        break;
+                        default:
+                            dos.writeUTF("Invalid input");
+                            break;
+                    }
                 }
             } catch (IOException e) {
                 e.printStackTrace();
+                break;
             }
         }
 
