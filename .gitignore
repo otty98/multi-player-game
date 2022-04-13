@@ -83,7 +83,7 @@ crashlytics.properties
 crashlytics-build.properties
 fabric.properties
 
-# Editor-based Rest de.wethinkco.robotworlds.Client
+# Editor-based Rest RobotClient
 .idea/httpRequests
 
 # Android studio 3.1+ serialized cache file
