@@ -1,4 +1,4 @@
-package za.co.wethinkcode.robotsworld.helpers;
+package de.wethinkco.robotworlds.protocol.helpers;
 
 import org.codehaus.jackson.map.ObjectMapper;
 import za.co.wethinkcode.robotsworld.protocol.RequestMessage;
