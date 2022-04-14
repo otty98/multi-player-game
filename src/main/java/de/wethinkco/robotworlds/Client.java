@@ -99,4 +99,7 @@ class JSONRequest{
     }
 }
 
-
+class checkRequest{
+    // This will check what request needs to be made based on the commands that the user enters.
+    // Variable inside of the while loop above will be of checkRequest type.
+}
