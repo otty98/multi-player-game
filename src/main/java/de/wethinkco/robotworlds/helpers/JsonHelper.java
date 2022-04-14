@@ -1,0 +1,30 @@
+package de.wethinkco.robotworlds.helpers;
+
+import com.google.gson.Gson;
+import za.co.wethinkcode.robotsworld.protocol.RequestMessage;
+import za.co.wethinkcode.robotsworld.protocol.ResponseMessage;
+
+
+public class JsonHelper {
+    private final Gson mapper = new Gson();
+
+    public String RequestMessageToJson(RequestMessage message){
+        return mapper.toJson(message);
+    }
+
+    //https://mkyong.com/java/how-to-convert-java-object-to-from-json-jackson/
+    public RequestMessage JsonToRequestMessage(String json){
+        RequestMessage message = mapper.fromJson(json, RequestMessage.class);
+        return message;
+    }
+
+    public String ResponseMessageToJson(ResponseMessage message){
+        return mapper.toJson(message);
+    }
+
+    //https://mkyong.com/java/how-to-convert-java-object-to-from-json-jackson/
+    public ResponseMessage JsonToResponseMessage(String json){
+        ResponseMessage message = mapper.fromJson(json, ResponseMessage.class);
+        return message;
+    }
+}
