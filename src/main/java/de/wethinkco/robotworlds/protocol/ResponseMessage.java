@@ -6,7 +6,6 @@ import java.util.Map;
 public class ResponseMessage {
 
     public ResponseMessage(){
-
     }
 
     public ResponseMessage(String result, Map<String, Object> data ){

@@ -3,6 +3,8 @@ package de.wethinkco.robotworlds;// Java implementation of de.wethinkco.robotwor
 // Save file as de.wethinkco.robotworlds.Server.java
 
 import com.google.gson.Gson;
+import de.wethinkco.robotworlds.protocol.RequestMessage;
+import de.wethinkco.robotworlds.protocol.helpers.JsonHelper;
 
 import java.io.*;
 import java.text.*;
@@ -88,6 +90,7 @@ class ClientHandler extends Thread
     final DataInputStream dis;
     final DataOutputStream dos;
     final Socket s;
+    final JsonHelper jsonHelper;
 
 
     // Constructor
@@ -96,6 +99,7 @@ class ClientHandler extends Thread
         this.s = s;
         this.dis = dis;
         this.dos = dos;
+        jsonHelper = new JsonHelper();
     }
 
     @Override
@@ -110,6 +114,8 @@ class ClientHandler extends Thread
             e.printStackTrace();
         }
 
+
+
         while (true)
         {
             try {
@@ -119,7 +125,8 @@ class ClientHandler extends Thread
                 dos.writeUTF("Enter a command: ");
 
                 // receive the answer from client
-                received = dis.readUTF().toLowerCase();
+                received = dis.readUTF();
+                RequestMessage receivedRequest = jsonHelper.JsonToRequestMessage(received);
                 String rcvToSend = received;
                 if(received.equals("exit"))
                 {
