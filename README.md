@@ -1,8 +1,8 @@
 # Robot Worlds 21cpt03
 
 # Welcome to our Robot Worlds!
-## Robot worlds is a text-based multiplayer game that puts players against each other to fight their robots to the death!
-### Who will reign victorious? There is only one way to find out...
+Robot worlds is a text-based multiplayer game that puts players against each other to fight their robots to the death!
+Who will reign victorious? There is only one way to find out...
 
 ## To run the Client.java using Maven:
 
