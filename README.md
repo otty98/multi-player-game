@@ -1,5 +1,38 @@
 # Robot Worlds 21cpt03
 
+# Welcome to our Robot Worlds!
+## Robot worlds is a text-based multiplayer game that puts players against each other to fight their robots to the death!
+### Who will reign victorious? There is only one way to find out...
+
+## To run the Client.java using Maven:
+
+1. (TODO: Change to allow the user edit a json/cfg file that allows them to change the ip that is needed to connect.)
+2. Open the robot worlds folder in the terminal.
+3. mvn compile
+4. mvn exec:java -Dexec.mainClass="de.wethinkco.robotworlds.Client"
+
+## To run the Server.java using Maven:
+
+1. Follow the steps above.
+2. For step 4, do:
+   - mvn exec:java -Dexec.mainClass="de.wethinkco.robotworlds.Server"
+
+
+## Usable robot types
+
+There are currently 5 robot types in our Robot Worlds game.
+Each robot type has different fire ranges, and each attack deals a different amount of damage depending on which class/make you are playing.
+
+Here are the different robot makes, their attack range, how many shots they have available to them, and how much damage each shot does.
+
+| Makes/Classes | Range | Shots | Damage |
+|:-------------:|:-----:|:-----:|:------:|
+|    **Spy**    |   1   |   5   |    1   |
+|   **Runner**  |   2   |   4   |    2   |
+|  **Assault**  |   3   |   3   |    3   |
+|   **Heavy**   |   4   |   2   |    4   |
+|   **Sniper**  |   5   |   1   |    5   |
+
 
 
 ## Getting started
