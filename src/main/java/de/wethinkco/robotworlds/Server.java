@@ -3,7 +3,7 @@ package de.wethinkco.robotworlds;// Java implementation of de.wethinkco.robotwor
 // Save file as de.wethinkco.robotworlds.Server.java
 
 import com.google.gson.Gson;
-import de.wethinkco.robotworlds.protocol.RequestMessage;
+import de.wethinkco.robotworlds.protocol.requests.RequestMessage;
 import de.wethinkco.robotworlds.protocol.helpers.JsonHelper;
 
 import java.io.*;

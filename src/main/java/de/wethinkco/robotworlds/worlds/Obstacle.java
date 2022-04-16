@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds;
+package de.wethinkco.robotworlds.worlds;
 
 
 public class Obstacle

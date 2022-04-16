@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.worlds;
 
 import java.util.List;
 
@@ -47,5 +47,9 @@ public class Robot {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public void look(){
+
     }
 }
