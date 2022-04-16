@@ -1,8 +1,8 @@
 package de.wethinkco.robotworlds.helpers;
 
 import com.google.gson.Gson;
-import de.wethinkco.robotworlds.protocol.RequestMessage;
-import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.requests.RequestMessage;
+import de.wethinkco.robotworlds.protocol.responses.ResponseMessage;
 
 
 public class JsonHelper {
