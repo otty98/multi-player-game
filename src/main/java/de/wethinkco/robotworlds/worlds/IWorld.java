@@ -1,19 +1,17 @@
 package de.wethinkco.robotworlds.worlds;
 
-import de.wethinkco.robotworlds.Obstacle;
 import de.wethinkco.robotworlds.Position;
+
+import java.util.ArrayList;
 import java.util.List;
 
 
 public interface IWorld
 {
+
+    List<Robot> connectedRobots = new ArrayList<>();
+
     Position CENTRE = new Position(0,0);
-
-
-    void updateDirection(boolean turnRight);
-
-
-    Position getPosition();
 
 
     boolean isNewPositionAllowed(Position position);
@@ -26,5 +24,10 @@ public interface IWorld
 
 
     void showObstacles();
+
+    void addRobot(Robot newRobot);
+
+    void generateObstacles();
+
 }
 
