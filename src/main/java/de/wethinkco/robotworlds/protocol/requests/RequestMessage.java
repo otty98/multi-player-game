@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.requests;
 
 import java.util.ArrayList;
 import java.util.List;

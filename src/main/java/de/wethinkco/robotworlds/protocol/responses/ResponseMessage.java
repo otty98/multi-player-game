@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.responses;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,4 +1,6 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.responses;
+
+import de.wethinkco.robotworlds.worlds.Robot;
 
 import java.util.Map;
 
