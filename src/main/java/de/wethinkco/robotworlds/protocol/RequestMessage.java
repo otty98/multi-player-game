@@ -37,4 +37,11 @@ public class RequestMessage {
     public void setArguments(List<Object> arguments) {
         this.arguments = arguments;
     }
+
+    public RequestMessage requestHandler(String request){
+        String[] splitCommands = request.split(" ");
+
+        return null;
+    }
+
 }
