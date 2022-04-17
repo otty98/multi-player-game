@@ -2,6 +2,7 @@ package de.wethinkco.robotworlds;// Java implementation for a client
 // Save file as de.wethinkco.robotworlds.Client.java
 
 import com.google.gson.Gson;
+import de.wethinkco.robotworlds.protocol.requests.*;
 
 import java.io.*;
 import java.net.*;
@@ -68,6 +69,60 @@ public class Client
         }catch(Exception e){
             e.printStackTrace();
         }
+    }
+
+    public static RequestMessage createRequest(String robot, String request){
+        String[] splitCommands = request.split(" ");
+        String command = splitCommands[0];
+
+        List<Object> args = new ArrayList<>();
+
+        if (splitCommands.length > 1) {
+            args = getArgs(splitCommands);
+        }
+
+        switch (command) {
+            case "turn":
+                return new TurnRequestMessage(robot, args);
+            case "forward":
+                return new ForwardRequestMessage(robot, args);
+            case "back":
+                return new BackRequestMessage(robot, args);
+            case "fire":
+                return new FireRequestMessage(robot);
+            case "look":
+                return new LookRequestMessage(robot);
+            case "reload":
+                return new ReloadRequestMessage(robot);
+            case "repair":
+                return new RepairRequestMessage(robot);
+            default:
+                System.out.println("Invalid command.");
+        }
+
+        return null;
+    }
+
+
+    public static List<Object> getArgs(String[] splitCommand) {
+
+        List<Object> args = new ArrayList<>();
+        Object arg;
+
+        for (int i = 1; i <= splitCommand.length-1; i++) {
+            try {
+                arg = Integer.parseInt(splitCommand[i]);
+            } catch (NumberFormatException e) {
+                arg = splitCommand[i];
+            }
+            args.add(arg);
+        }
+
+        return args;
+    }
+
+    public static boolean checkIfMovementArgs(List<Object> args) {
+        return args.size() > 0;
     }
 }
 

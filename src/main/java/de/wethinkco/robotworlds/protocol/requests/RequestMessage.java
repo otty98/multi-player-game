@@ -38,10 +38,6 @@ public class RequestMessage {
         this.arguments = arguments;
     }
 
-    public RequestMessage requestHandler(String request){
-        String[] splitCommands = request.split(" ");
 
-        return null;
-    }
 
 }
