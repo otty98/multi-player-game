@@ -2,8 +2,10 @@ package de.wethinkco.robotworlds;// Java implementation for a client
 // Save file as de.wethinkco.robotworlds.Client.java
 
 import com.google.gson.Gson;
+import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.requests.*;
 
+import javax.print.attribute.standard.ReferenceUriSchemesSupported;
 import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
@@ -14,6 +16,8 @@ import java.util.Scanner;
 // de.wethinkco.robotworlds.Client class
 public class Client
 {
+    String robot;
+
     public static void main(String[] args) throws IOException
     {
         try
@@ -24,7 +28,7 @@ public class Client
             InetAddress ip = InetAddress.getByName("localhost");
 
             // establish the connection with server port 5056
-            Socket s = new Socket("192.168.232.131", 1744);
+            Socket s = new Socket(ip, 1744);
 
             // obtaining input and out streams
             DataInputStream dis = new DataInputStream(s.getInputStream());
@@ -33,7 +37,7 @@ public class Client
             // the following loop performs the exchange of
             // information between client and client handler
             Gson gson = new Gson();
-
+            JsonHelper jsonHelper = new JsonHelper();
 //            String serializedTest = new Gson().toJson(new test("Pranav", 21));
 
 
@@ -43,8 +47,8 @@ public class Client
             {
                 System.out.println(dis.readUTF());
                 String tosend = scn.nextLine();
-                User user = new User(tosend, 21);
-                String jsonReq = gson.toJson(new JSONRequest(List.of(user)));
+                RequestMessage request = createRequest("robot1", tosend);
+                String jsonReq = jsonHelper.RequestMessageToJson(request);
                 dos.writeUTF(jsonReq);
 
                 // If client sends exit,close this connection

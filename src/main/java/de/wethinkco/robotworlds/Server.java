@@ -127,6 +127,7 @@ class ClientHandler extends Thread
                 // receive the answer from client
                 received = dis.readUTF();
                 RequestMessage receivedRequest = jsonHelper.JsonToRequestMessage(received);
+                System.out.println(receivedRequest.getArguments().get(0));
                 String rcvToSend = received;
                 if(received.equals("exit"))
                 {
@@ -155,8 +156,8 @@ class ClientHandler extends Thread
                         break;
 
                     default:
-                        JSONResponse jsonResponse = new Gson().fromJson(rcvToSend, JSONResponse.class);
-                        dos.writeUTF(jsonResponse.toString());
+                        String jsonResponse = jsonHelper.RequestMessageToJson(receivedRequest);
+                        dos.writeUTF(jsonResponse);
                         break;
                 }
             } catch (IOException e) {
