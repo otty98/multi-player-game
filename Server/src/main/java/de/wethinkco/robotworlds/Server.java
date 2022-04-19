@@ -4,6 +4,8 @@ package de.wethinkco.robotworlds;// Java implementation of de.wethinkco.robotwor
 
 import de.wethinkco.robotworlds.protocol.requests.RequestMessage;
 import de.wethinkco.robotworlds.protocol.helpers.JsonHelper;
+import de.wethinkco.robotworlds.responses.ResponseMessage;
+import de.wethinkco.robotworlds.responses.SuccessResponseMessage;
 
 import java.io.*;
 import java.text.*;
@@ -20,6 +22,7 @@ public class Server
         // server is listening on port 5056
         //new world object
         ServerSocket ss = new ServerSocket(1744);
+
         Thread commandListenerThread = new Thread(new CommandListener());
         commandListenerThread.start();
 
@@ -127,8 +130,11 @@ class ClientHandler extends Thread
 
                 // receive the answer from client
                 received = dis.readUTF();
+
                 RequestMessage receivedRequest = jsonHelper.JsonToRequestMessage(received);
-                System.out.println(receivedRequest.getArguments());
+
+//                System.out.println(receivedRequest.getArguments());
+
                 String rcvToSend = received;
                 if(received.equals("exit"))
                 {
@@ -139,28 +145,19 @@ class ClientHandler extends Thread
                     break;
                 }
 
-                // creating Date object
-                Date date = new Date();
-
                 // write on output stream based on the
                 // answer from the client
-                switch (received) {
 
-                    case "forward":
-                        toreturn = "moved forward";
-                        dos.writeUTF(toreturn);
-                        break;
+                // (Add a commandHandler that handles the commands)
+                // i.e: moving the robot, firing the robot, based on the RequestMessage
+                // -Pranav
 
-                    case "back":
-                        toreturn = "moved backward";
-                        dos.writeUTF(toreturn);
-                        break;
+                String jsonResponse = jsonHelper.RequestMessageToJson(receivedRequest);
 
-                    default:
-                        String jsonResponse = jsonHelper.RequestMessageToJson(receivedRequest);
-                        dos.writeUTF(jsonResponse);
-                        break;
-                }
+                dos.writeUTF(jsonResponse);
+                break;
+
+
             } catch (IOException e) {
                 e.printStackTrace();
                 break;
@@ -176,6 +173,10 @@ class ClientHandler extends Thread
         }catch(IOException e){
             e.printStackTrace();
         }
+    }
+
+    private ResponseMessage commandToResponse(RequestMessage userRequest){
+        return new SuccessResponseMessage(new HashMap<>());
     }
 }
 
