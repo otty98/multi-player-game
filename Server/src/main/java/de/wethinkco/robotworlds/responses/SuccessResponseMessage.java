@@ -8,11 +8,11 @@ public class SuccessResponseMessage extends ResponseMessage {
 
     private Robot state;
 
-    public SuccessResponseMessage(String result, Map<String, Object> data) {
-        super(result, data);
+    public SuccessResponseMessage(Map<String, Object> data) {
+        super("OK", data);
     }
-    public SuccessResponseMessage(String result, Map<String, Object> data, Robot state) {
-        super(result, data);
+    public SuccessResponseMessage(Map<String, Object> data, Robot state) {
+        super("OK", data);
         this.state = state;
     }
     public Robot getState() {
