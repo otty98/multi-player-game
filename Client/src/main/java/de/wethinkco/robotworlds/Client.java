@@ -38,7 +38,11 @@ public class Client
 //            String serializedTest = new Gson().toJson(new test("Pranav", 21));
 
 
+            // keep looping until the user has launched
 
+            // end loop when launched
+
+            //(could create a new method inside of client that checks the command)
 
             while (true)
             {

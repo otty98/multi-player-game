@@ -18,7 +18,7 @@ public class Server
     public static void main(String[] args) throws IOException
     {
         // server is listening on port 5056
-
+        //new world object
         ServerSocket ss = new ServerSocket(1744);
         Thread commandListenerThread = new Thread(new CommandListener());
         commandListenerThread.start();
@@ -90,7 +90,7 @@ class ClientHandler extends Thread
     final DataOutputStream dos;
     final Socket s;
     final JsonHelper jsonHelper;
-
+    Robot robot;
 
     // Constructor
     public ClientHandler(Socket s, DataInputStream dis, DataOutputStream dos)
@@ -113,7 +113,9 @@ class ClientHandler extends Thread
             e.printStackTrace();
         }
 
-
+        // while (user hasn't launched)
+        // make a new robot with the name
+        // create a new method to handle the launch
 
         while (true)
         {
