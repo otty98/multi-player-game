@@ -3,11 +3,11 @@ package za.co.wethinkcode.robotsworld.client;
 import za.co.wethinkcode.robotsworld.helpers.JsonHelper;
 import za.co.wethinkcode.robotsworld.protocol.RequestMessage;
 import za.co.wethinkcode.robotsworld.protocol.ResponseMessage;
+import za.co.wethinkcode.robotsworld.protocol.Robot;
+import za.co.wethinkcode.robotsworld.protocol.SuccessResponseMessage;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 // A client sends messages to the server, the server spawns a thread to communicate with the client.
@@ -21,6 +21,7 @@ public class RobotClient {
     private BufferedWriter bufferedWriter;
     private String username;
     private final JsonHelper jsonHelper = new JsonHelper();
+    private Robot state;
 
     public RobotClient(Socket socket, String username) {
         try {
@@ -61,8 +62,7 @@ public class RobotClient {
 
     private RequestMessage HandleCommand(String commandString) {
         // TODO: based on the commandString return the appropriate RequestMessage subclass
-        List<Object> arguments = new ArrayList<>();
-        return new RequestMessage(commandString,commandString,arguments);
+        return RequestMessage.createRequest(this.username, commandString);
     }
 
     // Listening for a message is blocking so need a separate thread for that.
@@ -77,6 +77,9 @@ public class RobotClient {
                     System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
                     //TODO: handle the response, update the local state of the robot.
+                    if(message.getResult().equalsIgnoreCase("ok")){
+                        this.state = ((SuccessResponseMessage)message).getState();
+                    }
                 } catch (IOException e) {
                     // Close everything gracefully.
                     closeEverything(socket, bufferedReader, bufferedWriter);

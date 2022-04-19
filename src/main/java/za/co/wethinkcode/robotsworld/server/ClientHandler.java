@@ -1,8 +1,10 @@
-package za.co.wethinkcode.robotsworld.client;
+package za.co.wethinkcode.robotsworld.server;
 
 import za.co.wethinkcode.robotsworld.helpers.JsonHelper;
 import za.co.wethinkcode.robotsworld.protocol.RequestMessage;
 import za.co.wethinkcode.robotsworld.protocol.ResponseMessage;
+import za.co.wethinkcode.robotsworld.protocol.Robot;
+import za.co.wethinkcode.robotsworld.protocol.World;
 
 import java.io.*;
 import java.net.Socket;
@@ -31,9 +33,10 @@ public class ClientHandler implements Runnable {
     // a helper class that serializes and deserializes json to objects
     private final JsonHelper jsonHelper = new JsonHelper();
     //TODO: add a property to maintain robot state, see the Robot class.
-
+    private final World world;
     // Creating the client handler from the socket the server passes.
-    public ClientHandler(Socket socket) {
+    public ClientHandler(Socket socket, World world) {
+        this.world = world;
         try {
             this.socket = socket;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -41,6 +44,8 @@ public class ClientHandler implements Runnable {
             // When a client connects their username is sent.
             this.clientUsername = bufferedReader.readLine();
             // Add the new robot client to the array so they can can interact on server with other robots.
+            this.world.generateObstacles();
+            this.world.addRobot(new Robot(this.clientUsername));
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
@@ -71,12 +76,9 @@ public class ClientHandler implements Runnable {
     }
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
-        // todo: update the robot state here for the clientHandler where requestMessage.robot == clientHandler.username
-        // handle the request message here
-        // based on type of requestMessage
-        // switch on class type - See subsclasses of RequestMessage
         //Todo: send a reponse back to the robotClient
-        ResponseMessage responseMessage = new ResponseMessage();
+        Robot robot = this.world.getRobotByName(this.clientUsername);
+        ResponseMessage responseMessage = requestMessage.execute(robot, this.world);
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
         try {
             this.bufferedWriter.write(jsonToSend);
@@ -117,5 +119,13 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public String toString() {
+        return "ClientHandler{" +
+                "clientUsername='" + clientUsername + '\'' +
+                ", robots=" + world.getRobots() +
+                '}';
     }
 }

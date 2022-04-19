@@ -3,11 +3,17 @@ package za.co.wethinkcode.robotsworld.protocol;
 import java.util.List;
 
 public class Robot {
+    private final String robotName;
     private List<Integer> position = null;
     private String direction;
-    private Integer shields;
-    private Integer shots;
+    private int shields;
+    private int shots;
     private String status;
+
+    public Robot(String robotName) {
+        this.robotName = robotName;
+
+    }
 
     public List<Integer> getPosition() {
         return position;
@@ -47,5 +53,20 @@ public class Robot {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "Robot{" +
+                "position=" + position +
+                ", direction='" + direction + '\'' +
+                ", shields=" + shields +
+                ", shots=" + shots +
+                ", status='" + status + '\'' +
+                '}';
+    }
+
+    public String getRobotName() {
+        return robotName;
     }
 }

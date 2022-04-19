@@ -1,9 +1,40 @@
 package za.co.wethinkcode.robotsworld.protocol;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class LookRequestMessage extends RequestMessage{
     public LookRequestMessage(String robot, List<Object> arguments) {
         super(robot, "look", arguments);
+    }
+    public LookRequestMessage(String robot) {
+        super(robot, "look", new ArrayList<>());
+    }
+    @Override
+    public ResponseMessage execute(Robot target, World world) {
+        List<Integer> intPosition = target.getPosition();
+        Position robotPosition = new Position(intPosition.get(0),intPosition.get(1));
+        List<IObstacle>obstacles = world.obstaclesInDirection(target.getDirection(), robotPosition);
+        List<ObstacleResponse> responseData = new ArrayList<>();
+        for (IObstacle obstacle:obstacles) {
+            switch (target.getDirection()){
+                case "NORTH":
+                case "SOUTH": Position p = obstacle.getObstacles().stream().filter(x->x.getX() == robotPosition.getX()).findFirst().orElse(null);
+                        int differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
+                        responseData.add(new ObstacleResponse(target.getDirection(),
+                        obstacle.getClass().getTypeName(), differenceInSteps)); break;
+                case "EAST":
+                case "WEST":  p = obstacle.getObstacles().stream().filter(x->x.getY() == robotPosition.getY()).findFirst().orElse(null);
+                    differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
+                    responseData.add(new ObstacleResponse(target.getDirection(),
+                            obstacle.getClass().getTypeName(), differenceInSteps)); break;
+            }
+        }
+
+        Map<String, Object> mapData = new HashMap<>();
+        mapData.put("objects", responseData);
+        return new SuccessResponseMessage("OK",mapData);
     }
 }
