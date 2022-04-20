@@ -7,8 +7,16 @@ import za.co.wethinkcode.robotsworld.protocol.World;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Server commands:
+ * Quit - Ends the game and closes all sockets
+ * Robots - How many robots are playing
+ * Dump - Can see everything that's in the World.
+ */
 public class Server implements Runnable {
 
     private final ServerSocket serverSocket;
@@ -51,9 +59,12 @@ public class Server implements Runnable {
 
     public void startServer() {
         try {
+            List<IObstacle> list = new ArrayList<IObstacle>();
+
             // Listen for connections (clients to connect) on port 1234.
             IObstacle obstacle = new SquareObstacle();
-            world = new World(obstacle);
+            list.add(obstacle);
+            world = new World(list);
 
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.

@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+/**
+ * The look command is implemented from the Robot Client
+ */
 
 public class LookRequestMessage extends RequestMessage{
     public LookRequestMessage(String robot, List<Object> arguments) {

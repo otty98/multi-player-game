@@ -13,6 +13,7 @@ import java.util.Scanner;
 // A client sends messages to the server, the server spawns a thread to communicate with the client.
 // Each communication with a client is added to an array list that the server maintains
 
+
 public class RobotClient {
 
     // A client has a socket to connect to the server and a reader and writer to receive and send messages respectively.
