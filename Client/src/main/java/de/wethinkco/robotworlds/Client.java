@@ -20,10 +20,13 @@ public class Client
         try
         {
             Scanner scn = new Scanner(System.in);
-
+            
+            
+            
             // getting localhost ip
-            InetAddress ip = InetAddress.getByName("localhost");
-
+            String ip = "1.1.1.1";
+            String port;
+            
             // establish the connection with server port 5056
             Socket s = new Socket(ip, 1744);
 
@@ -75,35 +78,49 @@ public class Client
             e.printStackTrace();
         }
     }
+    
+    protected boolean checkIpAndPort(String ip, String port){
+
+        if (ip.contains(".")) {
+            String[] splitIP = ip.split(".");
+            if (splitIP.length == 4) {
+                for (String s : splitIP) {
+                    try {
+                        Integer.parseInt(s);
+                        if (-1 > Integer.parseInt(s) && Integer.parseInt(s) > 256) {
+                            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
+                                    "Ask the host for the correct IP.");
+                            return false;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
+                                "Ask the host for the correct IP.");
+                        return false;
+                    }
+                }
+            }
+        }
+
+        try {
+            int checkPort = Integer.parseInt(port);
+            if (String.valueOf(checkPort).length() == 0 && String.valueOf(checkPort).length() > 5){
+                System.out.println("Incorrect port length. Must be 0 < PORT < 5.");
+                return false;
+            }
+        } catch (NumberFormatException ignored){
+            System.out.println("Port must only contain numbers.");
+            return false;
+        }
+        try {
+            if (new Socket(ip, Integer.parseInt(port)).getInetAddress().isReachable(1)) {
+                return true;
+            }
+        } catch (IOException e){
+            return false;
+        }
+        System.out.println("Invalid IP or Port. Ask the host for the correct details.");
+        return false;
+    }
 
 }
-
-class User{
-    private String name;
-    private int age;
-
-    public User(String name, int age) {
-        this.name = name;
-        this.age = age;
-    }
-
-
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-}
-
-class JSONRequest{
-    private String robot = "HAL";
-    private List<User> user;
-
-    public JSONRequest(List<User> user){
-        this.user = user;
-    }
-}
-
 

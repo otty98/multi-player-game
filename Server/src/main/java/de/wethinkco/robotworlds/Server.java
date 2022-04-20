@@ -68,13 +68,11 @@ public class Server
                 try {
                     String command = br.readLine();
                     if (command.equals("robots")) {
-
-                        // Assuming you will have static list of customer. In which you will
-                        // add a customer/client when a new client get connected and remove
-                        // when a client get disconnected
-
-                        System.out.println("Total Connected customer :" + Server.customers.size());
-                        System.out.println("Details :");
+                        System.out.println("robots");
+                    } else if (command.equals("dump")){
+                        System.out.println("dump");
+                    } else if (command.equals("quit")){
+                        System.out.println("quit");
                     }
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -93,7 +91,7 @@ class ClientHandler extends Thread
     final DataOutputStream dos;
     final Socket s;
     final JsonHelper jsonHelper;
-    Robot robot;
+    String robot;
 
     // Constructor
     public ClientHandler(Socket s, DataInputStream dis, DataOutputStream dos)
@@ -148,6 +146,8 @@ class ClientHandler extends Thread
                 // write on output stream based on the
                 // answer from the client
 
+
+
                 // (Add a commandHandler that handles the commands)
                 // i.e: moving the robot, firing the robot, based on the RequestMessage
                 // -Pranav
@@ -180,18 +180,3 @@ class ClientHandler extends Thread
     }
 }
 
-
-class JSONResponse{
-    private String robot = "HAL";
-    private List<User> user;
-
-    public JSONResponse(List<User> user){
-        this.user = user;
-    }
-
-    @Override
-    public String toString(){
-        return robot + " moved " + user.get(0).getName() + " " + user.get(0).getAge() + " steps";
-    }
-
-}
