@@ -69,13 +69,12 @@ public class Server
                     String command = br.readLine();
                     if (command.equals("robots")) {
 
-                        // Assuming you will have static list of customer. In which you will
-                        // add a customer/client when a new client get connected and remove
-                        // when a client get disconnected
+                    } else if (command.equals("dump")){
 
-                        System.out.println("Total Connected customer :" + Server.customers.size());
-                        System.out.println("Details :");
+                    } else if (command.equals("quit")){
+
                     }
+
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
