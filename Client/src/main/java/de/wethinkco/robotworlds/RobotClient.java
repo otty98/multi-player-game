@@ -128,4 +128,54 @@ public class RobotClient {
         robotClient.listenForMessage();
         robotClient.sendMessage();
     }
+
+    protected static boolean checkIpAndPort(String ip, String port){
+
+        if (ip.contains(".")) {
+            String[] splitIP = ip.split(".");
+            if (splitIP.length == 4) {
+                for (String s : splitIP) {
+                    try {
+                        Integer.parseInt(s);
+                        if (-1 > Integer.parseInt(s) && Integer.parseInt(s) > 256) {
+                            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
+                                    "Ask the host for the correct IP.");
+                            return false;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
+                                "Ask the host for the correct IP.");
+                        return false;
+                    }
+                }
+            }
+        } else {
+            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
+                    "Ask the host for the correct IP.");
+            return false;
+        }
+
+        try {
+            if (port.length() == 0 || port.length() >= 5){
+                System.out.println("Incorrect port length. Must be 0 < PORT < 5.");
+                return false;
+            }
+        } catch (NumberFormatException ignored){
+            System.out.println("Port must only contain numbers.");
+            return false;
+        }
+        try {
+            System.out.println("Attempting connecting... " +
+                    "Please wait...");
+            if (new Socket(ip, Integer.parseInt(port)).getInetAddress().isReachable(1)) {
+                return true;
+            }
+        } catch (IOException e){
+            System.out.println("Invalid connection. " +
+                    "Please contact/ask the host for the correct IP and Port.");
+            return false;
+        }
+        System.out.println("Invalid IP or Port. Ask the host for the correct details.");
+        return false;
+    }
 }
