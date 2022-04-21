@@ -1,6 +1,5 @@
 package de.wethinkco.robotworlds;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions.*;
@@ -25,37 +24,44 @@ public class ClientTest {
 
     @Test
     public void invalidIPCheck(){
-        assertFalse(new Client().checkIpAndPort("192.918.1928.9128", "1234"));
+        new Client();
+        assertFalse(Client.checkIpAndPort("192.918.1928.9128", "1234"));
     }
 
     @Test
     public void validCheckIP(){
-        assertTrue(new Client().checkIpAndPort(ip, "1234"));
+        new Client();
+        assertTrue(Client.checkIpAndPort(ip, "1234"));
     }
 
     @Test
     public void invalidCheckPortTooLong(){
-        assertFalse(new Client().checkIpAndPort(ip, "55555"));
+        new Client();
+        assertFalse(Client.checkIpAndPort(ip, "55555"));
     }
 
     @Test
     public void invalidCheckPortTooShort() throws IOException{
-        assertFalse(new Client().checkIpAndPort(ip, ""));
+        new Client();
+        assertFalse(Client.checkIpAndPort(ip, ""));
     }
 
     @Test
     public void invalidConnectionWrongPort(){
-        assertFalse(new Client().checkIpAndPort(ip, "1111"));
+        new Client();
+        assertFalse(Client.checkIpAndPort(ip, "1111"));
     }
 
     @Test
     public void invalidConnectionWrongIP(){
-        assertFalse(new Client().checkIpAndPort("192.168.222.222", "1234"));
+        new Client();
+        assertFalse(Client.checkIpAndPort("192.168.222.222", "1234"));
     }
 
     @Test
     public void validConnectionCorrectIPCorrectPort(){
-        assertTrue(new Client().checkIpAndPort(ip, "1234"));
+        new Client();
+        assertTrue(Client.checkIpAndPort(ip, "1234"));
     }
 
 }
