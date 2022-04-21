@@ -1,10 +1,10 @@
-package de.wethinkco.robotworlds.client;
+package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.client.helpers.JsonHelper;
-import de.wethinkco.robotworlds.client.protocol.RequestMessage;
-import de.wethinkco.robotworlds.client.protocol.ResponseMessage;
-import de.wethinkco.robotworlds.client.protocol.Robot;
-import de.wethinkco.robotworlds.client.protocol.SuccessResponseMessage;
+import de.wethinkco.robotworlds.helpers.JsonHelper;
+import de.wethinkco.robotworlds.protocol.RequestMessage;
+import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.Robot;
+import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
 
 import java.io.*;
 import java.net.Socket;

@@ -1,8 +1,8 @@
-package de.wethinkco.robotworlds.client.helpers;
+package de.wethinkco.robotworlds.helpers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.wethinkco.robotworlds.client.protocol.RequestMessage;
-import de.wethinkco.robotworlds.client.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.RequestMessage;
+import de.wethinkco.robotworlds.protocol.ResponseMessage;
 
 import java.io.IOException;
 

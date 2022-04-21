@@ -20,7 +20,7 @@ public class JsonHelper {
     }
 
     //https://mkyong.com/java/how-to-convert-java-object-to-from-json-jackson/
-    public de.wethinkco.robotworlds.server.protocol.RequestMessage JsonToRequestMessage(String json){
+    public RequestMessage JsonToRequestMessage(String json){
         RequestMessage message = null;
         try {
             message = mapper.readValue(json, RequestMessage.class);

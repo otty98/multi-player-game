@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds.client.protocol;
+package de.wethinkco.robotworlds.protocol;
 
 import java.util.ArrayList;
 import java.util.HashMap;

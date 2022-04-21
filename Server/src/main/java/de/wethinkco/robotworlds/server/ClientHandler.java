@@ -1,7 +1,7 @@
 package de.wethinkco.robotworlds.server;
 
-import de.wethinkco.robotworlds.server.protocol.RequestMessage;
 import de.wethinkco.robotworlds.server.helpers.JsonHelper;
+import de.wethinkco.robotworlds.server.protocol.RequestMessage;
 import de.wethinkco.robotworlds.server.protocol.ResponseMessage;
 import de.wethinkco.robotworlds.server.protocol.Robot;
 import de.wethinkco.robotworlds.server.protocol.World;
@@ -33,7 +33,7 @@ public class ClientHandler implements Runnable {
     // a helper class that serializes and deserializes json to objects
     private final JsonHelper jsonHelper = new JsonHelper();
     //TODO: add a property to maintain robot state, see the Robot class.
-    private final de.wethinkco.robotworlds.server.protocol.World world;
+    private final World world;
     // Creating the client handler from the socket the server passes.
     public ClientHandler(Socket socket, World world) {
         this.world = world;
