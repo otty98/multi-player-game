@@ -68,12 +68,13 @@ public class Server
                 try {
                     String command = br.readLine();
                     if (command.equals("robots")) {
-                        System.out.println("robots");
+
                     } else if (command.equals("dump")){
-                        System.out.println("dump");
+
                     } else if (command.equals("quit")){
-                        System.out.println("quit");
+
                     }
+
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
