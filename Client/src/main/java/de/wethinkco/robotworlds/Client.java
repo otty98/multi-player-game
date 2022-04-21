@@ -24,9 +24,18 @@ public class Client
             
             
             // getting localhost ip
-            String ip = "1.1.1.1";
-            String port;
-            
+            System.out.println("Enter IP: ");
+            String ip = scn.nextLine();
+            System.out.println("Enter Port: ");
+            String port = scn.nextLine();
+
+            while (!checkIpAndPort(ip, port)){
+                System.out.println("Enter IP: ");
+                ip = scn.nextLine();
+                System.out.println("Enter Port: ");
+                port = scn.nextLine();
+            }
+
             // establish the connection with server port 5056
             Socket s = new Socket(ip, 1744);
 
@@ -79,7 +88,7 @@ public class Client
         }
     }
     
-    protected boolean checkIpAndPort(String ip, String port){
+    protected static boolean checkIpAndPort(String ip, String port){
 
         if (ip.contains(".")) {
             String[] splitIP = ip.split(".");
@@ -102,8 +111,7 @@ public class Client
         }
 
         try {
-            int checkPort = Integer.parseInt(port);
-            if (String.valueOf(checkPort).length() == 0 && String.valueOf(checkPort).length() > 5){
+            if (port.length() == 0 || port.length() >= 5){
                 System.out.println("Incorrect port length. Must be 0 < PORT < 5.");
                 return false;
             }
@@ -112,10 +120,14 @@ public class Client
             return false;
         }
         try {
+            System.out.println("Attempting connecting... " +
+                    "Please wait...");
             if (new Socket(ip, Integer.parseInt(port)).getInetAddress().isReachable(1)) {
                 return true;
             }
         } catch (IOException e){
+            System.out.println("Invalid connection. " +
+                    "Please contact/ask the host for the correct IP and Port.");
             return false;
         }
         System.out.println("Invalid IP or Port. Ask the host for the correct details.");
