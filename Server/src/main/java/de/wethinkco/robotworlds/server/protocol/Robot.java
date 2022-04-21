@@ -1,0 +1,72 @@
+package de.wethinkco.robotworlds.server.protocol;
+
+import java.util.List;
+
+public class Robot {
+    private final String robotName;
+    private List<Integer> position = null;
+    private String direction;
+    private int shields;
+    private int shots;
+    private String status;
+
+    public Robot(String robotName) {
+        this.robotName = robotName;
+
+    }
+
+    public List<Integer> getPosition() {
+        return position;
+    }
+
+    public void setPosition(List<Integer> position) {
+        this.position = position;
+    }
+
+    public String getDirection() {
+        return direction;
+    }
+
+    public void setDirection(String direction) {
+        this.direction = direction;
+    }
+
+    public Integer getShields() {
+        return shields;
+    }
+
+    public void setShields(Integer shields) {
+        this.shields = shields;
+    }
+
+    public Integer getShots() {
+        return shots;
+    }
+
+    public void setShots(Integer shots) {
+        this.shots = shots;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "Robot{" +
+                "position=" + position +
+                ", direction='" + direction + '\'' +
+                ", shields=" + shields +
+                ", shots=" + shots +
+                ", status='" + status + '\'' +
+                '}';
+    }
+
+    public String getRobotName() {
+        return robotName;
+    }
+}

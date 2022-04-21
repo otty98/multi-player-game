@@ -1,0 +1,17 @@
+package de.wethinkco.robotworlds.server.protocol;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RepairRequestMessage extends RequestMessage{
+    public RepairRequestMessage(String robot, List<Object> arguments) {
+        super(robot, "repair", arguments);
+    }
+    public RepairRequestMessage(String robot) {
+        super(robot, "repair", new ArrayList<>());
+    }
+    @Override
+    public ResponseMessage execute(Robot target, World world) {
+        return null;
+    }
+}
