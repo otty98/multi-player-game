@@ -92,7 +92,7 @@ class ClientHandler extends Thread
     final DataOutputStream dos;
     final Socket s;
     final JsonHelper jsonHelper;
-    Robot robot;
+    String robot;
 
     // Constructor
     public ClientHandler(Socket s, DataInputStream dis, DataOutputStream dos)
@@ -147,6 +147,8 @@ class ClientHandler extends Thread
                 // write on output stream based on the
                 // answer from the client
 
+
+
                 // (Add a commandHandler that handles the commands)
                 // i.e: moving the robot, firing the robot, based on the RequestMessage
                 // -Pranav
@@ -179,18 +181,3 @@ class ClientHandler extends Thread
     }
 }
 
-
-class JSONResponse{
-    private String robot = "HAL";
-    private List<User> user;
-
-    public JSONResponse(List<User> user){
-        this.user = user;
-    }
-
-    @Override
-    public String toString(){
-        return robot + " moved " + user.get(0).getName() + " " + user.get(0).getAge() + " steps";
-    }
-
-}
