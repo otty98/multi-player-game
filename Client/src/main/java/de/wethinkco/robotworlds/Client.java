@@ -37,7 +37,9 @@ public class Client
             }
 
             // establish the connection with server port 5056
-            Socket s = new Socket(ip, 1744);
+//            Socket s = new Socket(ip, Integer.parseInt(port));
+            Socket s = new Socket(ip, Integer.parseInt(port));
+
 
             // obtaining input and out streams
             DataInputStream dis = new DataInputStream(s.getInputStream());
@@ -108,6 +110,10 @@ public class Client
                     }
                 }
             }
+        } else {
+            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
+                    "Ask the host for the correct IP.");
+            return false;
         }
 
         try {
