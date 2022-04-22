@@ -22,6 +22,11 @@ public class World {
 
     public boolean isNewPositionAllowed(Position position) {
         return obstacles
+                /**
+                 * .stream is used to iterate through lists
+                 * .anyMatch is called on the stream. If anyMatch is true then it means there is a position that's blocked
+                 */
+
                 .stream()
                 .anyMatch(obstacle-> obstacle.isPositionBlocked(position));
     }
@@ -30,6 +35,10 @@ public class World {
         return obstacles;
     }
 
+    /**
+     * ConnectedRobots - is a list of the Robots connecting to the server
+     * Called in client handler
+     */
     public void addRobot(Robot newRobot) {
         connectedRobots.add(newRobot);
     }
@@ -40,6 +49,9 @@ public class World {
         }
     }
 
+/**
+ * For every object in dump, it will override to a String.
+ */
     @Override
     public String toString() {
         return "World{" + "connectedRobots=" + connectedRobots + ", CENTRE=" + CENTRE + ", obstacles=" + obstacles + '}';
