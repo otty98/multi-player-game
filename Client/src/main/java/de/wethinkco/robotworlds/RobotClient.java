@@ -1,9 +1,9 @@
 package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
 import de.wethinkco.robotworlds.protocol.Robot;
+import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
 
 import java.io.*;

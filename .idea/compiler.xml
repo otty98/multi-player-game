@@ -8,12 +8,14 @@
         <outputRelativeToContentRoot value="true" />
         <module name="Server" />
         <module name="Client" />
+        <module name="Shared" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="Client" target="11" />
       <module name="Robot_Worlds" target="11" />
       <module name="Server" target="11" />
+      <module name="Shared" target="11" />
     </bytecodeTargetLevel>
   </component>
 </project>
