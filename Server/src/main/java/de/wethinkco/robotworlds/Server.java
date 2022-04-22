@@ -1,8 +1,8 @@
-package de.wethinkco.robotworlds.server;
+package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.server.protocol.SquareObstacle;
-import de.wethinkco.robotworlds.server.protocol.World;
-import de.wethinkco.robotworlds.server.protocol.IObstacle;
+import de.wethinkco.robotworlds.protocol.IObstacle;
+import de.wethinkco.robotworlds.protocol.SquareObstacle;
+import de.wethinkco.robotworlds.protocol.World;
 
 import java.io.IOException;
 import java.net.ServerSocket;
