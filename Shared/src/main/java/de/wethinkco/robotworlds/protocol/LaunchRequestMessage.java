@@ -4,6 +4,7 @@ import java.util.List;
 
 public class LaunchRequestMessage extends RequestMessage{
 
+    public LaunchRequestMessage(){}
     public LaunchRequestMessage(String robotName, List<Object> arguments){
         super(robotName, "launch", arguments);
     }

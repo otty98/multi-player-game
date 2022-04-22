@@ -1,8 +1,27 @@
 package de.wethinkco.robotworlds.protocol;
 
+import org.codehaus.jackson.annotate.JsonSubTypes;
+import org.codehaus.jackson.annotate.JsonTypeInfo;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = BackRequestMessage.class, name = "back"),
+        @JsonSubTypes.Type(value = FireRequestMessage.class, name = "fire"),
+        @JsonSubTypes.Type(value = ForwardRequestMessage.class, name = "forward"),
+        @JsonSubTypes.Type(value = LaunchRequestMessage.class, name = "launch"),
+        @JsonSubTypes.Type(value = LookRequestMessage.class, name = "look"),
+        @JsonSubTypes.Type(value = ReloadRequestMessage.class, name = "reload"),
+        @JsonSubTypes.Type(value = RepairRequestMessage.class, name = "repair"),
+        @JsonSubTypes.Type(value = StateRequestMessage.class, name = "state"),
+        @JsonSubTypes.Type(value = TurnRequestMessage.class, name = "turn")
+})
 public abstract class RequestMessage {
 
     public RequestMessage(){

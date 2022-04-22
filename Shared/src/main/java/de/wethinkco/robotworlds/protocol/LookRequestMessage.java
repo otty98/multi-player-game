@@ -9,6 +9,8 @@ import java.util.Map;
  */
 
 public class LookRequestMessage extends RequestMessage{
+    public LookRequestMessage(){}
+
     public LookRequestMessage(String robot, List<Object> arguments) {
         super(robot, "look", arguments);
     }
@@ -21,6 +23,7 @@ public class LookRequestMessage extends RequestMessage{
         Position robotPosition = new Position(intPosition.get(0),intPosition.get(1));
         List<IObstacle>obstacles = world.obstaclesInDirection(target.getDirection(), robotPosition);
         List<ObstacleResponse> responseData = new ArrayList<>();
+
         for (IObstacle obstacle:obstacles) {
             switch (target.getDirection()){
                 case "NORTH":
@@ -38,6 +41,6 @@ public class LookRequestMessage extends RequestMessage{
 
         Map<String, Object> mapData = new HashMap<>();
         mapData.put("objects", responseData);
-        return new SuccessResponseMessage("OK",mapData);
+        return new SuccessResponseMessage("OK",mapData, target);
     }
 }

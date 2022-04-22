@@ -1,9 +1,11 @@
 package de.wethinkco.robotworlds.protocol;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Robot {
-    private final String robotName;
+    private String robotName;
     private List<Integer> position = null;
     private String direction;
     private int shields;
@@ -12,7 +14,17 @@ public class Robot {
 
     public Robot(String robotName) {
         this.robotName = robotName;
+        this.position = new ArrayList<>();
+        this.position.add(0);
+        this.position.add(0);
+        this.direction = "NORTH";
+    }
 
+    public void setRobotName(String robotName) {
+        this.robotName = robotName;
+    }
+
+    public Robot() {
     }
 
     public List<Integer> getPosition() {

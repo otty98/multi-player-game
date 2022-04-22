@@ -2,9 +2,23 @@ package de.wethinkco.robotworlds.protocol;
 
 public class ObstacleResponse
 {
-    private final String direction;
-    private final String type;
-    private final int steps;
+    public void setDirection(String direction) {
+        this.direction = direction;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setSteps(int steps) {
+        this.steps = steps;
+    }
+
+    private String direction;
+    private String type;
+    private int steps;
+
+    public ObstacleResponse(){}
 
     public ObstacleResponse(String direction, String type, int steps){
         this.direction = direction;

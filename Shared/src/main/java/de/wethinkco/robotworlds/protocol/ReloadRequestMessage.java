@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ReloadRequestMessage extends RequestMessage{
+    public ReloadRequestMessage(){}
     public ReloadRequestMessage(String robot, List<Object> arguments) {
         super(robot, "reload", arguments);
     }

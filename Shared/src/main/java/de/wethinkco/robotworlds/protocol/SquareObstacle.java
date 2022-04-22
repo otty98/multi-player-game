@@ -20,7 +20,6 @@ public class SquareObstacle implements IObstacle{
         obstacle.add(new Position(x4,y));
         obstacle.add(new Position(x,y4));
         obstacle.add(new Position(x4,y4));
-
     }
 
     @Override
@@ -30,10 +29,12 @@ public class SquareObstacle implements IObstacle{
 
     @Override
     public boolean isPathBlocked(Position oldPosition, Position newPosition) {
+
+
         return false;
         /**
 
-         * * walk_on_x = x1 != x2
+         * *   walk_on_x = x1 != x2
          *     walk_on_y = y1 != y2
          *     range_steps = range(0)
          *
@@ -42,9 +43,6 @@ public class SquareObstacle implements IObstacle{
          *             range_steps = range(x1,x2)
          *         else:
          *             range_steps = range(x2,x1)
-         *
-         *         # can be simplified to the below
-         *         # range_steps = range(x1, x2) if x1 < x2 else range(x2, x1)
          *
          *         for x in range_steps:
          *             if is_position_blocked(x,y1):
@@ -57,12 +55,12 @@ public class SquareObstacle implements IObstacle{
          *         range_steps = range(y1, y2) if y1 < y2 else range(y2, y1)
          *         return any(is_position_blocked(x1, y) for y in range_steps)
          *
-         *     return False*/
+         *     return False
+         *     */
     }
 
     @Override
     public boolean isPositionBlocked(Position newPosition) {
-        return false;
 
         /**
          *    for item in list_of_obstacles:
@@ -71,6 +69,7 @@ public class SquareObstacle implements IObstacle{
          *     return False
          */
 
+        return false;
     }
 
     @Override
