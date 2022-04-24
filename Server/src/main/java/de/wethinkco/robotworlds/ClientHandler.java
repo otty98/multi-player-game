@@ -32,7 +32,7 @@ public class ClientHandler implements Runnable {
     private String clientUsername;
     // a helper class that serializes and deserializes json to objects
     private final JsonHelper jsonHelper = new JsonHelper();
-    //TODO: add a property to maintain robot state, see the Robot class.
+
     private final World world;
     // Creating the client handler from the socket the server passes.
     public ClientHandler(Socket socket, World world) {
@@ -64,6 +64,13 @@ public class ClientHandler implements Runnable {
             try {
                 // Read what the client sent and then send it to every other client.
                 jsonFromClient = bufferedReader.readLine();
+                // TODO: check if the Json from client is null, return and error response message, else handle request message
+//                {
+//  "result": "ERROR",
+//  "data": {
+//    message: "Could not parse arguments"
+//  }
+//}
                 System.out.println(jsonFromClient);
                 RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
                 HandleRequestMessage(requestMessage);
@@ -76,7 +83,7 @@ public class ClientHandler implements Runnable {
     }
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
-        //Todo: send a reponse back to the robotClient
+
         Robot robot = this.world.getRobotByName(this.clientUsername);
         ResponseMessage responseMessage = requestMessage.execute(robot, this.world);
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);

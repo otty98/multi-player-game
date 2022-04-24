@@ -1,6 +1,8 @@
 package de.wethinkco.robotworlds.protocol;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class StateRequestMessage extends RequestMessage{
     public StateRequestMessage(String robot, List<Object> arguments) {
@@ -9,6 +11,7 @@ public class StateRequestMessage extends RequestMessage{
 
     @Override
     public ResponseMessage execute(Robot target, World world) {
-        return null;
+        Map<String, Object> mapData = new HashMap<>();
+        return new SuccessResponseMessage("OK",mapData, target);
     }
 }

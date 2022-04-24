@@ -14,6 +14,11 @@ public class World {
     private final int right = 100;
     private final int bottom = -200;
 
+/**
+ * The visibility field is hard coded for now, until the World is configurable.
+ */
+    private final int visibility = 10;
+
     private final List<IObstacle> obstacles;
 
     public World(List<IObstacle> obstacle) {
@@ -54,7 +59,10 @@ public class World {
  */
     @Override
     public String toString() {
-        return "World{" + "connectedRobots=" + connectedRobots + ", CENTRE=" + CENTRE + ", obstacles=" + obstacles + '}';
+        return "World{"
+                + "connectedRobots=" + connectedRobots
+                + ", CENTRE=" + CENTRE
+                + ", obstacles=" + obstacles + '}';
     }
 
     public List<Robot> getRobots() {
@@ -92,10 +100,10 @@ public class World {
         Position edgePosition = null;
         switch (direction)
         {
-            case "NORTH" : edgePosition = new Position(robotPosition.getX(), this.top); break;
-            case "SOUTH" : edgePosition = new Position(robotPosition.getX(), this.bottom); break;
-            case "EAST" : edgePosition = new Position(this.right, robotPosition.getY()); break;
-            case "WEST" : edgePosition = new Position(this.left, robotPosition.getY()); break;
+            case "NORTH" : edgePosition = new Position(robotPosition.getX(),robotPosition.getY() + this.visibility); break;
+            case "SOUTH" : edgePosition = new Position(robotPosition.getX(),robotPosition.getY() - this.visibility); break;
+            case "EAST" : edgePosition = new Position(robotPosition.getX() + this.visibility, robotPosition.getY()); break;
+            case "WEST" : edgePosition = new Position(robotPosition.getX() - this.visibility , robotPosition.getY()); break;
         }
 
         List<IObstacle> list = new ArrayList<>();
