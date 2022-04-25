@@ -18,6 +18,7 @@ public class Robot {
         this.position.add(0);
         this.position.add(0);
         this.direction = "NORTH";
+        this.status = "NORMAL";
     }
 
     public void setRobotName(String robotName) {
