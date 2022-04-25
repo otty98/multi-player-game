@@ -10,7 +10,7 @@ public class Robot {
     private String direction;
     private int shields;
     private int shots;
-    private String status;
+    private RobotStatus status;
 
     public Robot(String robotName) {
         this.robotName = robotName;
@@ -18,6 +18,9 @@ public class Robot {
         this.position.add(0);
         this.position.add(0);
         this.direction = "NORTH";
+        this.shots = 0;
+        this.shields = 0;
+        this.status = RobotStatus.NORMAL;
     }
 
     public void setRobotName(String robotName) {
@@ -59,11 +62,11 @@ public class Robot {
         this.shots = shots;
     }
 
-    public String getStatus() {
+    public RobotStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(RobotStatus status) {
         this.status = status;
     }
 
