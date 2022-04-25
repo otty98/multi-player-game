@@ -19,23 +19,25 @@ import java.util.Scanner;
 
 public class RobotClient {
 
-    public boolean start = true;
+    public static boolean start = true;
 
     // A client has a socket to connect to the server and a reader and writer to receive and send messages respectively.
     private Socket socket;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String username;
+    private String make;
     private final JsonHelper jsonHelper = new JsonHelper();
     private Robot state;
 
     public RobotClient(){
     }
 
-    public RobotClient(Socket socket, String username) {
+    public RobotClient(Socket socket, String username, String make) {
         try {
             this.socket = socket;
             this.username = username;
+            this.make = make;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
         } catch (IOException e) {
@@ -49,7 +51,7 @@ public class RobotClient {
 
         try {
             // Initially send the username of the client.
-            bufferedWriter.write(username);
+            bufferedWriter.write(username + " " + make);
             bufferedWriter.newLine();
             bufferedWriter.flush();
             // Create a scanner for user input.
@@ -58,17 +60,10 @@ public class RobotClient {
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
             while (socket.isConnected()) {
 
-                if (start){
-                    while (start) {
-                        System.out.println("Use format - 'launch (make) (robot_name)' to launch your robot! //Type help for list of Robot makes");
-                        System.out.print("Enter launch command: ");
-                        commandString = scanner.nextLine();
-                        start = isLaunch(commandString);
-                    }
-                } else {
-                    System.out.print("Enter Command: ");
-                    commandString = scanner.nextLine();
-                }
+
+                System.out.print("Enter Command: ");
+                commandString = scanner.nextLine();
+
 
                 RequestMessage requestMessage = HandleCommand(commandString);
                 String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
@@ -135,12 +130,28 @@ public class RobotClient {
 
     // Run the program.
     public static void main(String[] args) throws IOException {
+        String launchString = "";
 
+        InputValidation inputVal = new InputValidation();
         // Get a username for the user and a socket connection.
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter your username for your robot: ");
-        String username = scanner.nextLine();
+        String username;
+        String make;
+
+        if (start) {
+            while (start) {
+                System.out.println("Use format - 'launch (make) (robot_name)' to launch your robot! " +
+                        "//Type help for list of Robot makes");
+                System.out.print("Enter launch command: ");
+                launchString = scanner.nextLine();
+                start = inputVal.isLaunch(launchString);
+            }
+        }
+
+        String[] splitLaunch = launchString.split(" ");
+        make = splitLaunch[1];
+        username = splitLaunch[2];
 
 //        System.out.print("Enter IP: ");
 //        String ip = scanner.nextLine();
@@ -158,89 +169,10 @@ public class RobotClient {
         Socket socket = new Socket("localhost", 1234);
 
         // Pass the socket and give the robotClient a username.
-        RobotClient robotClient = new RobotClient(socket, username);
+        RobotClient robotClient = new RobotClient(socket, username, make);
         // Infinite loop to read and send messages from the server.
         robotClient.listenForMessage();
         robotClient.sendMessage();
-    }
-
-    public static boolean checkIpAndPort(String ip, String port){
-
-        if (ip.contains(".")) {
-            String[] splitIP = ip.split("\\.");
-            if (splitIP.length == 4) {
-                for (String s : splitIP) {
-                    try {
-                        Integer.parseInt(s);
-                        if (-1 > Integer.parseInt(s) && Integer.parseInt(s) > 256) {
-                            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
-                                    "Ask the host for the correct IP.");
-                            return false;
-                        }
-                    } catch (NumberFormatException e) {
-                        System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
-                                "Ask the host for the correct IP.");
-                        return false;
-                    }
-                }
-            }
-        } else {
-            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
-                    "Ask the host for the correct IP.");
-            return false;
-        }
-
-        try {
-            if (port.length() == 0 || port.length() >= 5){
-                System.out.println("Incorrect port length. Must be 0 < PORT < 5.");
-                return false;
-            }
-        } catch (NumberFormatException ignored){
-            System.out.println("Port must only contain numbers.");
-            return false;
-        }
-
-        return true;
-    }
-
-    public boolean isLaunch(String input){
-
-        input = input.toLowerCase();
-        String[] splitInput = input.split(" ");
-
-        if (splitInput.length == 3){
-            if (!splitInput[0].equalsIgnoreCase("launch")){
-                return false;
-            }
-            if (!checkMakes(splitInput[1])){
-                return false;
-            }
-            return true;
-        } else if (input.equalsIgnoreCase("help")){
-            outputMakes();
-        }
-
-        return false;
-    }
-
-    public boolean checkMakes(String make){
-        String[] MAKES = new String[]{"spy", "runner", "assault", "heavy", "sniper"};
-
-        return Arrays.asList(MAKES).contains(make.toLowerCase(Locale.ROOT));
-    }
-
-    public void outputMakes(){
-        System.out.println("Spy - Close ranged robot that is allowed " +
-                "to take up to 5 shots all dealing 1 damage each.");
-        System.out.println("Runner - Another close ranged robot that is allowed to take up " +
-                "to 4 shots before reloading, all dealing 2 damage each.");
-        System.out.println("Assault - A medium ranged, all rounder robot that is allowed " +
-                "to take up to 3 shots, all dealing 3 damage each.");
-        System.out.println("Heavy - A medium-close ranged robot that is allowed " +
-                "to take up to 2 shots, both dealing 4 damage each.");
-        System.out.println("Sniper - A long ranged robot that is only allowed " +
-                "to take one shot, dealing 5 damage. " +
-                "If you choose this robot, it is advised to keep your distance, since you will have to reload often.");
     }
 
 }
