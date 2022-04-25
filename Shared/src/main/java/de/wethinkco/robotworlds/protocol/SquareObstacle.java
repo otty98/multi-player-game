@@ -31,32 +31,48 @@ public class SquareObstacle implements IObstacle{
     public boolean isPathBlocked(Position oldPosition, Position newPosition) {
 
 
-        return false;
-        /**
-
-         * *   walk_on_x = x1 != x2
-         *     walk_on_y = y1 != y2
-         *     range_steps = range(0)
-         *
-         *     if walk_on_x:
-         *         if x1 < x2:
-         *             range_steps = range(x1,x2)
-         *         else:
-         *             range_steps = range(x2,x1)
-         *
-         *         for x in range_steps:
-         *             if is_position_blocked(x,y1):
-         *                 return True
-         *
-         *         # can be simplified to the below
-         *         # return any(is_position_blocked(x, y1) for x in range_steps)
-         *
-         *     if walk_on_y:
-         *         range_steps = range(y1, y2) if y1 < y2 else range(y2, y1)
-         *         return any(is_position_blocked(x1, y) for y in range_steps)
-         *
-         *     return False
-         *     */
+        if (oldPosition.getX() == newPosition.getX() && oldPosition.getY() != newPosition.getY()) {
+            boolean forwardMovement = newPosition.getY() > oldPosition.getY() ? true : false;
+            if (forwardMovement) {
+                for (int y = oldPosition.getY(); y <= newPosition.getY(); y++) {
+                    final Position currentPosition = new Position(newPosition.getX(), y);
+                    if (this.isPositionBlocked(currentPosition)) {
+                        return true;
+                    }
+                }
+                return false;
+            } else {
+                for (int y = newPosition.getY(); y >= newPosition.getY(); y--) {
+                    final Position currentPosition = new Position(newPosition.getX(), y);
+                    if (this.isPositionBlocked(currentPosition)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        } else if (oldPosition.getY() == newPosition.getY() && oldPosition.getX() != newPosition.getX()) {
+            // handle change in X
+            boolean forwardMovement = newPosition.getX() > oldPosition.getX() ? true : false;
+            if (forwardMovement) {
+                for (int x = oldPosition.getX(); x <= newPosition.getX(); x++) {
+                    final Position currentPosition = new Position(x, oldPosition.getY());
+                    if (this.isPositionBlocked(currentPosition)) {
+                        return true;
+                    }
+                }
+                return false;
+            } else {
+                for (int x = oldPosition.getX(); x >= newPosition.getX(); x--) {
+                    final Position currentPosition = new Position(x, oldPosition.getY());
+                    if (this.isPositionBlocked(currentPosition)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        } else {
+            throw new RuntimeException("Invalid path");
+        }
     }
 
     @Override
