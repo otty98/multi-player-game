@@ -1,12 +1,30 @@
 package de.wethinkco.robotworlds.protocol.robots;
 
-import de.wethinkco.robotworlds.protocol.RobotStatus;
+import de.wethinkco.robotworlds.protocol.*;
+import org.codehaus.jackson.annotate.JsonIgnore;
+import org.codehaus.jackson.annotate.JsonSubTypes;
+import org.codehaus.jackson.annotate.JsonTypeInfo;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = AssaultRobot.class, name = "assault"),
+        @JsonSubTypes.Type(value = HeavyRobot.class, name = "heavy"),
+        @JsonSubTypes.Type(value = RunnerRobot.class, name = "runner"),
+        @JsonSubTypes.Type(value = SniperRobot.class, name = "sniper"),
+        @JsonSubTypes.Type(value = SpyRobot.class, name = "spy"),
+})
 public class Robot {
+    @JsonIgnore int MAX_SHOTS;
+
     private String robotName;
     private List<Integer> position = null;
     private String direction;
@@ -14,14 +32,15 @@ public class Robot {
     private int shots;
     private RobotStatus status;
 
+
     public Robot(String robotName) {
         this.robotName = robotName;
         this.position = new ArrayList<>();
-        this.position.add(0);
-        this.position.add(0);
-        this.direction = "NORTH";
-        this.shots = 0;
-        this.shields = 0;
+        this.position.add(0); // Randomly generated
+        this.position.add(0); // Randomly generated
+        this.direction = "NORTH"; // Randomly generated
+        this.shots = 0; //Based on class
+        this.shields = 0; //Based on config
         this.status = RobotStatus.NORMAL;
     }
 
@@ -72,6 +91,14 @@ public class Robot {
         this.status = status;
     }
 
+    public void setMAX_SHOTS(int maxShots){
+        this.MAX_SHOTS = maxShots;
+    }
+
+    public int getMAX_SHOTS(){
+        return this.MAX_SHOTS;
+    }
+
     @Override
     public String toString() {
         return "Robot{" +
@@ -85,5 +112,22 @@ public class Robot {
 
     public String getRobotName() {
         return robotName;
+    }
+
+    public static Robot createRobot(String robotName, String robotMake){
+
+        switch(robotMake){
+            case "assault":
+                return new AssaultRobot(robotName);
+            case "spy":
+                return new SpyRobot(robotName);
+            case "heavy":
+                return new HeavyRobot(robotName);
+            case "sniper":
+                return new SniperRobot(robotName);
+            case "runner":
+                return new RunnerRobot(robotName);
+        }
+        return null;
     }
 }

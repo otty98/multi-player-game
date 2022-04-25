@@ -4,6 +4,8 @@ public class SniperRobot extends Robot{
 
     public SniperRobot(String robotName){
         super(robotName);
+        setMAX_SHOTS(1);
+        setShots(1);
     }
 
 }
