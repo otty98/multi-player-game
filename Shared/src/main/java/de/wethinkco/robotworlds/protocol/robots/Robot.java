@@ -1,7 +1,6 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.robots;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 public class Robot {
@@ -67,6 +66,20 @@ public class Robot {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public Robot createRobot(String robotName, String robotMake){
+
+        switch (robotMake){
+
+        }
+
+        return null;
+    }
+
+    public void reload() {
+
+    }
+
 
     @Override
     public String toString() {

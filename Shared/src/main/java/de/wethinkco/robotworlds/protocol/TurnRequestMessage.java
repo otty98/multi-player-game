@@ -1,5 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
+import de.wethinkco.robotworlds.protocol.robots.Robot;
+
 import java.util.List;
 
 public class TurnRequestMessage extends RequestMessage{

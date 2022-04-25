@@ -2,15 +2,12 @@ package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
-import de.wethinkco.robotworlds.protocol.Robot;
+import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Locale;
 import java.util.Scanner;
 
 // A client sends messages to the server, the server spawns a thread to communicate with the client.
@@ -60,10 +57,8 @@ public class RobotClient {
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
             while (socket.isConnected()) {
 
-
                 System.out.print("Enter Command: ");
                 commandString = scanner.nextLine();
-
 
                 RequestMessage requestMessage = HandleCommand(commandString);
                 String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
