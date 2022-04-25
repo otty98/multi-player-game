@@ -1,5 +1,7 @@
 package de.wethinkco.robotworlds.protocol.robots;
 
+import de.wethinkco.robotworlds.protocol.RobotStatus;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
