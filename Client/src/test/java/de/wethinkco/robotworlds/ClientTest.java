@@ -1,56 +1,64 @@
 package de.wethinkco.robotworlds;
 
 
-import de.wethinkco.robotworlds.protocol.Robot;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions.*;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class ClientTest {
 
+    static InputValidation inputVal;
+
+    @BeforeAll
+    static void setupInputVal(){
+        inputVal = new InputValidation();
+    }
+
+
     @Test
     public void testCorrectLaunch() {
-        assertTrue(new RobotClient().isLaunch("launch sniper pranav"));
+        assertFalse(inputVal.isLaunch("launch sniper pranav"));
     }
 
     @Test
     public void notEnoughArgumentsToLaunch2() {
-        assertFalse(new RobotClient().isLaunch("launch sniper"));
+        assertTrue(inputVal.isLaunch("launch sniper"));
     }
 
     @Test
     public void notEnoughArgumentsToLaunch1(){
-        assertFalse(new RobotClient().isLaunch("launchsniperpranav"));
+        assertTrue(inputVal.isLaunch("launchsniperpranav"));
     }
 
     @Test
     public void notEnoughArgumentsToLaunchOnlyLaunch(){
-        assertFalse(new RobotClient().isLaunch("launch"));
+        assertTrue(inputVal.isLaunch("launch"));
     }
 
     @Test
     public void notAValidRobotMakeADC() {
-        assertFalse(new RobotClient().isLaunch("launch adc pranav"));
+        assertTrue(inputVal.isLaunch("launch adc pranav"));
     }
 
     @Test
     public void notAValidRobotMakeWitcher(){
-        assertFalse(new RobotClient().isLaunch("launch witcher geralt"));
+        assertTrue(inputVal.isLaunch("launch witcher geralt"));
     }
 
     @Test
     public void notAValidRobotMakePaladin(){
-        assertFalse(new RobotClient().isLaunch("launch paladin esfand"));
+        assertTrue(inputVal.isLaunch("launch paladin esfand"));
     }
 
     @Test
     public void tooManyArguments5(){
-        assertFalse(new RobotClient().isLaunch("launch warrior asmongold is bald"));
+        assertTrue(inputVal.isLaunch("launch warrior asmongold is bald"));
     }
 
     @Test
     public void tooManyArguments4(){
-        assertFalse(new RobotClient().isLaunch("launch robot glados cake"));
+        assertTrue(inputVal.isLaunch("launch robot glados cake"));
     }
 }
