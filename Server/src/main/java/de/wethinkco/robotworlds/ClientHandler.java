@@ -1,14 +1,17 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.helpers.JsonHelper;
+import de.wethinkco.robotworlds.protocol.ErrorResponseMessage;
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
-import de.wethinkco.robotworlds.protocol.Robot;
+import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.protocol.World;
 
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * When a client connects the server spawns a thread to handle the client.
@@ -30,6 +33,7 @@ public class ClientHandler implements Runnable {
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String clientUsername;
+    private String clientMake;
     // a helper class that serializes and deserializes json to objects
     private final JsonHelper jsonHelper = new JsonHelper();
 
@@ -42,10 +46,12 @@ public class ClientHandler implements Runnable {
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             // When a client connects their username is sent.
-            this.clientUsername = bufferedReader.readLine();
+            String[] splitInitInput = bufferedReader.readLine().split(" ");
+            this.clientUsername = splitInitInput[0];
+            this.clientMake = splitInitInput[1];
             // Add the new robot client to the array so they can can interact on server with other robots.
             this.world.generateObstacles();
-            this.world.addRobot(new Robot(this.clientUsername));
+            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
@@ -72,8 +78,16 @@ public class ClientHandler implements Runnable {
 //  }
 //}
                 System.out.println(jsonFromClient);
-                RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
-                HandleRequestMessage(requestMessage);
+
+                if (jsonFromClient.equals("null")) {
+                    Map<String, Object> mapData = new HashMap<>();
+                    mapData.put("message", "Unsupported command");
+                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
+                    HandleUnsupportedCommand(responseMessage);
+                } else{
+                    RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
+                    HandleRequestMessage(requestMessage);
+                }
             } catch (IOException e) {
                 // Close everything gracefully.
                 closeEverything(socket, bufferedReader, bufferedWriter);
@@ -95,6 +109,18 @@ public class ClientHandler implements Runnable {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
 
+    }
+
+    private void HandleUnsupportedCommand(ResponseMessage errorResponse){
+        String jsonToSend = jsonHelper.ResponseMessageToJson(errorResponse);
+
+        try{
+            this.bufferedWriter.write(jsonToSend);
+            this.bufferedWriter.newLine();
+            this.bufferedWriter.flush();
+        } catch (IOException e){
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
     }
 
     // If the client disconnects for any reason remove them from the list so their not interacted with in world

@@ -2,7 +2,7 @@ package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
-import de.wethinkco.robotworlds.protocol.Robot;
+import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
 
@@ -16,18 +16,25 @@ import java.util.Scanner;
 
 public class RobotClient {
 
+    public static boolean start = true;
+
     // A client has a socket to connect to the server and a reader and writer to receive and send messages respectively.
     private Socket socket;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String username;
+    private String make;
     private final JsonHelper jsonHelper = new JsonHelper();
     private Robot state;
 
-    public RobotClient(Socket socket, String username) {
+    public RobotClient(){
+    }
+
+    public RobotClient(Socket socket, String username, String make) {
         try {
             this.socket = socket;
             this.username = username;
+            this.make = make;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
         } catch (IOException e) {
@@ -38,17 +45,21 @@ public class RobotClient {
 
     // Sending a message isn't blocking and can be done without spawning a thread, unlike waiting for a message.
     public void sendMessage() {
+
         try {
             // Initially send the username of the client.
-            bufferedWriter.write(username);
+            bufferedWriter.write(username + " " + make);
             bufferedWriter.newLine();
             bufferedWriter.flush();
             // Create a scanner for user input.
             Scanner scanner = new Scanner(System.in);
+            String commandString = null;
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
             while (socket.isConnected()) {
+
                 System.out.print("Enter Command: ");
-                String commandString = scanner.nextLine();
+                commandString = scanner.nextLine();
+
                 RequestMessage requestMessage = HandleCommand(commandString);
                 String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
                 bufferedWriter.write(jsonToSend);
@@ -114,68 +125,49 @@ public class RobotClient {
 
     // Run the program.
     public static void main(String[] args) throws IOException {
+        String launchString = "";
 
+        InputValidation inputVal = new InputValidation();
         // Get a username for the user and a socket connection.
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter your username for your robot: ");
-        String username = scanner.nextLine();
+
+        String username;
+        String make;
+
+        if (start) {
+            while (start) {
+                System.out.println("Use format - 'launch (make) (robot_name)' to launch your robot! " +
+                        "//Type help for list of Robot makes");
+                System.out.print("Enter launch command: ");
+                launchString = scanner.nextLine();
+                start = inputVal.isLaunch(launchString);
+            }
+        }
+
+        String[] splitLaunch = launchString.split(" ");
+        make = splitLaunch[1];
+        username = splitLaunch[2];
+
+//        System.out.print("Enter IP: ");
+//        String ip = scanner.nextLine();
+//        System.out.print("Enter port: ");
+//        String port = scanner.nextLine();
+//
+//        while (!checkIpAndPort(ip, port)){
+//            System.out.println("Enter IP: ");
+//            ip = scanner.nextLine();
+//            System.out.println("Enter port: ");
+//            port = scanner.nextLine();
+//        }
+
         // Create a socket to connect to the server.
         Socket socket = new Socket("localhost", 1234);
 
         // Pass the socket and give the robotClient a username.
-        RobotClient robotClient = new RobotClient(socket, username);
+        RobotClient robotClient = new RobotClient(socket, username, make);
         // Infinite loop to read and send messages from the server.
         robotClient.listenForMessage();
         robotClient.sendMessage();
     }
 
-    protected static boolean checkIpAndPort(String ip, String port){
-
-        if (ip.contains(".")) {
-            String[] splitIP = ip.split(".");
-            if (splitIP.length == 4) {
-                for (String s : splitIP) {
-                    try {
-                        Integer.parseInt(s);
-                        if (-1 > Integer.parseInt(s) && Integer.parseInt(s) > 256) {
-                            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
-                                    "Ask the host for the correct IP.");
-                            return false;
-                        }
-                    } catch (NumberFormatException e) {
-                        System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
-                                "Ask the host for the correct IP.");
-                        return false;
-                    }
-                }
-            }
-        } else {
-            System.out.println("Invalid IP format. Correct example: 192.168.0.1. " +
-                    "Ask the host for the correct IP.");
-            return false;
-        }
-
-        try {
-            if (port.length() == 0 || port.length() >= 5){
-                System.out.println("Incorrect port length. Must be 0 < PORT < 5.");
-                return false;
-            }
-        } catch (NumberFormatException ignored){
-            System.out.println("Port must only contain numbers.");
-            return false;
-        }
-        try {
-            System.out.println("Attempting connecting... " +
-                    "Please wait...");
-            if (new Socket(ip, Integer.parseInt(port)).getInetAddress().isReachable(1)) {
-                return true;
-            }
-        } catch (IOException e){
-            System.out.println("Invalid connection. " +
-                    "Please contact/ask the host for the correct IP and Port.");
-            return false;
-        }
-        System.out.println("Invalid IP or Port. Ask the host for the correct details.");
-        return false;
-    }
 }
