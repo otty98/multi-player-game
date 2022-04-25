@@ -1,14 +1,17 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.helpers.JsonHelper;
+import de.wethinkco.robotworlds.protocol.ErrorResponseMessage;
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
-import de.wethinkco.robotworlds.protocol.Robot;
+import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.protocol.World;
 
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * When a client connects the server spawns a thread to handle the client.
@@ -68,8 +71,16 @@ public class ClientHandler implements Runnable {
                 // Read what the client sent and then send it to every other client.
                 jsonFromClient = bufferedReader.readLine();
                 System.out.println(jsonFromClient);
-                RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
-                HandleRequestMessage(requestMessage);
+
+                if (jsonFromClient.equals("null")) {
+                    Map<String, Object> mapData = new HashMap<>();
+                    mapData.put("message", "Unsupported command");
+                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
+                    HandleUnsupportedCommand(responseMessage);
+                } else{
+                    RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
+                    HandleRequestMessage(requestMessage);
+                }
             } catch (IOException e) {
                 // Close everything gracefully.
                 closeEverything(socket, bufferedReader, bufferedWriter);
@@ -91,6 +102,18 @@ public class ClientHandler implements Runnable {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
 
+    }
+
+    private void HandleUnsupportedCommand(ResponseMessage errorResponse){
+        String jsonToSend = jsonHelper.ResponseMessageToJson(errorResponse);
+
+        try{
+            this.bufferedWriter.write(jsonToSend);
+            this.bufferedWriter.newLine();
+            this.bufferedWriter.flush();
+        } catch (IOException e){
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
     }
 
     // If the client disconnects for any reason remove them from the list so their not interacted with in world
