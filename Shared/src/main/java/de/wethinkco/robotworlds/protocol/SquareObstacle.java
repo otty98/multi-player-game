@@ -7,6 +7,13 @@ import java.util.Random;
 public class SquareObstacle implements IObstacle{
 
     private final List<Position> obstacle = new ArrayList<>();
+    private final int x, y;
+
+    public SquareObstacle(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
     @Override
     public void generateObstacles() {
         Random random = new Random();
@@ -78,14 +85,13 @@ public class SquareObstacle implements IObstacle{
     @Override
     public boolean isPositionBlocked(Position newPosition) {
 
-        /**
-         *    for item in list_of_obstacles:
-         *         if item[0][0] <= x <= item[3][0] and item[0][1] <= y <= item[3][1]:
-         *             return True
-         *     return False
-         */
+        return (newPosition.getX() >= this.x && newPosition.getX() <= this.x + getSize() - 1) &&
+                (newPosition.getY() >= this.y && newPosition.getY() <= this.y + getSize() - 1);
 
-        return false;
+    }
+
+    private int getSize() {
+        return 5;
     }
 
     @Override
