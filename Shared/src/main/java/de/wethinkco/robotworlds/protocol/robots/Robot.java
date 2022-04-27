@@ -31,9 +31,13 @@ public class Robot {
     private int shields;
     private int shots;
     private RobotStatus status;
+    private Position pos;
+    private final Position TOP_LEFT = new Position(-200,100);
+    private final Position BOTTOM_RIGHT = new Position(100,-200);
 
-
-    public Robot(String robotName) {
+    public Robot(String robotName)
+    {
+        this.pos = new Position(0,0);
         this.robotName = robotName;
         this.position = new ArrayList<>();
         this.position.add(0); // Randomly generated
@@ -57,6 +61,30 @@ public class Robot {
 
     public void setPosition(List<Integer> position) {
         this.position = position;
+    }
+
+    public boolean updatePosition(int nrSteps)
+    {
+        int newX = this.pos.getX();
+        int newY = this.pos.getY();
+        //boolean is_blocked = false;
+
+        switch (this.getDirection())
+        {
+            case "NORTH": newY = newY + nrSteps;
+            case "EAST": newX = newX + nrSteps;
+            case "SOUTH": newY = newY - nrSteps;
+            case "WEST": newX = newX - nrSteps;
+        }
+
+        Position newPosition = new Position(newX, newY);
+
+        if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT))
+        {
+            this.pos = newPosition;
+            return true;
+        }
+        return false;
     }
 
     public String getDirection() {
