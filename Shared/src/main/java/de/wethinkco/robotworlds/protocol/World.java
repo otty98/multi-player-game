@@ -116,12 +116,47 @@ public class World {
         * */
         List<IWorldObject> list = new ArrayList<>();
         for(Position edgePosition : positions){
+
+            // checking for obstacles
             for (IObstacle obstacle : obstacles) {
                 if (obstacle.isPathBlocked(robotPosition, edgePosition)) {
                     list.add(obstacle);
                 }
             }
+
+            // checking for robots
+            for (Robot robot : connectedRobots){
+                if (robot.isRobotInPath(robotPosition, edgePosition)) {
+                    list.add(robot);
+                }
+            }
+
+            // checking for edges
+            checkEdges(list, edgePosition);
         }
         return list;
+    }
+
+    private void checkEdges(List<IWorldObject> list, Position edgePosition) {
+        if(edgePosition.getX() >= right){
+            Edge newEdge = new Edge();
+            newEdge.addEdgePosition(new Position(right, edgePosition.getY()));
+            list.add(newEdge);
+        }
+        if(edgePosition.getX() <= left){
+            Edge newEdge = new Edge();
+            newEdge.addEdgePosition(new Position(left, edgePosition.getY()));
+            list.add(newEdge);
+        }
+        if(edgePosition.getY() >= top){
+            Edge newEdge = new Edge();
+            newEdge.addEdgePosition(new Position(edgePosition.getX(), top));
+            list.add(newEdge);
+        }
+        if(edgePosition.getY() <= bottom){
+            Edge newEdge = new Edge();
+            newEdge.addEdgePosition(new Position(edgePosition.getX(), bottom));
+            list.add(newEdge);
+        }
     }
 }
