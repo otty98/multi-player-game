@@ -1,12 +1,14 @@
 package de.wethinkco.robotworlds.protocol.robots;
 
+import de.wethinkco.robotworlds.protocol.IWorldObject;
+import de.wethinkco.robotworlds.protocol.Position;
 import de.wethinkco.robotworlds.protocol.RobotStatus;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class Robot {
+public class Robot implements IWorldObject {
     private String robotName;
     private List<Integer> position = null;
     private String direction;
@@ -85,5 +87,10 @@ public class Robot {
 
     public String getRobotName() {
         return robotName;
+    }
+
+    @Override
+    public List<Position> getObstacles() {
+        return null;
     }
 }

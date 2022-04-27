@@ -98,20 +98,28 @@ public class World {
         * */
     }
 
-    public List<IObstacle> obstaclesInDirection(String direction, Position robotPosition){
-        Position edgePosition = null;
-        switch (direction)
-        {
-            case "NORTH" : edgePosition = new Position(robotPosition.getX(),robotPosition.getY() + this.visibility); break;
-            case "SOUTH" : edgePosition = new Position(robotPosition.getX(),robotPosition.getY() - this.visibility); break;
-            case "EAST" : edgePosition = new Position(robotPosition.getX() + this.visibility, robotPosition.getY()); break;
-            case "WEST" : edgePosition = new Position(robotPosition.getX() - this.visibility , robotPosition.getY()); break;
-        }
+        /*
+     1. create a list of the positions
+     2. remove the switch case
+     3. add every new Position into this new list
+         */
 
-        List<IObstacle> list = new ArrayList<>();
-        for (IObstacle obstacle : obstacles) {
-            if (obstacle.isPathBlocked(robotPosition, edgePosition)) {
-                list.add(obstacle);
+    public List<IWorldObject> obstaclesInDirection(Position robotPosition){
+        List<Position> positions = new ArrayList<>();
+        positions.add(new Position(robotPosition.getX(),robotPosition.getY() + this.visibility));
+        positions.add(new Position(robotPosition.getX(),robotPosition.getY() - this.visibility));
+        positions.add(new Position(robotPosition.getX() + this.visibility, robotPosition.getY()));
+        positions.add(new Position(robotPosition.getX() - this.visibility, robotPosition.getY()));
+
+        /*
+        * the robot looks in all directions
+        * */
+        List<IWorldObject> list = new ArrayList<>();
+        for(Position edgePosition : positions){
+            for (IObstacle obstacle : obstacles) {
+                if (obstacle.isPathBlocked(robotPosition, edgePosition)) {
+                    list.add(obstacle);
+                }
             }
         }
         return list;
