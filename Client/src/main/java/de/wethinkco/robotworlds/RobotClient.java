@@ -2,6 +2,7 @@ package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.robots.AssaultRobot;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
@@ -86,7 +87,7 @@ public class RobotClient {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
-                    System.out.println(jsonResponseFromServer);
+//                    System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
                     //TODO: handle the response, update the local state of the robot.
                     if(message.getResult().equalsIgnoreCase("ok")){

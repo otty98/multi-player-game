@@ -77,7 +77,7 @@ public class ClientHandler implements Runnable {
 //    message: "Could not parse arguments"
 //  }
 //}
-                System.out.println(jsonFromClient);
+//                System.out.println(jsonFromClient);
 
                 if (jsonFromClient.equals("null")) {
                     Map<String, Object> mapData = new HashMap<>();

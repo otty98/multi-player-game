@@ -1,5 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
+import de.wethinkco.robotworlds.protocol.robots.Robot;
+
 import de.wethinkco.robotworlds.protocol.robots.*;
 
 import java.util.HashMap;
