@@ -21,6 +21,23 @@ public class TurnRequestMessage extends RequestMessage
         String currentDirection = target.getDirection();
         Map<String, Object> mapData = new HashMap<>();
 
+        if(directionSignal.equalsIgnoreCase("right"))
+        {
+            switch(currentDirection)
+            {
+                case "NORTH":
+                    target.setDirection("EAST");
+                case "EAST":
+                    target.setDirection("SOUTH");
+                case "SOUTH":
+                    target.setDirection("WEST");
+                case "WEST":
+                    target.setDirection("NORTH");
+            }
+
+            mapData.put("message", "Done");
+            return new SuccessResponseMessage("OK",mapData);
+        }
         return null;
     }
 }
