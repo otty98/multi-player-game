@@ -30,9 +30,16 @@ public class LaunchRequestMessage extends RequestMessage{
 
         Map<String, Object> mapData = new HashMap<>();
 
+
         if (target == null){
             Robot newRobot = Robot.createRobot((String) this.getArguments().get(1),
                     (String) this.getArguments().get(0));
+
+            if (newRobot == null){
+                mapData.put("message", "Invalid make provided");
+                return new ErrorResponseMessage("ERROR", mapData);
+            }
+
             world.addRobot(newRobot);
             mapData = mapNewRobot(newRobot);
             //return success with "OK", mapData, state
@@ -43,8 +50,9 @@ public class LaunchRequestMessage extends RequestMessage{
             mapData.put("message", "Robot name already in use");
             return new ErrorResponseMessage("ERROR", mapData);
         }
-
-        mapData.put("message", "You are only allowed 1 robot launched at a time.");
+        //TODO: Find out how to check if client has already launched a robot.
+        // Also find out whether the launch robot name is the same as their current robot.
+        mapData.put("message", "Error with launch");
 
         // Error message stating that the user already has a robot launched.
         return new ErrorResponseMessage("ERROR", mapData);
