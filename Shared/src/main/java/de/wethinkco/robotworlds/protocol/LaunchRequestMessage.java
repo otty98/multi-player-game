@@ -16,7 +16,7 @@ public class LaunchRequestMessage extends RequestMessage{
     public Map<String, Object> mapNewRobot(Robot robot){
         Map<String, Object> mappedRobot = new HashMap<>();
 
-        // mappedRobot.put("position", robot.getRobotPos());
+        mappedRobot.put("position", robot.getPosition());
         // mappedRobot.put("visibility", robot.getVisibility());
         // mappedRobot.put("reload", robot.getReload());
         // mappedRobot.put("repair", robot.getRepair());
@@ -36,6 +36,7 @@ public class LaunchRequestMessage extends RequestMessage{
             world.addRobot(newRobot);
             mapData = mapNewRobot(newRobot);
             //return success with "OK", mapData, state
+            return new SuccessResponseMessage("OK", mapData);
 
         } else if (target.getRobotName().equalsIgnoreCase(getRobot())){
             //return error saying that robot name is already in use
