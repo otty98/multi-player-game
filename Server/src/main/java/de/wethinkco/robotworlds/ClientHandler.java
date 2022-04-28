@@ -43,12 +43,12 @@ public class ClientHandler implements Runnable {
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             // When a client connects their username is sent.
-            String[] splitInitInput = bufferedReader.readLine().split(" ");
-            this.clientUsername = splitInitInput[0];
-            this.clientMake = splitInitInput[1];
+//            String[] splitInitInput = bufferedReader.readLine().split(" ");
+//            this.clientUsername = splitInitInput[0];
+//            this.clientMake = splitInitInput[1];
             // Add the new robot client to the array so they can can interact on server with other robots.
             this.world.generateObstacles();
-            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
+//            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
@@ -89,7 +89,7 @@ public class ClientHandler implements Runnable {
     private void HandleRequestMessage(RequestMessage requestMessage) {
         ResponseMessage responseMessage = null;
 
-        if (requestMessage.getRobot().equals("")){
+        if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "No robot launched");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
@@ -100,6 +100,7 @@ public class ClientHandler implements Runnable {
                     && responseMessage instanceof SuccessResponseMessage){
                 this.clientUsername = requestMessage.getRobot();
             }
+            System.out.println(this.clientUsername);
         }
 
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);

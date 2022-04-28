@@ -31,7 +31,7 @@ public class RobotClient {
     public RobotClient(){
     }
 
-    public RobotClient(Socket socket, String launchJson) {
+    public RobotClient(Socket socket) {
         try {
             this.socket = socket;
             this.username = "";
@@ -58,8 +58,21 @@ public class RobotClient {
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
             while (socket.isConnected()) {
 
-                System.out.print("Enter Command: ");
-                commandString = scanner.nextLine();
+
+                InputValidation inputVal = new InputValidation();
+
+                if (start) {
+                    while (start) {
+                        System.out.println("Use format - 'launch (make) (robot_name)' to launch your robot! " +
+                                "//Type help for list of Robot makes");
+                        System.out.print("Enter launch command: ");
+                        commandString = scanner.nextLine();
+                        start = inputVal.isLaunch(commandString);
+                    }
+                } else {
+                    System.out.print("Enter Command: ");
+                    commandString = scanner.nextLine();
+                }
 
                 RequestMessage requestMessage = HandleCommand(commandString);
                 String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
@@ -87,7 +100,7 @@ public class RobotClient {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
-//                    System.out.println(jsonResponseFromServer);
+                    System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
                     //TODO: handle the response, update the local state of the robot.
                     if(message.getResult().equalsIgnoreCase("ok")){
@@ -126,29 +139,9 @@ public class RobotClient {
 
     // Run the program.
     public static void main(String[] args) throws IOException {
-        String launchString = "";
 
-        InputValidation inputVal = new InputValidation();
         // Get a username for the user and a socket connection.
         Scanner scanner = new Scanner(System.in);
-
-        String username;
-        String make;
-        String launchJson;
-
-        if (start) {
-            while (start) {
-                System.out.println("Use format - 'launch (make) (robot_name)' to launch your robot! " +
-                        "//Type help for list of Robot makes");
-                System.out.print("Enter launch command: ");
-                launchString = scanner.nextLine();
-                start = inputVal.isLaunch(launchString);
-            }
-        }
-
-        RequestMessage launchRequest = RequestMessage.createRequest(launchString.split(" ")[2], launchString);
-        System.out.println(launchRequest.getClass().getTypeName());
-        launchJson = new JsonHelper().RequestMessageToJson(launchRequest);
 
 //        System.out.print("Enter IP: ");
 //        String ip = scanner.nextLine();
@@ -166,7 +159,7 @@ public class RobotClient {
         Socket socket = new Socket("localhost", 1234);
 
         // Pass the socket and give the robotClient a username.
-        RobotClient robotClient = new RobotClient(socket, launchJson);
+        RobotClient robotClient = new RobotClient(socket);
         // Infinite loop to read and send messages from the server.
         robotClient.listenForMessage();
         robotClient.sendMessage();
