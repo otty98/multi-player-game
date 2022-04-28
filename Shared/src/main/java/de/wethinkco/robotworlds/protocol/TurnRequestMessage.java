@@ -34,10 +34,28 @@ public class TurnRequestMessage extends RequestMessage
                 case "WEST":
                     target.setDirection("NORTH");
             }
-
-            mapData.put("message", "Done");
-            return new SuccessResponseMessage("OK",mapData);
         }
-        return null;
+        else if(directionSignal.equalsIgnoreCase("left"))
+        {
+            switch (currentDirection)
+            {
+                case "NORTH":
+                    target.setDirection("WEST");
+                case "EAST":
+                    target.setDirection("SOUTH");
+                case "SOUTH":
+                    target.setDirection("EAST");
+                case "WEST":
+                    target.setDirection("NORTH");
+            }
+        }
+        else
+        {
+            mapData.put("message", "Invalid arguments provided.");
+            return new ErrorResponseMessage("Error",mapData);
+        }
+
+        mapData.put("message", "Done");
+        return new SuccessResponseMessage("OK",mapData);
     }
 }
