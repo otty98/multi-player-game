@@ -2,7 +2,9 @@ package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class LaunchRequestMessage extends RequestMessage{
 
@@ -11,9 +13,40 @@ public class LaunchRequestMessage extends RequestMessage{
         super(robotName, "launch", arguments);
     }
 
+    public Map<String, Object> mapNewRobot(Robot robot){
+        Map<String, Object> mappedRobot = new HashMap<>();
+
+        // mappedRobot.put("position", robot.getRobotPos());
+        // mappedRobot.put("visibility", robot.getVisibility());
+        // mappedRobot.put("reload", robot.getReload());
+        // mappedRobot.put("repair", robot.getRepair());
+        mappedRobot.put("shield", robot.getShields());
+
+        return mappedRobot;
+    }
+
     @Override
     public ResponseMessage execute(Robot target, World world) {
-        return null;
+
+        Map<String, Object> mapData = new HashMap<>();
+
+        if (target == null){
+            Robot newRobot = Robot.createRobot((String) this.getArguments().get(1),
+                    (String) this.getArguments().get(0));
+            world.addRobot(newRobot);
+            mapData = mapNewRobot(newRobot);
+            //return success with "OK", mapData, state
+
+        } else if (target.getRobotName().equalsIgnoreCase(getRobot())){
+            //return error saying that robot name is already in use
+            mapData.put("message", "Robot name already in use");
+            return new ErrorResponseMessage("ERROR", mapData);
+        }
+
+        mapData.put("message", "You are only allowed 1 robot launched at a time.");
+
+        // Error message stating that the user already has a robot launched.
+        return new ErrorResponseMessage("ERROR", mapData);
     }
 
     public LaunchRequestMessage(String robot, String command, List<Object> arguments) {

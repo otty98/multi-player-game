@@ -1,11 +1,8 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.helpers.JsonHelper;
-import de.wethinkco.robotworlds.protocol.ErrorResponseMessage;
-import de.wethinkco.robotworlds.protocol.RequestMessage;
-import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
-import de.wethinkco.robotworlds.protocol.World;
 
 import java.io.*;
 import java.net.Socket;
@@ -46,12 +43,10 @@ public class ClientHandler implements Runnable {
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             // When a client connects their username is sent.
-            String[] splitInitInput = bufferedReader.readLine().split(" ");
-            this.clientUsername = splitInitInput[0];
-            this.clientMake = splitInitInput[1];
+//            String launchJson = bufferedReader.readLine();
             // Add the new robot client to the array so they can can interact on server with other robots.
             this.world.generateObstacles();
-            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
+//            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
@@ -70,13 +65,6 @@ public class ClientHandler implements Runnable {
             try {
                 // Read what the client sent and then send it to every other client.
                 jsonFromClient = bufferedReader.readLine();
-                // TODO: check if the Json from client is null, return and error response message, else handle request message
-//                {
-//  "result": "ERROR",
-//  "data": {
-//    message: "Could not parse arguments"
-//  }
-//}
                 System.out.println(jsonFromClient);
 
                 if (jsonFromClient.equals("null")) {
@@ -97,10 +85,23 @@ public class ClientHandler implements Runnable {
     }
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
+        ResponseMessage responseMessage = null;
 
-        Robot robot = this.world.getRobotByName(this.clientUsername);
-        ResponseMessage responseMessage = requestMessage.execute(robot, this.world);
+        if (requestMessage.getRobot().equals("")){
+            Map<String, Object> mapData = new HashMap<>();
+            mapData.put("message", "No robot launched");
+            responseMessage = new ErrorResponseMessage("ERROR", mapData);
+        } else {
+            Robot robot = this.world.getRobotByName(this.clientUsername);
+            responseMessage = requestMessage.execute(robot, this.world);
+            if (requestMessage instanceof LaunchRequestMessage
+                    && responseMessage instanceof SuccessResponseMessage){
+                this.clientUsername = requestMessage.getRobot();
+            }
+        }
+
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
+
         try {
             this.bufferedWriter.write(jsonToSend);
             this.bufferedWriter.newLine();
