@@ -62,7 +62,7 @@ public class Server implements Runnable {
             List<IObstacle> list = new ArrayList<IObstacle>();
 
             // Listen for connections (clients to connect) on port 1234.
-            IObstacle obstacle = new SquareObstacle();
+            IObstacle obstacle = new SquareObstacle(1,1);
             list.add(obstacle);
             world = new World(list);
 
