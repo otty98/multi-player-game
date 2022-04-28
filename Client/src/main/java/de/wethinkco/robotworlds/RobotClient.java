@@ -1,8 +1,8 @@
 package de.wethinkco.robotworlds;
 
+import de.wethinkco.robotworlds.protocol.LaunchRequestMessage;
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
-import de.wethinkco.robotworlds.protocol.robots.AssaultRobot;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
@@ -17,7 +17,7 @@ import java.util.Scanner;
 
 public class RobotClient {
 
-    public static boolean start = true;
+    public boolean launch = false;
 
     // A client has a socket to connect to the server and a reader and writer to receive and send messages respectively.
     private Socket socket;
@@ -56,25 +56,23 @@ public class RobotClient {
             Scanner scanner = new Scanner(System.in);
             String commandString = null;
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
+
             while (socket.isConnected()) {
 
-
-                InputValidation inputVal = new InputValidation();
-
-                if (start) {
-                    while (start) {
-                        System.out.println("Use format - 'launch (make) (robot_name)' to launch your robot! " +
-                                "//Type help for list of Robot makes");
-                        System.out.print("Enter launch command: ");
-                        commandString = scanner.nextLine();
-                        start = inputVal.isLaunch(commandString);
-                    }
-                } else {
-                    System.out.print("Enter Command: ");
-                    commandString = scanner.nextLine();
+                if (!launch){
+                    System.out.println("Make sure to launch your robot before you do anything else!"
+                            + " (use format 'launch (make) (robot_name)'");
                 }
 
+                System.out.print("Enter Command: ");
+                commandString = scanner.nextLine();
+
                 RequestMessage requestMessage = HandleCommand(commandString);
+
+                //Checks if username is blank and requestMessage is a launch message
+                // Then assigns username if conditions meet
+                checkUsername(requestMessage);
+
                 String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
                 bufferedWriter.write(jsonToSend);
                 bufferedWriter.newLine();
@@ -91,6 +89,27 @@ public class RobotClient {
         return RequestMessage.createRequest(this.username, commandString);
     }
 
+    private void handleResponse(ResponseMessage responseMessage){
+
+        if (responseMessage.getData().containsKey("message")){
+            switch( (String) responseMessage.getData().get("message")){
+                case ("Invalid make provided"):
+                    this.username = "";
+                    this.launch = false;
+                    System.out.println("Invalid make provided. Please make sure your formatting is correct.");
+                case ("Robot name already in use"):
+                    this.username = "";
+                    this.launch = false;
+                    System.out.println("Another player has launched a robot with the same name.");
+                    System.out.println("Please launch with a different name!");
+                case ("Robot name is launched is same as clientUsername"):
+                    System.out.println("You are only allowed a maximum of 1 robot at a time!");
+                    System.out.println("\033[3m(and you used the same name...)\033[0m");
+            }
+        }
+
+    }
+
     // Listening for a message is blocking so need a separate thread for that.
     public void listenForMessage() {
         new Thread(() -> {
@@ -102,10 +121,12 @@ public class RobotClient {
                     jsonResponseFromServer = bufferedReader.readLine();
                     System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
+
                     //TODO: handle the response, update the local state of the robot.
                     if(message.getResult().equalsIgnoreCase("ok")){
                         this.state = ((SuccessResponseMessage)message).getState();
                     }
+                    handleResponse(message);
                 } catch (IOException e) {
                     // Close everything gracefully.
                     closeEverything(socket, bufferedReader, bufferedWriter);
@@ -134,6 +155,13 @@ public class RobotClient {
             }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public void checkUsername(RequestMessage launchMessage){
+        if (this.username.equalsIgnoreCase("") && launchMessage instanceof LaunchRequestMessage){
+            this.username = (String) launchMessage.getArguments().get(1);
+            this.launch = true;
         }
     }
 
