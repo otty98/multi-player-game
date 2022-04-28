@@ -53,7 +53,6 @@ public abstract class RequestMessage {
     public static RequestMessage createRequest(String robot, String request){
         String[] splitCommands = request.split(" ");
         String command = splitCommands[0];
-
         List<Object> args = new ArrayList<>();
 
         if (splitCommands.length > 1) {
@@ -75,6 +74,8 @@ public abstract class RequestMessage {
                 return new ReloadRequestMessage(robot);
             case "repair":
                 return new RepairRequestMessage(robot);
+            case "launch":
+                return new LaunchRequestMessage(robot, args);
             default:
                 System.out.println("Invalid command.");
         }

@@ -31,11 +31,11 @@ public class RobotClient {
     public RobotClient(){
     }
 
-    public RobotClient(Socket socket, String username, String make) {
+    public RobotClient(Socket socket, String launchJson) {
         try {
             this.socket = socket;
-            this.username = username;
-            this.make = make;
+            this.username = "";
+            this.make = "";
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
         } catch (IOException e) {
@@ -48,10 +48,10 @@ public class RobotClient {
     public void sendMessage() {
 
         try {
-            // Initially send the username of the client.
-            bufferedWriter.write(username + " " + make);
-            bufferedWriter.newLine();
-            bufferedWriter.flush();
+//            // Initially send the username of the client.
+//            bufferedWriter.write(username + " " + make);
+//            bufferedWriter.newLine();
+//            bufferedWriter.flush();
             // Create a scanner for user input.
             Scanner scanner = new Scanner(System.in);
             String commandString = null;
@@ -134,6 +134,7 @@ public class RobotClient {
 
         String username;
         String make;
+        String launchJson;
 
         if (start) {
             while (start) {
@@ -145,9 +146,9 @@ public class RobotClient {
             }
         }
 
-        String[] splitLaunch = launchString.split(" ");
-        make = splitLaunch[1];
-        username = splitLaunch[2];
+        RequestMessage launchRequest = RequestMessage.createRequest(launchString.split(" ")[2], launchString);
+        System.out.println(launchRequest.getClass().getTypeName());
+        launchJson = new JsonHelper().RequestMessageToJson(launchRequest);
 
 //        System.out.print("Enter IP: ");
 //        String ip = scanner.nextLine();
@@ -165,7 +166,7 @@ public class RobotClient {
         Socket socket = new Socket("localhost", 1234);
 
         // Pass the socket and give the robotClient a username.
-        RobotClient robotClient = new RobotClient(socket, username, make);
+        RobotClient robotClient = new RobotClient(socket, launchJson);
         // Infinite loop to read and send messages from the server.
         robotClient.listenForMessage();
         robotClient.sendMessage();
