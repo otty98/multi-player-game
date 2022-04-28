@@ -6,7 +6,6 @@ import org.codehaus.jackson.annotate.JsonSubTypes;
 import org.codehaus.jackson.annotate.JsonTypeInfo;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 
@@ -22,7 +21,7 @@ import java.util.List;
         @JsonSubTypes.Type(value = SniperRobot.class, name = "sniper"),
         @JsonSubTypes.Type(value = SpyRobot.class, name = "spy"),
 })
-public class Robot {
+public class Robot implements IWorldObject{
     @JsonIgnore int MAX_SHOTS;
 
     private String robotName;
@@ -31,9 +30,16 @@ public class Robot {
     private int shields;
     private int shots;
     private RobotStatus status;
+    @JsonIgnore
+    private Position robotPosition;
+    @JsonIgnore
+    private final Position TOP_LEFT = new Position(-200,100);
+    @JsonIgnore
+    private final Position BOTTOM_RIGHT = new Position(100,-200);
 
-
-    public Robot(String robotName) {
+    public Robot(String robotName)
+    {
+        this.robotPosition = new Position(0,0);
         this.robotName = robotName;
         this.position = new ArrayList<>();
         this.position.add(0); // Randomly generated
@@ -57,6 +63,32 @@ public class Robot {
 
     public void setPosition(List<Integer> position) {
         this.position = position;
+    }
+
+    public boolean updatePosition(int nrSteps)
+    {
+        int newX = this.robotPosition.getX();
+        int newY = this.robotPosition.getY();
+        //boolean is_blocked = false;
+
+        switch (this.getDirection())
+        {
+            case "NORTH": newY = newY + nrSteps;
+            case "EAST": newX = newX + nrSteps;
+            case "SOUTH": newY = newY - nrSteps;
+            case "WEST": newX = newX - nrSteps;
+        }
+
+        Position newPosition = new Position(newX, newY);
+
+        if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT))
+        {
+            this.robotPosition = newPosition;
+            this.position.set(0, newX);
+            this.position.set(1, newY);
+            return true;
+        }
+        return false;
     }
 
     public String getDirection() {
@@ -129,5 +161,55 @@ public class Robot {
                 return new RunnerRobot(robotName);
         }
         return null;
+    }
+
+    @Override
+    public List<Position> getObstacles() {
+        List<Position> obstacles = new ArrayList<>();
+        obstacles.add(this.robotPosition);
+        return null;
+    }
+
+    public boolean isRobotInPath(Position robotPosition, Position edgePosition) {
+        if (robotPosition.getX() == edgePosition.getX() && robotPosition.getY() != edgePosition.getY()) {
+            boolean forwardMovement = edgePosition.getY() > robotPosition.getY() ? true : false;
+            if (forwardMovement) {
+                for (int y = robotPosition.getY(); y <= edgePosition.getY(); y++) {
+                    final Position currentPosition = new Position(edgePosition.getX(), y);
+                    if (currentPosition == this.robotPosition) {
+                        return true;
+                    }
+                }
+            } else {
+                for (int y = edgePosition.getY(); y >= edgePosition.getY(); y--) {
+                    final Position currentPosition = new Position(edgePosition.getX(), y);
+                    if (currentPosition == this.robotPosition) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } else if (robotPosition.getY() == edgePosition.getY() && robotPosition.getX() != edgePosition.getX()) {
+            // handle change in X
+            boolean forwardMovement = edgePosition.getX() > robotPosition.getX() ? true : false;
+            if (forwardMovement) {
+                for (int x = robotPosition.getX(); x <= edgePosition.getX(); x++) {
+                    final Position currentPosition = new Position(x, robotPosition.getY());
+                    if (currentPosition == this.robotPosition) {
+                        return true;
+                    }
+                }
+            } else {
+                for (int x = robotPosition.getX(); x >= edgePosition.getX(); x--) {
+                    final Position currentPosition = new Position(x, robotPosition.getY());
+                    if (currentPosition == this.robotPosition){
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } else {
+            throw new RuntimeException("Invalid path");
+        }
     }
 }

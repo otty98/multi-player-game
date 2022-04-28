@@ -2,9 +2,9 @@ package de.wethinkco.robotworlds.protocol;
 
 import java.util.List;
 
-public interface IObstacle {
+public interface IObstacle extends IWorldObject{
     void generateObstacles();
-    List<Position>getObstacles();
+
     boolean isPathBlocked(Position oldPosition, Position newPosition);
     boolean isPositionBlocked(Position newPosition);
 

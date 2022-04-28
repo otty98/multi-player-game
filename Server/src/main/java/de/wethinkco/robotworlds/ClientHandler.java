@@ -43,10 +43,12 @@ public class ClientHandler implements Runnable {
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             // When a client connects their username is sent.
-//            String launchJson = bufferedReader.readLine();
+            String[] splitInitInput = bufferedReader.readLine().split(" ");
+            this.clientUsername = splitInitInput[0];
+            this.clientMake = splitInitInput[1];
             // Add the new robot client to the array so they can can interact on server with other robots.
             this.world.generateObstacles();
-//            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
+            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
