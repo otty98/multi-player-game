@@ -24,7 +24,6 @@ public class RobotClient {
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String username;
-    private String make;
     private final JsonHelper jsonHelper = new JsonHelper();
     private Robot state;
 
@@ -35,7 +34,6 @@ public class RobotClient {
         try {
             this.socket = socket;
             this.username = "";
-            this.make = "";
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
         } catch (IOException e) {
@@ -97,11 +95,13 @@ public class RobotClient {
                     this.username = "";
                     this.launch = false;
                     System.out.println("Invalid make provided. Please make sure your formatting is correct.");
+
                 case ("Robot name already in use"):
                     this.username = "";
                     this.launch = false;
                     System.out.println("Another player has launched a robot with the same name.");
                     System.out.println("Please launch with a different name!");
+
                 case ("Robot name is launched is same as clientUsername"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
                     System.out.println("\033[3m(and you used the same name...)\033[0m");
