@@ -44,32 +44,6 @@ public class InputValidation {
         return true;
     }
 
-    public boolean isLaunch(String input){
-
-        input = input.toLowerCase();
-        String[] splitInput = input.split(" ");
-
-        if (splitInput.length == 3){
-            if (!splitInput[0].equalsIgnoreCase("launch")){
-                return true;
-            }
-            if (!checkMakes(splitInput[1])){
-                return true;
-            }
-            return false;
-        } else if (input.equalsIgnoreCase("help")){
-            outputMakes();
-        }
-
-        return true;
-    }
-
-    public boolean checkMakes(String make){
-        String[] MAKES = new String[]{"spy", "runner", "assault", "heavy", "sniper"};
-
-        return Arrays.asList(MAKES).contains(make.toLowerCase(Locale.ROOT));
-    }
-
     public static void outputMakes(){
         System.out.println("Spy - Close ranged robot that is allowed " +
                 "to take up to 5 shots all dealing 1 damage each.");
