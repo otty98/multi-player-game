@@ -1,5 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
+import de.wethinkco.robotworlds.GridSize;
+import de.wethinkco.robotworlds.RobotVisionField;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
 import java.util.ArrayList;
@@ -9,17 +11,13 @@ public class World {
 
     private final List<Robot> connectedRobots = new ArrayList<>();
 
-    // hard-coded world
     private final Position CENTRE = new Position(0, 0);
-    private final int top = 200;
-    private final int left = -100;
-    private final int right = 100;
-    private final int bottom = -200;
+    private final int right = GridSize.getWidth();
+    private final int bottom = -GridSize.getHeight();
+    private final int top = GridSize.getHeight();
+    private final int left = -GridSize.getWidth();
 
-/**
- * The visibility field is hard coded for now, until the World is configurable.
- */
-    private final int visibility = 10;
+    private final int visibility = RobotVisionField.getVisibilityField();
 
     private final List<IObstacle> obstacles;
 
@@ -29,11 +27,6 @@ public class World {
 
     public boolean isNewPositionAllowed(Position position) {
         return obstacles
-                /**
-                 * .stream is used to iterate through lists
-                 * .anyMatch is called on the stream. If anyMatch is true then it means there is a position that's blocked
-                 */
-
                 .stream()
                 .anyMatch(obstacle-> obstacle.isPositionBlocked(position));
     }
@@ -42,10 +35,6 @@ public class World {
         return obstacles;
     }
 
-    /**
-     * ConnectedRobots - is a list of the Robots connecting to the server
-     * Called in client handler
-     */
     public void addRobot(Robot newRobot) {
         connectedRobots.add(newRobot);
     }
@@ -56,9 +45,6 @@ public class World {
         }
     }
 
-/**
- * For every object in dump, it will override to a String.
- */
     @Override
     public String toString() {
         return "World{"
@@ -71,38 +57,13 @@ public class World {
         return connectedRobots;
     }
 
-    /**
-     * @param robot
-     * @return Robot
-     * Returns the first robot that matches the string robot name,
-     * or returns null if it is not in the connectedRobots list.
-     */
     public Robot getRobotByName(String robot) {
         return connectedRobots
                 .stream()
                 .filter(robotToCheck -> robotToCheck.getRobotName().equalsIgnoreCase(robot))
                 .findFirst()
                 .orElse(null);
-        /*
-        * for loop version:
-        * Robot toReturn = null
-        * for(int i =0; i< connectedRobots.size(); i++)
-        * {
-        *   Robot current = connectedRobots.get(i);
-        *   if(current.getRobotName().equalsIgnoreCase(robot))
-        *   {
-        *       toReturn = current
-        *       break;
-        *   }
-        * }
-        * */
     }
-
-        /*
-     1. create a list of the positions
-     2. remove the switch case
-     3. add every new Position into this new list
-         */
 
     public List<IWorldObject> obstaclesInDirection(Position robotPosition){
         List<Position> positions = new ArrayList<>();
@@ -111,27 +72,19 @@ public class World {
         positions.add(new Position(robotPosition.getX() + this.visibility, robotPosition.getY()));
         positions.add(new Position(robotPosition.getX() - this.visibility, robotPosition.getY()));
 
-        /*
-        * the robot looks in all directions
-        * */
         List<IWorldObject> list = new ArrayList<>();
         for(Position edgePosition : positions){
 
-            // checking for obstacles
             for (IObstacle obstacle : obstacles) {
                 if (obstacle.isPathBlocked(robotPosition, edgePosition)) {
                     list.add(obstacle);
                 }
             }
-
-            // checking for robots
             for (Robot robot : connectedRobots){
                 if (robot.isRobotInPath(robotPosition, edgePosition)) {
                     list.add(robot);
                 }
             }
-
-            // checking for edges
             checkEdges(list, edgePosition);
         }
         return list;

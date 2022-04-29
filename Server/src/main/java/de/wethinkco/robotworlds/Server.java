@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.IObstacle;
 import de.wethinkco.robotworlds.protocol.SquareObstacle;
 import de.wethinkco.robotworlds.protocol.World;
@@ -7,6 +8,7 @@ import de.wethinkco.robotworlds.protocol.World;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -19,6 +21,7 @@ import java.util.Scanner;
  */
 public class Server implements Runnable {
 
+    private static final int PORT = 5000;
     private final ServerSocket serverSocket;
     private World world;
 
@@ -30,11 +33,9 @@ public class Server implements Runnable {
         this.serverSocket = serverSocket;
     }
 
-    // Run the program.
     public static void main(String[] args) throws IOException {
-        ServerSocket serverSocket = new ServerSocket(1234);
+        ServerSocket serverSocket = new ServerSocket(PORT);
         Server server = new Server(serverSocket);
-        //listen for connections on another thread so that the Main thread is not blocked.
         Thread serverThread = new Thread(server);
         serverThread.start();
         Scanner in = new Scanner(System.in);
@@ -96,5 +97,18 @@ public class Server implements Runnable {
     @Override
     public void run() {
         startServer();
+    }
+
+    public static ServerConfig getConfig() {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            String projectRootPath = Paths.get("").toAbsolutePath().toString();
+            String configFilePath = projectRootPath.concat("/Server/src/Configuration.json");
+            ServerConfig serverConfig = mapper.readValue(Paths.get(configFilePath).toFile(), ServerConfig.class);
+            return serverConfig;
+        } catch (Exception ex) {
+            System.out.println("Failed to read from Server Config: " + ex.getMessage());
+            throw new RuntimeException(ex);
+        }
     }
 }
