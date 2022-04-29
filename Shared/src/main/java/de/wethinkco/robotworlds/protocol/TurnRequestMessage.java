@@ -1,10 +1,10 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 
 public class TurnRequestMessage extends RequestMessage
 {
@@ -12,6 +12,7 @@ public class TurnRequestMessage extends RequestMessage
     {
         super(robot, "turn", arguments);
     }
+
 
     @Override
     public ResponseMessage execute(Robot target, World world)
