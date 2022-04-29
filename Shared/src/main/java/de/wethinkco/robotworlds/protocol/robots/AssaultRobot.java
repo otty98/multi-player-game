@@ -6,6 +6,10 @@ import java.util.ArrayList;
 
 public class AssaultRobot extends Robot{
 
+    public AssaultRobot(){
+
+    }
+
     public AssaultRobot(String robotName){
         super(robotName);
         setMAX_SHOTS(3);
