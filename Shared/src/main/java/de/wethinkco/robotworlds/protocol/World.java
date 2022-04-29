@@ -1,5 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
+import de.wethinkco.robotworlds.GridSize;
+import de.wethinkco.robotworlds.RobotVisionField;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
 import java.util.ArrayList;
@@ -10,12 +12,12 @@ public class World {
     private final List<Robot> connectedRobots = new ArrayList<>();
 
     private final Position CENTRE = new Position(0, 0);
-    private final int top = 200;
-    private final int left = -100;
-    private final int right = 100;
-    private final int bottom = -200;
+    private final int right = GridSize.getWidth();
+    private final int bottom = -GridSize.getHeight();
+    private final int top = GridSize.getHeight();
+    private final int left = -GridSize.getWidth();
 
-    private final int visibility = 10;
+    private final int visibility = RobotVisionField.getVisibilityField();
 
     private final List<IObstacle> obstacles;
 
