@@ -67,7 +67,7 @@ public class ClientHandler implements Runnable {
             try {
                 // Read what the client sent and then send it to every other client.
                 jsonFromClient = bufferedReader.readLine();
-                System.out.println(jsonFromClient);
+                System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
                 if (jsonFromClient.equals("null")) {
                     Map<String, Object> mapData = new HashMap<>();
@@ -93,20 +93,24 @@ public class ClientHandler implements Runnable {
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "No robot launched");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
-        } else if(requestMessage.getRobot().equalsIgnoreCase(this.clientUsername) && requestMessage instanceof LaunchRequestMessage){
+
+        } else if(requestMessage.getRobot().equalsIgnoreCase(this.clientUsername) &&
+                    requestMessage instanceof LaunchRequestMessage){
+
             Map<String, Object> mapData = new HashMap<>();
-            mapData.put("message", "Robot name is launched is same as clientUsername");
+
+            mapData.put("message", "Robot already launched");
 
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
 
         } else {
             Robot robot = this.world.getRobotByName(this.clientUsername);
             responseMessage = requestMessage.execute(robot, this.world);
+
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
                 this.clientUsername = (String) requestMessage.getArguments().get(1);
             }
-            System.out.println(this.clientUsername);
         }
 
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
