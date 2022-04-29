@@ -4,18 +4,21 @@
 Robot worlds is a text-based multiplayer game that puts players against each other to fight their robots to the death!
 Who will reign victorious? There is only one way to find out...
 
-## To run the Client.java using Maven:
+## How to run
+### Running the Client:
+   - Open the directory containing the Client.jar in the terminal
+   - type "java -jar Client.jar"
+   - Enter the IP and the Port of the server when prompted
+   - Make sure to launch your robot before doing anything
+     (Ensure that you have Java 11 installed)
 
-1. (TODO: Change to allow the user edit a json/cfg file that allows them to change the ip that is needed to connect.)
-2. Open the robot worlds folder in the terminal.
-3. mvn compile
-4. mvn exec:java -Dexec.mainClass="de.wethinkco.robotworlds.Client"
+### Running the Server:
+   - Open the directory containing the Server.jar in the terminal
+   - type "java -jar Server.jar"
+   - Fin!
 
-## To run the Server.java using Maven:
-
-1. Follow the steps above.
-2. For step 4, do:
-   - mvn exec:java -Dexec.mainClass="de.wethinkco.robotworlds.Server"
+   - If the clients ask for an IP, in your terminal type "hostname -I" and the IP should appear.
+   - Type help in your running server application for a list of commands.
 
 
 ## Usable robot types
