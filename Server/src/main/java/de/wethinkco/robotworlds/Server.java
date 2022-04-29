@@ -21,6 +21,7 @@ import java.util.Scanner;
  */
 public class Server implements Runnable {
 
+    private static final int PORT = 5000;
     private final ServerSocket serverSocket;
     private World world;
 
@@ -32,11 +33,9 @@ public class Server implements Runnable {
         this.serverSocket = serverSocket;
     }
 
-    // Run the program.
     public static void main(String[] args) throws IOException {
-        ServerSocket serverSocket = new ServerSocket(1234);
+        ServerSocket serverSocket = new ServerSocket(PORT);
         Server server = new Server(serverSocket);
-        //listen for connections on another thread so that the Main thread is not blocked.
         Thread serverThread = new Thread(server);
         serverThread.start();
         Scanner in = new Scanner(System.in);
