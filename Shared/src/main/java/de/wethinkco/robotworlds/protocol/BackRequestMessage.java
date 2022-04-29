@@ -1,15 +1,19 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BackRequestMessage extends RequestMessage {
-    public BackRequestMessage(){}
 
-    public BackRequestMessage(String robot, List<Object> arguments) {
+public class BackRequestMessage extends RequestMessage
+{
+    public BackRequestMessage()
+    {
+    }
+
+    public BackRequestMessage(String robot, List<Object> arguments)
+    {
         super(robot, "back", arguments);
     }
 
@@ -25,18 +29,18 @@ public class BackRequestMessage extends RequestMessage {
             if(target.updatePosition(-nrSteps))
             {
                 mapData.put("message", "Done");
-                return new SuccessResponseMessage("OK",mapData);
+                return new SuccessResponseMessage("OK", mapData, target);
             }
             else
             {
                 mapData.put("message", "Sorry, I cannot go outside my safe zone.");
-                return new ErrorResponseMessage("Error",mapData);
+                return new ErrorResponseMessage("Error", mapData);
             }
         }
         else
         {
             mapData.put("message", "Too many arguments provided.");
-            return new ErrorResponseMessage("Error",mapData);
+            return new ErrorResponseMessage("Error", mapData);
         }
     }
 }
