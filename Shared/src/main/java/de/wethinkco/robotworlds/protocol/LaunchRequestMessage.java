@@ -30,8 +30,8 @@ public class LaunchRequestMessage extends RequestMessage{
 
         Map<String, Object> mapData = new HashMap<>();
 
-
         if (target == null){
+
             Robot newRobot = Robot.createRobot((String) this.getArguments().get(1),
                     (String) this.getArguments().get(0));
 
@@ -40,19 +40,22 @@ public class LaunchRequestMessage extends RequestMessage{
                 return new ErrorResponseMessage("ERROR", mapData);
             }
 
+            if (!(world.getRobotByName((String) getArguments().get(1)) == null)){
+                mapData.put("message", "Robot name already in use");
+
+                // Error message stating that the user already has a robot launched.
+                return new ErrorResponseMessage("ERROR", mapData);
+            }
+
             world.addRobot(newRobot);
             mapData = mapNewRobot(newRobot);
             //return success with "OK", mapData, state
             return new SuccessResponseMessage("OK", mapData);
 
-        } else if (target.getRobotName().equalsIgnoreCase(getRobot())){
-            //return error saying that robot name is already in use
-            mapData.put("message", "Robot name already in use");
-            return new ErrorResponseMessage("ERROR", mapData);
         }
         //TODO: Find out how to check if client has already launched a robot.
         // Also find out whether the launch robot name is the same as their current robot.
-        mapData.put("message", "Error with launch");
+        mapData.put("message", "Robot already launched");
 
         // Error message stating that the user already has a robot launched.
         return new ErrorResponseMessage("ERROR", mapData);
