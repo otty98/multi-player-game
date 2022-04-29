@@ -95,15 +95,19 @@ public class RobotClient {
                     this.username = "";
                     this.launch = false;
                     System.out.println("Invalid make provided. Please make sure your formatting is correct.");
+                    break;
 
                 case ("Robot name already in use"):
                     this.username = "";
                     this.launch = false;
                     System.out.println("Another player has launched a robot with the same name.");
                     System.out.println("Please launch with a different name!");
+                    break;
 
                 case ("Robot already launched"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
+                    break;
+
             }
         }
 
@@ -183,7 +187,7 @@ public class RobotClient {
 //        }
 
         // Create a socket to connect to the server.
-        Socket socket = new Socket("localhost", 1234);
+        Socket socket = new Socket("localhost", 5000);
 
         // Pass the socket and give the robotClient a username.
         RobotClient robotClient = new RobotClient(socket);
