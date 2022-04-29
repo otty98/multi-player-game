@@ -21,41 +21,50 @@ public class TurnRequestMessage extends RequestMessage
         String currentDirection = target.getDirection();
         Map<String, Object> mapData = new HashMap<>();
 
-        if(directionSignal.equalsIgnoreCase("right"))
+        if(getArguments().size()==1)
         {
-            switch(currentDirection)
+            if (directionSignal.equalsIgnoreCase("right"))
             {
-                case "NORTH":
-                    target.setDirection("EAST");
-                case "EAST":
-                    target.setDirection("SOUTH");
-                case "SOUTH":
-                    target.setDirection("WEST");
-                case "WEST":
-                    target.setDirection("NORTH");
+                switch (currentDirection)
+                {
+                    case "NORTH":
+                        target.setDirection("EAST");
+                    case "EAST":
+                        target.setDirection("SOUTH");
+                    case "SOUTH":
+                        target.setDirection("WEST");
+                    case "WEST":
+                        target.setDirection("NORTH");
+                }
             }
-        }
-        else if(directionSignal.equalsIgnoreCase("left"))
-        {
-            switch (currentDirection)
+            else if (directionSignal.equalsIgnoreCase("left"))
             {
-                case "NORTH":
-                    target.setDirection("WEST");
-                case "EAST":
-                    target.setDirection("SOUTH");
-                case "SOUTH":
-                    target.setDirection("EAST");
-                case "WEST":
-                    target.setDirection("NORTH");
+                switch (currentDirection)
+                {
+                    case "NORTH":
+                        target.setDirection("WEST");
+                    case "EAST":
+                        target.setDirection("SOUTH");
+                    case "SOUTH":
+                        target.setDirection("EAST");
+                    case "WEST":
+                        target.setDirection("NORTH");
+                }
             }
+            else
+            {
+                mapData.put("message", "Invalid arguments provided.");
+                return new ErrorResponseMessage("Error", mapData);
+            }
+
+            mapData.put("message", "Done");
+            return new SuccessResponseMessage("OK", mapData, target);
         }
         else
         {
-            mapData.put("message", "Invalid arguments provided.");
-            return new ErrorResponseMessage("Error",mapData);
+            mapData.put("message", "Too many arguments provided.");
+            return new ErrorResponseMessage("Error", mapData);
         }
-
-        mapData.put("message", "Done");
-        return new SuccessResponseMessage("OK",mapData);
     }
 }
+
