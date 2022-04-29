@@ -6,6 +6,7 @@ import org.codehaus.jackson.annotate.JsonSubTypes;
 import org.codehaus.jackson.annotate.JsonTypeInfo;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -71,12 +72,14 @@ public class Robot implements IWorldObject{
         int newY = this.robotPosition.getY();
         //boolean is_blocked = false;
 
-        switch (this.getDirection())
-        {
-            case "NORTH": newY = newY + nrSteps;
-            case "EAST": newX = newX + nrSteps;
-            case "SOUTH": newY = newY - nrSteps;
-            case "WEST": newX = newX - nrSteps;
+        if (this.getDirection().equals("NORTH")){
+            newY = newY + nrSteps;
+        } else if (this.getDirection().equals("EAST")){
+            newX = newX + nrSteps;
+        } else if (this.getDirection().equals("SOUTH")){
+            newY = newY - nrSteps;
+        } else if (this.getDirection().equals("WEST")) {
+            newX = newX - nrSteps;
         }
 
         Position newPosition = new Position(newX, newY);
@@ -86,6 +89,7 @@ public class Robot implements IWorldObject{
             this.robotPosition = newPosition;
             this.position.set(0, newX);
             this.position.set(1, newY);
+
             return true;
         }
         return false;
