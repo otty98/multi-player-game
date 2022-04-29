@@ -1,19 +1,15 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+public class BackRequestMessage extends RequestMessage {
+    public BackRequestMessage(){}
 
-public class BackRequestMessage extends RequestMessage
-{
-    public BackRequestMessage()
-    {
-    }
-
-    public BackRequestMessage(String robot, List<Object> arguments)
-    {
+    public BackRequestMessage(String robot, List<Object> arguments) {
         super(robot, "back", arguments);
     }
 
@@ -21,11 +17,12 @@ public class BackRequestMessage extends RequestMessage
     public ResponseMessage execute(Robot target, World world)
     {
         List<Object> args = getArguments();
-        int nrSteps = Integer.parseInt(args.get(0).toString());
         Map<String, Object> mapData = new HashMap<>();
 
         if(getArguments().size()==1)
         {
+            int nrSteps = Integer.parseInt(args.get(0).toString());
+
             if(target.updatePosition(-nrSteps))
             {
                 mapData.put("message", "Done");
@@ -37,9 +34,12 @@ public class BackRequestMessage extends RequestMessage
                 return new ErrorResponseMessage("Error", mapData);
             }
         }
-        else
+        else if (getArguments().size() > 1)
         {
             mapData.put("message", "Too many arguments provided.");
+            return new ErrorResponseMessage("Error", mapData);
+        } else {
+            mapData.put("message", "Not enough arguments provided.");
             return new ErrorResponseMessage("Error", mapData);
         }
     }

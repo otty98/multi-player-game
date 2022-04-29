@@ -8,6 +8,10 @@ import java.util.Map;
 
 public class TurnRequestMessage extends RequestMessage
 {
+    public TurnRequestMessage(){
+
+    }
+
     public TurnRequestMessage(String robot, List<Object> arguments)
     {
         super(robot, "turn", arguments);
@@ -18,12 +22,13 @@ public class TurnRequestMessage extends RequestMessage
     public ResponseMessage execute(Robot target, World world)
     {
         List<Object> args = getArguments();
-        String directionSignal = args.get(0).toString();
         String currentDirection = target.getDirection();
         Map<String, Object> mapData = new HashMap<>();
 
         if(getArguments().size()==1)
         {
+            String directionSignal = args.get(0).toString();
+
             if (directionSignal.equalsIgnoreCase("right"))
             {
                 switch (currentDirection)
@@ -61,9 +66,12 @@ public class TurnRequestMessage extends RequestMessage
             mapData.put("message", "Done");
             return new SuccessResponseMessage("OK", mapData, target);
         }
-        else
+        else if (getArguments().size() > 1)
         {
             mapData.put("message", "Too many arguments provided.");
+            return new ErrorResponseMessage("Error", mapData);
+        } else {
+            mapData.put("message", "Not enough arguments provided.");
             return new ErrorResponseMessage("Error", mapData);
         }
     }
