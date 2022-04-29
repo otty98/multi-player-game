@@ -102,9 +102,8 @@ public class RobotClient {
                     System.out.println("Another player has launched a robot with the same name.");
                     System.out.println("Please launch with a different name!");
 
-                case ("Robot name is launched is same as clientUsername"):
+                case ("Robot already launched"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
-                    System.out.println("\033[3m(and you used the same name...)\033[0m");
             }
         }
 
