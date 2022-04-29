@@ -94,15 +94,6 @@ public class ClientHandler implements Runnable {
             mapData.put("message", "No robot launched");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
 
-        } else if(requestMessage.getRobot().equalsIgnoreCase(this.clientUsername) &&
-                    requestMessage instanceof LaunchRequestMessage){
-
-            Map<String, Object> mapData = new HashMap<>();
-
-            mapData.put("message", "Robot already launched");
-
-            responseMessage = new ErrorResponseMessage("ERROR", mapData);
-
         } else {
             Robot robot = this.world.getRobotByName(this.clientUsername);
             responseMessage = requestMessage.execute(robot, this.world);
