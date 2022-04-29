@@ -1,10 +1,10 @@
 package de.wethinkco.robotworlds;
 
 public class GridSize {
-    private int height;
-    private int width;
+    private static int height;
+    private static int width;
 
-    public int getHeight() {
+    public static int getHeight() {
 
         return height;
     }
@@ -14,7 +14,7 @@ public class GridSize {
         this.height = height;
     }
 
-    public int getWidth() {
+    public static int getWidth() {
 
         return width;
     }
