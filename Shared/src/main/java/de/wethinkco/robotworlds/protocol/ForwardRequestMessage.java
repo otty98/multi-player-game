@@ -26,18 +26,18 @@ public class ForwardRequestMessage extends RequestMessage {
             if(target.updatePosition(nrSteps))
             {
                 mapData.put("message", "Done");
-                return new SuccessResponseMessage("OK",mapData);
+                return new SuccessResponseMessage("OK", mapData, target);
             }
             else
             {
                 mapData.put("message", "Sorry, I cannot go outside my safe zone.");
-                return new ErrorResponseMessage("Error",mapData);
+                return new ErrorResponseMessage("Error", mapData);
             }
         }
         else
         {
             mapData.put("message", "Too many arguments provided.");
-            return new ErrorResponseMessage("Error",mapData);
+            return new ErrorResponseMessage("Error", mapData);
         }
     }
 }
