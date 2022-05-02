@@ -64,6 +64,7 @@ public class RobotTest {
         assertEquals(5, robot.getShields());
         robot.applyDamage(2);
         assertEquals(3, robot.getShields());
+        assertFalse(robot.isDead());
     }
 
     @Test
@@ -75,5 +76,6 @@ public class RobotTest {
         assertTrue(robot.isDead());
         // YOU KILLED KENNY! YOU BASTARD!
     }
+
 }
 // End of RobotTest.java
