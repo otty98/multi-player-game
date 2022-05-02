@@ -8,9 +8,10 @@ import java.util.Map;
 
 public class TurnRequestMessage extends RequestMessage
 {
-    public TurnRequestMessage(){
-
+    public TurnRequestMessage()
+    {
     }
+
 
     public TurnRequestMessage(String robot, List<Object> arguments)
     {
@@ -31,30 +32,40 @@ public class TurnRequestMessage extends RequestMessage
 
             if (directionSignal.equalsIgnoreCase("right"))
             {
-                switch (currentDirection)
+                if(currentDirection.equalsIgnoreCase("NORTH"))
                 {
-                    case "NORTH":
-                        target.setDirection("EAST");
-                    case "EAST":
-                        target.setDirection("SOUTH");
-                    case "SOUTH":
-                        target.setDirection("WEST");
-                    case "WEST":
-                        target.setDirection("NORTH");
+                    target.setDirection("EAST");
+                }
+                else if(currentDirection.equalsIgnoreCase("EAST"))
+                {
+                    target.setDirection("SOUTH");
+                }
+                else if(currentDirection.equalsIgnoreCase("SOUTH"))
+                {
+                    target.setDirection("WEST");
+                }
+                else if(currentDirection.equalsIgnoreCase("WEST"))
+                {
+                    target.setDirection("NORTH");
                 }
             }
             else if (directionSignal.equalsIgnoreCase("left"))
             {
-                switch (currentDirection)
+                if(currentDirection.equalsIgnoreCase("NORTH"))
                 {
-                    case "NORTH":
-                        target.setDirection("WEST");
-                    case "EAST":
-                        target.setDirection("SOUTH");
-                    case "SOUTH":
-                        target.setDirection("EAST");
-                    case "WEST":
-                        target.setDirection("NORTH");
+                    target.setDirection("WEST");
+                }
+                else if(currentDirection.equalsIgnoreCase("WEST"))
+                {
+                    target.setDirection("SOUTH");
+                }
+                else if(currentDirection.equalsIgnoreCase("SOUTH"))
+                {
+                    target.setDirection("EAST");
+                }
+                else if(currentDirection.equalsIgnoreCase("EAST"))
+                {
+                    target.setDirection("NORTH");
                 }
             }
             else
@@ -70,7 +81,9 @@ public class TurnRequestMessage extends RequestMessage
         {
             mapData.put("message", "Too many arguments provided.");
             return new ErrorResponseMessage("Error", mapData);
-        } else {
+        }
+        else
+        {
             mapData.put("message", "Not enough arguments provided.");
             return new ErrorResponseMessage("Error", mapData);
         }
