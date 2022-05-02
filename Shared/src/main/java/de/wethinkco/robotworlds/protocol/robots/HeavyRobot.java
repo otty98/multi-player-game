@@ -10,5 +10,6 @@ public class HeavyRobot extends Robot{
         super(robotName);
         setMAX_SHOTS(2);
         setShots(2);
+        setDamagePerShot(4);
     }
 }
