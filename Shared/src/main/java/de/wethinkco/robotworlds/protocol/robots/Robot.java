@@ -121,6 +121,10 @@ public class Robot implements IWorldObject{
         this.damagePerShot = damagePerShot;
     }
 
+    public boolean isDead(){
+        return this.status == RobotStatus.DEAD;
+    }
+
     public void applyDamage(int damage){
         this.shields -= damage;
     }
