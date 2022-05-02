@@ -54,11 +54,11 @@ public class Robot implements IWorldObject{
         this.status = RobotStatus.NORMAL;
     }
 
-    public void setRobotName(String robotName) {
-        this.robotName = robotName;
+    public Robot() {
     }
 
-    public Robot() {
+    public void setRobotName(String robotName) {
+        this.robotName = robotName;
     }
 
     public List<Integer> getPosition() {
@@ -67,35 +67,6 @@ public class Robot implements IWorldObject{
 
     public void setPosition(List<Integer> position) {
         this.position = position;
-    }
-
-    public boolean updatePosition(int nrSteps)
-    {
-        int newX = this.robotPosition.getX();
-        int newY = this.robotPosition.getY();
-        //boolean is_blocked = false;
-
-        if (this.getDirection().equals("NORTH")){
-            newY = newY + nrSteps;
-        } else if (this.getDirection().equals("EAST")){
-            newX = newX + nrSteps;
-        } else if (this.getDirection().equals("SOUTH")){
-            newY = newY - nrSteps;
-        } else if (this.getDirection().equals("WEST")) {
-            newX = newX - nrSteps;
-        }
-
-        Position newPosition = new Position(newX, newY);
-
-        if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT))
-        {
-            this.robotPosition = newPosition;
-            this.position.set(0, newX);
-            this.position.set(1, newY);
-
-            return true;
-        }
-        return false;
     }
 
     public String getDirection() {
@@ -138,6 +109,94 @@ public class Robot implements IWorldObject{
         return this.MAX_SHOTS;
     }
 
+    public String getRobotName() {
+        return robotName;
+    }
+
+    public int getDamagePerShot() {
+        return damagePerShot;
+    }
+
+    public void setDamagePerShot(int damagePerShot) {
+        this.damagePerShot = damagePerShot;
+    }
+
+    public void applyDamage(int damage){
+        this.shields -= damage;
+    }
+
+    @Override
+    public List<Position> getObstacles() {
+        List<Position> obstacles = new ArrayList<>();
+        obstacles.add(this.robotPosition);
+        return null;
+    }
+
+    public boolean updatePosition(int nrSteps)
+    {
+        int newX = this.robotPosition.getX();
+        int newY = this.robotPosition.getY();
+        //boolean is_blocked = false;
+
+        if (this.getDirection().equals("NORTH")){
+            newY = newY + nrSteps;
+        } else if (this.getDirection().equals("EAST")){
+            newX = newX + nrSteps;
+        } else if (this.getDirection().equals("SOUTH")){
+            newY = newY - nrSteps;
+        } else if (this.getDirection().equals("WEST")) {
+            newX = newX - nrSteps;
+        }
+
+        Position newPosition = new Position(newX, newY);
+
+        if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT))
+        {
+            this.robotPosition = newPosition;
+            this.position.set(0, newX);
+            this.position.set(1, newY);
+
+            return true;
+        }
+        return false;
+    }
+
+    public boolean updateDirection(String directionSignal){
+
+        if (directionSignal.equalsIgnoreCase("right")) {
+            switch (this.direction) {
+                case "NORTH":
+                    this.direction = "EAST";
+                    return true;
+                case "EAST":
+                    this.direction = "SOUTH";
+                    return true;
+                case "SOUTH":
+                    this.direction = "WEST";
+                    return true;
+                case "WEST":
+                    this.direction = "NORTH";
+                    return true;
+            }
+        } else if (directionSignal.equalsIgnoreCase("left")) {
+            switch (this.direction) {
+                case "NORTH":
+                    this.direction = "WEST";
+                    return true;
+                case "WEST":
+                    this.direction = "SOUTH";
+                    return true;
+                case "SOUTH":
+                    this.direction = "EAST";
+                    return true;
+                case "EAST":
+                    this.direction = "NORTH";
+                    return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public String toString() {
         return "Robot{" +
@@ -147,10 +206,6 @@ public class Robot implements IWorldObject{
                 ", shots=" + shots +
                 ", status='" + status + '\'' +
                 '}';
-    }
-
-    public String getRobotName() {
-        return robotName;
     }
 
     public static Robot createRobot(String robotName, String robotMake){
@@ -167,13 +222,6 @@ public class Robot implements IWorldObject{
             case "runner":
                 return new RunnerRobot(robotName);
         }
-        return null;
-    }
-
-    @Override
-    public List<Position> getObstacles() {
-        List<Position> obstacles = new ArrayList<>();
-        obstacles.add(this.robotPosition);
         return null;
     }
 
@@ -218,17 +266,5 @@ public class Robot implements IWorldObject{
         } else {
             throw new RuntimeException("Invalid path");
         }
-    }
-
-    public int getDamagePerShot() {
-        return damagePerShot;
-    }
-
-    public void setDamagePerShot(int damagePerShot) {
-        this.damagePerShot = damagePerShot;
-    }
-
-    public void applyDamage(int damage){
-        this.shields -= damage;
     }
 }
