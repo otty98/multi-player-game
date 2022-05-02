@@ -23,7 +23,6 @@ import java.util.List;
         @JsonSubTypes.Type(value = SpyRobot.class, name = "spy"),
 })
 public class Robot implements IWorldObject{
-    @JsonIgnore int MAX_SHOTS;
 
     private String robotName;
     private List<Integer> position = null;
@@ -37,6 +36,10 @@ public class Robot implements IWorldObject{
     private final Position TOP_LEFT = new Position(-200,100);
     @JsonIgnore
     private final Position BOTTOM_RIGHT = new Position(100,-200);
+    @JsonIgnore
+    int MAX_SHOTS;
+    @JsonIgnore
+    int damagePerShot;
 
     public Robot(String robotName)
     {
@@ -215,5 +218,17 @@ public class Robot implements IWorldObject{
         } else {
             throw new RuntimeException("Invalid path");
         }
+    }
+
+    public int getDamagePerShot() {
+        return damagePerShot;
+    }
+
+    public void setDamagePerShot(int damagePerShot) {
+        this.damagePerShot = damagePerShot;
+    }
+
+    public void applyDamage(int damage){
+        this.shields -= damage;
     }
 }

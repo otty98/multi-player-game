@@ -19,12 +19,13 @@ public class SuccessResponseMessage extends ResponseMessage {
             super(result, data);
             this.state = state;
         }
-        public Robot getState () {
-            return state;
-        }
-        public void setState (Robot state){
-            this.state = state;
-        }
 
+    public Robot getState () {
+        return state;
     }
+    public void setState (Robot state){
+        this.state = state;
+    }
+
+}
 

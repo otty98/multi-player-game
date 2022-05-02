@@ -10,6 +10,7 @@ public class SniperRobot extends Robot{
         super(robotName);
         setMAX_SHOTS(1);
         setShots(1);
+        setDamagePerShot(5);
     }
 
 }

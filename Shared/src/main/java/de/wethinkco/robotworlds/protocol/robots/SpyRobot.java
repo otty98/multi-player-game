@@ -10,6 +10,7 @@ public class SpyRobot extends Robot{
         super(robotName);
         setMAX_SHOTS(5);
         setShots(5);
+        setDamagePerShot(1);
     }
 
 }

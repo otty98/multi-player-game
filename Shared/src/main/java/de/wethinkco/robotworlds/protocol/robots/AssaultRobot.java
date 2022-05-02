@@ -14,5 +14,6 @@ public class AssaultRobot extends Robot{
         super(robotName);
         setMAX_SHOTS(3);
         setShots(3);
+        setDamagePerShot(3);
     }
 }
