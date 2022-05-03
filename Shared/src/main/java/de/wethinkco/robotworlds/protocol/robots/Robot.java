@@ -8,6 +8,7 @@ import org.codehaus.jackson.annotate.JsonTypeInfo;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 
 @JsonTypeInfo(
@@ -33,9 +34,9 @@ public class Robot implements IWorldObject{
     @JsonIgnore
     private Position robotPosition;
     @JsonIgnore
-    private final Position TOP_LEFT = new Position(-200,100);
+    private Position TOP_LEFT;
     @JsonIgnore
-    private final Position BOTTOM_RIGHT = new Position(100,-200);
+    private Position BOTTOM_RIGHT;
     @JsonIgnore
     int MAX_SHOTS;
     @JsonIgnore
@@ -46,9 +47,9 @@ public class Robot implements IWorldObject{
         this.robotPosition = new Position(0,0);
         this.robotName = robotName;
         this.position = new ArrayList<>();
-        this.position.add(0); // Randomly generated
-        this.position.add(0); // Randomly generated
-        this.direction = "NORTH"; // Randomly generated
+        this.position.add(0);
+        this.position.add(0); //Position gets randomly generated inside LaunchRequestMessage
+        generateRandomDirection(); // Randomly generated
         this.shots = 0; //Based on class
         this.shields = 0; //Based on config
         this.status = RobotStatus.NORMAL;
@@ -121,12 +122,57 @@ public class Robot implements IWorldObject{
         this.damagePerShot = damagePerShot;
     }
 
+    public void setTOP_LEFT(Position topLeft) {
+        this.TOP_LEFT = topLeft;
+    }
+
+    @JsonIgnore
     public boolean isDead(){
         return this.status == RobotStatus.DEAD;
     }
 
     public void applyDamage(int damage){
         this.shields -= damage;
+    }
+
+    public void generateRandomPosition(World world){
+
+        Random random = new Random();
+        int x = random.nextInt(400) - 200;
+        int y = random.nextInt(200) - 100;
+
+        while (world.isNewPositionAllowed(new Position(x, y))){
+            x = random.nextInt(400) - 200;
+            y = random.nextInt(200) - 100;
+
+        }
+
+        this.position.set(0,x);
+        this.position.set(1,y);
+        this.robotPosition = new Position(x,y);
+
+        System.out.println("New robot launched: \n" + "  Name: " + this.robotName + "\n"
+                + "  " + this.robotPosition
+                + "\n  Direction: " + this.direction );
+
+    }
+
+    public void generateRandomDirection(){
+        int random = (int) (Math.random() * 4);
+        switch(random){
+            case 0:
+                this.direction = "NORTH";
+                break;
+            case 1:
+                this.direction = "SOUTH";
+                break;
+            case 2:
+                this.direction = "EAST";
+                break;
+            case 3:
+                this.direction = "WEST";
+                break;
+        }
     }
 
     @Override

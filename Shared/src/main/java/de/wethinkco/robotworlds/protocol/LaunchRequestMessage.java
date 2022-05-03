@@ -47,10 +47,12 @@ public class LaunchRequestMessage extends RequestMessage{
                 return new ErrorResponseMessage("ERROR", mapData);
             }
 
+            newRobot.generateRandomPosition(world);
+
             world.addRobot(newRobot);
             mapData = mapNewRobot(newRobot);
             //return success with "OK", mapData, state
-            return new SuccessResponseMessage("OK", mapData);
+            return new SuccessResponseMessage("OK", mapData, newRobot);
 
         }
         //TODO: Find out how to check if client has already launched a robot.
