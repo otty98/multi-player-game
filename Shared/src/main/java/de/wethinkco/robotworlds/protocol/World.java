@@ -2,27 +2,35 @@ package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.GridSize;
 import de.wethinkco.robotworlds.RobotVisionField;
+import de.wethinkco.robotworlds.ServerConfig;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class World {
 
     private final List<Robot> connectedRobots = new ArrayList<>();
 
+    private final int width = GridSize.getWidth();
+    private final int height = GridSize.getHeight();
+
     private final Position CENTRE = new Position(0, 0);
-    private final int right = GridSize.getWidth();
-    private final int bottom = -GridSize.getHeight();
-    private final int top = GridSize.getHeight();
-    private final int left = -GridSize.getWidth();
+    private final int right = width;
+    private final int bottom = -height;
+    private final int top = height;
+    private final int left = -height;
 
     private final int visibility = RobotVisionField.getVisibilityField();
+    private Random random;
 
     private final List<IObstacle> obstacles;
 
-    public World(List<IObstacle> obstacle) {
+    public World(List<IObstacle> obstacle, ServerConfig serverConfig) {
+
         this.obstacles = obstacle;
+        GridSize gridSize = serverConfig.getGridSize();
     }
 
     public boolean isNewPositionAllowed(Position position) {
@@ -31,11 +39,22 @@ public class World {
                 .anyMatch(obstacle-> obstacle.isPositionBlocked(position));
     }
 
-    public List<IObstacle> getObstacles() {
-        return obstacles;
+    public List<Obstacle> getObstacles() {
+        List<Obstacle> obstacleList = new ArrayList<>();
+        if (obstacleList.isEmpty()) {
+            int randomNum = random.nextInt(9) + 1;
+            for (int index = 0; index < randomNum; index++) {
+                int xCoordinate = random.nextInt(95 - (-100)) + (-100);
+                int yCoordinate = random.nextInt(195 - (-200)) + (-200);
+                obstacleList.add((Obstacle) new SquareObstacle(xCoordinate, yCoordinate));
+//                System.out.println(obstacleList);
+            }
+        }
+        return obstacleList;
     }
 
     public void addRobot(Robot newRobot) {
+
         connectedRobots.add(newRobot);
     }
 

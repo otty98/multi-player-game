@@ -6,7 +6,7 @@ import java.util.Random;
 
 public class SquareObstacle implements IObstacle{
 
-    private final List<Position> obstacle = new ArrayList<>();
+    private final List<Position> obstacleSet = new ArrayList<>();
     private final int x, y;
 
     public SquareObstacle(int x, int y) {
@@ -18,20 +18,26 @@ public class SquareObstacle implements IObstacle{
     public void generateObstacles() {
         Random random = new Random();
 
-        int x = random.nextInt(100) - 100;
-        int y = random.nextInt(200) - 200;
+        for (int i = 0; i < ((int) (Math.random() * 1000) % 10 + 1); i++) {
+            int x = random.nextInt(200) - 200;
+            int y = random.nextInt(400) - 200;
 
-        int x4 = x + 4;
-        int y4 = y + 4;
-        obstacle.add(new Position(x,y));
-        obstacle.add(new Position(x4,y));
-        obstacle.add(new Position(x,y4));
-        obstacle.add(new Position(x4,y4));
+
+
+//            int x4 = x + 4;
+//            int y4 = y + 4;
+//            obstacleSet.add(new Position(x,y));
+//            obstacleSet.add(new Position(x4,y));
+//            obstacleSet.add(new Position(x,y4));
+//            obstacleSet.add(new Position(x4,y4));
+
+        }
     }
 
     @Override
     public List<Position> getObstacles() {
-        return obstacle;
+
+        return obstacleSet;
     }
 
     @Override
@@ -97,7 +103,7 @@ public class SquareObstacle implements IObstacle{
     @Override
     public String toString() {
         return "SquareObstacle{" +
-                "obstacle=" + obstacle +
+                "obstacle=" + obstacleSet +
                 '}';
     }
 }
