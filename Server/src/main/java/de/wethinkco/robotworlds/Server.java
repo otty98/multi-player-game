@@ -65,7 +65,8 @@ public class Server implements Runnable {
             // Listen for connections (clients to connect) on port 1234.
             IObstacle obstacle = new SquareObstacle(1,1);
             list.add(obstacle);
-            world = new World(list);
+            ServerConfig serverConfig = getConfig();
+            world = new World(list, serverConfig);
 
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.
