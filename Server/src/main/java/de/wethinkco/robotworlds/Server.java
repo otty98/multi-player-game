@@ -67,7 +67,7 @@ public class Server implements Runnable {
             IObstacle obstacle = new SquareObstacle(1,1);
             list.add(obstacle);
             getConfig();
-            world = new World(list);
+            world = new World();
 
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.
