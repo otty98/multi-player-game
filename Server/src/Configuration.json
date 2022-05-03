@@ -3,5 +3,7 @@
     "height": 200,
     "width": 100
   },
-  "visibility": 10
+  "robotVisionField": {
+    "visibility": 10
+  }
 }

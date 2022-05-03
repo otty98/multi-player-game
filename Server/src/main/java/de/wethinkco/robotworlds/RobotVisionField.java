@@ -1,13 +1,22 @@
 package de.wethinkco.robotworlds;
 
-public class RobotVisionField {
-    private static int visibilityField;
+import org.codehaus.jackson.annotate.JsonIgnoreProperties;
 
-    public static int getVisibilityField() {
-        return visibilityField;
+@JsonIgnoreProperties(ignoreUnknown = true)
+
+public class RobotVisionField {
+
+    private static int visibility;
+
+    public RobotVisionField(){
+
     }
 
-    public static void setVisibilityField(int visibilityField) {
-        RobotVisionField.visibilityField = visibilityField;
+    public static int getVisibility() {
+        return visibility;
+    }
+
+    public void setVisibility(int visibility) {
+        this.visibility = visibility;
     }
 }
