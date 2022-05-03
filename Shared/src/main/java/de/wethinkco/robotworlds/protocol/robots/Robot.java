@@ -139,12 +139,12 @@ public class Robot implements IWorldObject{
     public void generateRandomPosition(World world){
 
         Random random = new Random();
-        int x = random.nextInt(400) - 200;
-        int y = random.nextInt(200) - 100;
+        int x = random.nextInt(GridSize.getWidth()*2) - GridSize.getWidth();
+        int y = random.nextInt(GridSize.getHeight()*2) - GridSize.getHeight();
 
         while (world.isNewPositionAllowed(new Position(x, y))){
-            x = random.nextInt(400) - 200;
-            y = random.nextInt(200) - 100;
+            x = random.nextInt(GridSize.getWidth()*2) - GridSize.getWidth();
+            y = random.nextInt(GridSize.getHeight()*2) - GridSize.getHeight();
 
         }
 
