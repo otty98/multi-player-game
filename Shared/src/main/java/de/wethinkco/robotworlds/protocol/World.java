@@ -23,13 +23,17 @@ public class World {
     private final int left = -height;
 
     private final int visibility = RobotVisionField.getVisibility();
-    private Random random;
+//    private final Random random;
 
     private final List<IObstacle> obstacles;
 
-    public World(List<IObstacle> obstacle) {
+    public World() {
+        this.obstacles = getObstacles();
+//        this.random = new Random();
+    }
 
-        this.obstacles = obstacle;
+    public World(List<IObstacle> obstacles){
+        this.obstacles = obstacles;
     }
 
     public boolean isNewPositionAllowed(Position position) {
@@ -38,16 +42,15 @@ public class World {
                 .anyMatch(obstacle-> obstacle.isPositionBlocked(position));
     }
 
-    public List<Obstacle> getObstacles() {
-        List<Obstacle> obstacleList = new ArrayList<>();
-        if (obstacleList.isEmpty()) {
-            int randomNum = random.nextInt(9) + 1;
-            for (int index = 0; index < randomNum; index++) {
-                int xCoordinate = random.nextInt(95 - (width)) + (-width);
-                int yCoordinate = random.nextInt(195 - (-height)) + (-height);
-                obstacleList.add((Obstacle) new SquareObstacle(xCoordinate, yCoordinate));
+    public List<IObstacle> getObstacles() {
+        Random random = new Random();
+        List<IObstacle> obstacleList = new ArrayList<>();
+        int randomNum = random.nextInt(9) + 1;
+        for (int index = 0; index < randomNum; index++) {
+            int xCoordinate = random.nextInt(95 - (-width)) + (-width);
+            int yCoordinate = random.nextInt(195 - (-height)) + (-height);
+            obstacleList.add(new SquareObstacle(xCoordinate, yCoordinate));
 //                System.out.println(obstacleList);
-            }
         }
         return obstacleList;
     }
