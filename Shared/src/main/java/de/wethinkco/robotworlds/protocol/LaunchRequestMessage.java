@@ -51,6 +51,12 @@ public class LaunchRequestMessage extends RequestMessage{
 
             world.addRobot(newRobot);
             mapData = mapNewRobot(newRobot);
+
+
+            System.out.println("New robot launched: \n" + "  Name: " + newRobot.getRobotName() + "\n"
+                    + "  " + newRobot.getRobotPosition()
+                    + "\n  Direction: " + newRobot.getDirection() );
+
             //return success with "OK", mapData, state
             return new SuccessResponseMessage("OK", mapData, newRobot);
 

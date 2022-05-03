@@ -6,7 +6,6 @@ import org.codehaus.jackson.annotate.JsonSubTypes;
 import org.codehaus.jackson.annotate.JsonTypeInfo;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -126,6 +125,10 @@ public class Robot implements IWorldObject{
         this.TOP_LEFT = topLeft;
     }
 
+    public Position getRobotPosition(){
+        return this.robotPosition;
+    }
+
     @JsonIgnore
     public boolean isDead(){
         return this.status == RobotStatus.DEAD;
@@ -150,11 +153,6 @@ public class Robot implements IWorldObject{
         this.position.set(0,x);
         this.position.set(1,y);
         this.robotPosition = new Position(x,y);
-
-        System.out.println("New robot launched: \n" + "  Name: " + this.robotName + "\n"
-                + "  " + this.robotPosition
-                + "\n  Direction: " + this.direction );
-
     }
 
     public void generateRandomDirection(){

@@ -44,8 +44,8 @@ public class World {
         if (obstacleList.isEmpty()) {
             int randomNum = random.nextInt(9) + 1;
             for (int index = 0; index < randomNum; index++) {
-                int xCoordinate = random.nextInt(95 - (-100)) + (-100);
-                int yCoordinate = random.nextInt(195 - (-200)) + (-200);
+                int xCoordinate = random.nextInt(95 - (width)) + (-width);
+                int yCoordinate = random.nextInt(195 - (-height)) + (-height);
                 obstacleList.add((Obstacle) new SquareObstacle(xCoordinate, yCoordinate));
 //                System.out.println(obstacleList);
             }
