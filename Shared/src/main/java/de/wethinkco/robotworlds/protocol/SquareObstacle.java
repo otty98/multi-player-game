@@ -103,7 +103,7 @@ public class SquareObstacle implements IObstacle{
     @Override
     public String toString() {
         return "SquareObstacle{" +
-                "obstacle=" + obstacleSet +
+                "obstacle=" + x + ", " + y +
                 '}';
     }
 }
