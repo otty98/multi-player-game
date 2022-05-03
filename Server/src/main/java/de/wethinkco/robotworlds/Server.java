@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.IObstacle;
 import de.wethinkco.robotworlds.protocol.SquareObstacle;
@@ -65,8 +66,8 @@ public class Server implements Runnable {
             // Listen for connections (clients to connect) on port 1234.
             IObstacle obstacle = new SquareObstacle(1,1);
             list.add(obstacle);
-            ServerConfig serverConfig = getConfig();
-            world = new World(list, serverConfig);
+            getConfig();
+            world = new World(list);
 
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.
