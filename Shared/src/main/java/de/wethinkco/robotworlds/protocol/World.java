@@ -22,15 +22,14 @@ public class World {
     private final int top = height;
     private final int left = -height;
 
-    private final int visibility = RobotVisionField.getVisibilityField();
+    private final int visibility = RobotVisionField.getVisibility();
     private Random random;
 
     private final List<IObstacle> obstacles;
 
-    public World(List<IObstacle> obstacle, ServerConfig serverConfig) {
+    public World(List<IObstacle> obstacle) {
 
         this.obstacles = obstacle;
-        GridSize gridSize = serverConfig.getGridSize();
     }
 
     public boolean isNewPositionAllowed(Position position) {
