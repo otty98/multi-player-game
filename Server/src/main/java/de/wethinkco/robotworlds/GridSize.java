@@ -1,11 +1,18 @@
 package de.wethinkco.robotworlds;
 
+import org.codehaus.jackson.annotate.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+
 public class GridSize {
     private static int height;
     private static int width;
 
-    public static int getHeight() {
+    public GridSize(){
 
+    }
+
+    public static int getHeight() {
         return height;
     }
 
