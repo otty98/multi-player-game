@@ -9,6 +9,7 @@ import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.Map;
 import java.util.Scanner;
 
 // A client sends messages to the server, the server spawns a thread to communicate with the client.
@@ -109,8 +110,17 @@ public class RobotClient {
                     break;
 
             }
-        }
+        } else if (responseMessage.getData().containsKey("position") &&
+                    responseMessage.getData().containsKey("shield") &&
+                    responseMessage.getData().containsKey("visibility")){
 
+            Map<String, Object> responseData = responseMessage.getData();
+            System.out.println("Robot launched! " +
+                    "\n  Shields: " + responseData.get("shield") +
+                    "\n  Visibility: " + responseData.get("visibility") +
+                    "\n  Position: " + responseData.get("position"));
+
+        }
     }
 
     // Listening for a message is blocking so need a separate thread for that.
@@ -122,7 +132,7 @@ public class RobotClient {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
-                    System.out.println(jsonResponseFromServer);
+//                    System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
 
                     //TODO: handle the response, update the local state of the robot.
