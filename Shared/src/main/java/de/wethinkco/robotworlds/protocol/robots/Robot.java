@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds.protocol.robots;
 
+import de.wethinkco.robotworlds.GridSize;
 import de.wethinkco.robotworlds.protocol.*;
 import org.codehaus.jackson.annotate.JsonIgnore;
 import org.codehaus.jackson.annotate.JsonSubTypes;
@@ -33,9 +34,9 @@ public class Robot implements IWorldObject{
     @JsonIgnore
     private Position robotPosition;
     @JsonIgnore
-    private Position TOP_LEFT;
+    private final Position TOP_LEFT = new Position(-GridSize.getWidth(),GridSize.getHeight());
     @JsonIgnore
-    private Position BOTTOM_RIGHT;
+    private final Position BOTTOM_RIGHT = new Position(GridSize.getWidth(),-GridSize.getHeight());
     @JsonIgnore
     int MAX_SHOTS;
     @JsonIgnore
@@ -52,6 +53,7 @@ public class Robot implements IWorldObject{
         this.shots = 0; //Based on class
         this.shields = 0; //Based on config
         this.status = RobotStatus.NORMAL;
+
     }
 
     public Robot() {
@@ -119,10 +121,6 @@ public class Robot implements IWorldObject{
 
     public void setDamagePerShot(int damagePerShot) {
         this.damagePerShot = damagePerShot;
-    }
-
-    public void setTOP_LEFT(Position topLeft) {
-        this.TOP_LEFT = topLeft;
     }
 
     public Position getRobotPosition(){
