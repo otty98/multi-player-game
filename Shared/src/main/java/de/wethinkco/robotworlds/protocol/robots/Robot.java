@@ -34,9 +34,9 @@ public class Robot implements IWorldObject{
     @JsonIgnore
     private Position robotPosition;
     @JsonIgnore
-    private final Position TOP_LEFT = new Position(-GridSize.getWidth(),GridSize.getHeight());
+    private Position TOP_LEFT = new Position(-GridSize.getWidth(),GridSize.getHeight());
     @JsonIgnore
-    private final Position BOTTOM_RIGHT = new Position(GridSize.getWidth(),-GridSize.getHeight());
+    private Position BOTTOM_RIGHT = new Position(GridSize.getWidth(),-GridSize.getHeight());
     @JsonIgnore
     int MAX_SHOTS;
     @JsonIgnore
@@ -53,7 +53,6 @@ public class Robot implements IWorldObject{
         this.shots = 0; //Based on class
         this.shields = 0; //Based on config
         this.status = RobotStatus.NORMAL;
-
     }
 
     public Robot() {
@@ -134,17 +133,20 @@ public class Robot implements IWorldObject{
 
     public void applyDamage(int damage){
         this.shields -= damage;
+        if (this.shields <= 0) {
+            this.status = RobotStatus.DEAD;
+        }
     }
 
     public void generateRandomPosition(World world){
 
         Random random = new Random();
-        int x = random.nextInt(GridSize.getWidth()*2) - GridSize.getWidth();
-        int y = random.nextInt(GridSize.getHeight()*2) - GridSize.getHeight();
+        int x = random.nextInt((GridSize.getWidth()+1)*2) - GridSize.getWidth();
+        int y = random.nextInt((GridSize.getHeight()+1)*2) - GridSize.getHeight();
 
         while (world.isNewPositionAllowed(new Position(x, y))){
-            x = random.nextInt(GridSize.getWidth()*2) - GridSize.getWidth();
-            y = random.nextInt(GridSize.getHeight()*2) - GridSize.getHeight();
+            x = random.nextInt((GridSize.getWidth()+1)*2) - GridSize.getWidth();
+            y = random.nextInt((GridSize.getHeight()+1)*2) - GridSize.getHeight();
 
         }
 
@@ -178,7 +180,7 @@ public class Robot implements IWorldObject{
         return null;
     }
 
-    public boolean updatePosition(int nrSteps)
+    public boolean updatePosition(int nrSteps, World world)
     {
         int newX = this.robotPosition.getX();
         int newY = this.robotPosition.getY();
@@ -196,7 +198,9 @@ public class Robot implements IWorldObject{
 
         Position newPosition = new Position(newX, newY);
 
-        if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT))
+
+
+        if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT) )
         {
             this.robotPosition = newPosition;
             this.position.set(0, newX);
@@ -255,18 +259,19 @@ public class Robot implements IWorldObject{
     }
 
     public static Robot createRobot(String robotName, String robotMake){
-
-        switch(robotMake){
-            case "assault":
-                return new AssaultRobot(robotName);
-            case "spy":
-                return new SpyRobot(robotName);
-            case "heavy":
-                return new HeavyRobot(robotName);
-            case "sniper":
-                return new SniperRobot(robotName);
-            case "runner":
-                return new RunnerRobot(robotName);
+        if (!(robotName.equals("") || robotName.equals(" "))) {
+            switch (robotMake) {
+                case "assault":
+                    return new AssaultRobot(robotName);
+                case "spy":
+                    return new SpyRobot(robotName);
+                case "heavy":
+                    return new HeavyRobot(robotName);
+                case "sniper":
+                    return new SniperRobot(robotName);
+                case "runner":
+                    return new RunnerRobot(robotName);
+            }
         }
         return null;
     }
@@ -312,5 +317,29 @@ public class Robot implements IWorldObject{
         } else {
             throw new RuntimeException("Invalid path");
         }
+    }
+
+    public Position getTOP_LEFT(){
+        return TOP_LEFT;
+    }
+
+    public void setTOP_LEFT(int x, int y){
+        this.TOP_LEFT = new Position(x, y);
+    }
+
+    public void setBOTTOM_RIGHT(int x, int y){
+        this.BOTTOM_RIGHT = new Position(x, y);
+    }
+
+    public Position getBOTTOM_RIGHT(){
+        return BOTTOM_RIGHT;
+    }
+
+    public void setRobotPosition(Position newPosition){
+        this.robotPosition = newPosition;
+    }
+
+    public void setPosition(int x, int y){
+
     }
 }
