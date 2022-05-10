@@ -23,15 +23,23 @@ public class ForwardRequestMessage extends RequestMessage {
         if(getArguments().size()==1)
         {
             int nrSteps = Integer.parseInt(args.get(0).toString());
-            if(target.updatePosition(nrSteps))
+
+            NewPositionResponse newPositionResponse = target.updatePosition(nrSteps, world);
+
+            if(newPositionResponse == NewPositionResponse.NOT_BLOCKED)
             {
                 mapData.put("message", "Done");
                 return new SuccessResponseMessage("OK", mapData, target);
+            } else if (newPositionResponse == NewPositionResponse.OBSTACLE_BLOCKED){
+                target = target.getUpdatedRobot();
+                mapData.put("message", "There is an obstacle in the way.");
+                return new SuccessResponseMessage("Blocked", mapData, target);
             }
             else
             {
+                target = target.getUpdatedRobot();
                 mapData.put("message", "Sorry, I cannot go outside my safe zone.");
-                return new ErrorResponseMessage("Error", mapData);
+                return new SuccessResponseMessage("Blocked", mapData, target);
             }
         }
         else if (getArguments().size() > 1)
