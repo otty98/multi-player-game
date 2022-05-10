@@ -3,6 +3,7 @@ package de.wethinkco.robotworlds.protocol;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.IntStream;
 
 public class SquareObstacle implements IObstacle{
 
@@ -22,78 +23,52 @@ public class SquareObstacle implements IObstacle{
             int x = random.nextInt(200) - 200;
             int y = random.nextInt(400) - 200;
 
-
-
-//            int x4 = x + 4;
-//            int y4 = y + 4;
-//            obstacleSet.add(new Position(x,y));
-//            obstacleSet.add(new Position(x4,y));
-//            obstacleSet.add(new Position(x,y4));
-//            obstacleSet.add(new Position(x4,y4));
+            int xPlusSize = x + getSize();
+            int yPlusSize = y + getSize();
+            obstacleSet.add(new Position(x,y));
+            obstacleSet.add(new Position(xPlusSize,y));
+            obstacleSet.add(new Position(x,yPlusSize));
+            obstacleSet.add(new Position(xPlusSize,yPlusSize));
 
         }
     }
 
     @Override
     public List<Position> getObstacles() {
-
         return obstacleSet;
     }
 
     @Override
     public boolean isPathBlocked(Position oldPosition, Position newPosition) {
+        boolean changeInY = oldPosition.getY() != newPosition.getY();
+        boolean changeInX  = oldPosition.getX() != newPosition.getX();
+        IntStream rangeSteps = null;
 
+        if(changeInX){
+            rangeSteps = oldPosition.getX() < newPosition.getX()
+                    ? IntStream.rangeClosed(oldPosition.getX(), newPosition.getX())
+                    : IntStream.rangeClosed(newPosition.getX(), oldPosition.getX());
 
-        if (oldPosition.getX() == newPosition.getX() && oldPosition.getY() != newPosition.getY()) {
-            boolean forwardMovement = newPosition.getY() > oldPosition.getY() ? true : false;
-            if (forwardMovement) {
-                for (int y = oldPosition.getY(); y <= newPosition.getY(); y++) {
-                    final Position currentPosition = new Position(newPosition.getX(), y);
-                    if (this.isPositionBlocked(currentPosition)) {
-                        return true;
-                    }
-                }
-                return false;
-            } else {
-                for (int y = newPosition.getY(); y >= newPosition.getY(); y--) {
-                    final Position currentPosition = new Position(newPosition.getX(), y);
-                    if (this.isPositionBlocked(currentPosition)) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        } else if (oldPosition.getY() == newPosition.getY() && oldPosition.getX() != newPosition.getX()) {
-            // handle change in X
-            boolean forwardMovement = newPosition.getX() > oldPosition.getX() ? true : false;
-            if (forwardMovement) {
-                for (int x = oldPosition.getX(); x <= newPosition.getX(); x++) {
-                    final Position currentPosition = new Position(x, oldPosition.getY());
-                    if (this.isPositionBlocked(currentPosition)) {
-                        return true;
-                    }
-                }
-                return false;
-            } else {
-                for (int x = oldPosition.getX(); x >= newPosition.getX(); x--) {
-                    final Position currentPosition = new Position(x, oldPosition.getY());
-                    if (this.isPositionBlocked(currentPosition)) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        } else {
-            throw new RuntimeException("Invalid path");
+            return rangeSteps
+                    .mapToObj(x -> new Position(x, oldPosition.getY())) // map
+                    .anyMatch(position-> this.isPositionBlocked(position)); // reduce
         }
+        if(changeInY){
+            rangeSteps = oldPosition.getY() < newPosition.getY()
+                    ? IntStream.rangeClosed(oldPosition.getY(), newPosition.getY())
+                    : IntStream.rangeClosed(newPosition.getY(), oldPosition.getY());
+
+            return rangeSteps
+                    .mapToObj(y -> new Position(oldPosition.getX(), y)) // map
+                    .anyMatch(position-> this.isPositionBlocked(position)); //reduce
+        }
+        return false;
     }
 
     @Override
     public boolean isPositionBlocked(Position newPosition) {
-
-        return (newPosition.getX() >= this.x && newPosition.getX() <= this.x + getSize() - 1) &&
-                (newPosition.getY() >= this.y && newPosition.getY() <= this.y + getSize() - 1);
-
+        // index at 2 is topLeft and index at 1 is bottomRight
+        return newPosition.isInBounds(obstacleSet.get(2), obstacleSet.get(1));
     }
 
     @Override
