@@ -2,7 +2,6 @@ package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.GridSize;
 import de.wethinkco.robotworlds.RobotVisionField;
-import de.wethinkco.robotworlds.ServerConfig;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
 import java.util.ArrayList;
@@ -55,6 +54,10 @@ public class World {
         return obstacleList;
     }
 
+    public int getVisibility(){
+        return this.visibility;
+    }
+
     public void addRobot(Robot newRobot) {
 
         connectedRobots.add(newRobot);
@@ -86,7 +89,7 @@ public class World {
                 .orElse(null);
     }
 
-    public List<IWorldObject> obstaclesInDirection(Position robotPosition){
+    public List<IWorldObject> obstaclesInAllDirection(Position robotPosition){
         List<Position> positions = new ArrayList<>();
         positions.add(new Position(robotPosition.getX(),robotPosition.getY() + this.visibility));
         positions.add(new Position(robotPosition.getX(),robotPosition.getY() - this.visibility));
@@ -109,6 +112,55 @@ public class World {
             checkEdges(list, edgePosition);
         }
         return list;
+    }
+
+    public NewPositionResponse isPathBlocked(Position robotPosition, Position newPosition, Robot target) {
+
+        for (IObstacle obstacle : obstacles) {
+            if (obstacle.isPathBlocked(robotPosition, newPosition)) {
+                updatePositionAfterBlocked(target, new Position(obstacle.getBottomLeftX(), obstacle.getBottomLeftY()));
+                return NewPositionResponse.OBSTACLE_BLOCKED;
+            }
+        }
+        for (Robot robot : connectedRobots){
+            if (robot.isRobotInPath(robotPosition, newPosition)) {
+                updatePositionAfterBlocked(target, robot.getRobotPosition());
+                return NewPositionResponse.ROBOT_BLOCKED;
+            }
+        }
+        return NewPositionResponse.NOT_BLOCKED;
+    }
+
+    public void updatePositionAfterBlocked(Robot target, Position obstaclePosition){
+        Position robotPosition = target.getRobotPosition();
+        Position newPosition;
+
+        if (robotPosition.getX() == obstaclePosition.getX()) {
+            if (robotPosition.getY() > obstaclePosition.getY()) {
+                newPosition = new Position(robotPosition.getX(),
+                                        obstaclePosition.getY()+1);
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            } else {
+                newPosition = new Position(robotPosition.getX(),
+                                        obstaclePosition.getY()-1);
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            }
+        }
+
+        if (robotPosition.getY() == obstaclePosition.getY()) {
+            if (robotPosition.getX() > obstaclePosition.getX()) {
+                newPosition = new Position(obstaclePosition.getX() + 1, robotPosition.getY());
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            } else {
+                newPosition = new Position(obstaclePosition.getX() - 1, robotPosition.getY());
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            }
+        }
+
     }
 
     private void checkEdges(List<IWorldObject> list, Position edgePosition) {
