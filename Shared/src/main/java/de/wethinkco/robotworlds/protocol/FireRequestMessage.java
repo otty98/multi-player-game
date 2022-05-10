@@ -22,36 +22,40 @@ public class FireRequestMessage extends RequestMessage{
     public ResponseMessage execute(Robot target, World world) {
 
         Map<String, Object> mapData = new HashMap<>();
-
-        List<Integer> intPosition = target.getPosition();
-        Position robotPosition = new Position(intPosition.get(0),intPosition.get(1));
-        List<IWorldObject>obstacles = world.obstaclesInDirection(robotPosition);
-
-        if (hitRobotsInPath(target, robotPosition, obstacles)){
-
+        if (target.getShots() > 0) {
+            List<Integer> intPosition = target.getPosition();
+            Position robotPosition = new Position(intPosition.get(0), intPosition.get(1));
+            List<IWorldObject> obstacles = world.obstaclesInAllDirection(robotPosition);
+            System.out.println(obstacles);
+            Robot hitRobot = hitRobotsInPath(target, robotPosition, obstacles);
+            if (!(hitRobot == null)) {
+                hitRobot.applyDamage(target.getDamagePerShot());
+            }
         }
-
         return null;
     }
 
-    public boolean hitRobotsInPath(Robot target, Position robotPosition, List<IWorldObject> obstacles){
+    public Robot hitRobotsInPath(Robot target, Position robotPosition, List<IWorldObject> obstacles){
 
         for (IWorldObject obstacle: obstacles) {
             if (obstacle instanceof Robot){
                 switch (target.getDirection()) {
                     case "NORTH":
+
                     case "SOUTH":
-                        Position p = obstacle.getObstacles().stream().filter(x -> x.getX() == robotPosition.getX()).findFirst().orElse(null);
-                        int differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
+//                        Position p = obstacle.getObstacles().stream().filter(x -> x.getX() == robotPosition.getX()).findFirst().orElse(null);
+//                        int differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
+//                        System.out.println(p);
+
 
                     case "EAST":
                     case "WEST":
-                        p = obstacle.getObstacles().stream().filter(x -> x.getY() == robotPosition.getY()).findFirst().orElse(null);
-                        differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
+//                        p = obstacle.getObstacles().stream().filter(x -> x.getY() == robotPosition.getY()).findFirst().orElse(null);
+//                        differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
                 }
             }
         }
 
-        return false;
+        return null;
     }
 }
