@@ -42,7 +42,7 @@ public class LookRequestMessage extends RequestMessage{
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
                         responseData.add(new ObstacleResponse(target.getDirection(),
-                                obstacle.getClass().getTypeName(), differenceInSteps));
+                                obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
                 case "EAST":
@@ -50,7 +50,7 @@ public class LookRequestMessage extends RequestMessage{
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
                         responseData.add(new ObstacleResponse(target.getDirection(),
-                                obstacle.getClass().getTypeName(), differenceInSteps));
+                                obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
             }

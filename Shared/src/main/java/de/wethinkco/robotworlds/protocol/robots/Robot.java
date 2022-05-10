@@ -180,6 +180,11 @@ public class Robot implements IWorldObject{
         return null;
     }
 
+    @Override
+    public TypeOfObject getTypeOfObject() {
+        return TypeOfObject.ROBOT;
+    }
+
     public NewPositionResponse updatePosition(int nrSteps, World world)
     {
         int newX = this.robotPosition.getX();

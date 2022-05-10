@@ -39,6 +39,11 @@ public class SquareObstacle implements IObstacle{
     }
 
     @Override
+    public TypeOfObject getTypeOfObject() {
+        return TypeOfObject.OBSTACLE;
+    }
+
+    @Override
     public boolean isPathBlocked(Position oldPosition, Position newPosition) {
         boolean changeInY = oldPosition.getY() != newPosition.getY();
         boolean changeInX  = oldPosition.getX() != newPosition.getX();
