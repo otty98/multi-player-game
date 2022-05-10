@@ -1,14 +1,12 @@
 package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.protocol.LaunchRequestMessage;
-import de.wethinkco.robotworlds.protocol.RequestMessage;
-import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
-import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -120,6 +118,21 @@ public class RobotClient {
                     "\n  Visibility: " + responseData.get("visibility") +
                     "\n  Position: " + responseData.get("position"));
 
+        }
+
+        // look response
+        if (responseMessage.getData().containsKey("objects")){
+            List<ObstacleResponse> lookList = (List<ObstacleResponse>) responseMessage.getData().get("objects");
+            if(lookList.size() > 0){
+                System.out.println("Robot look result: ");
+                for (ObstacleResponse obstacle: lookList) {
+                    System.out.println("\n  Direction: " + obstacle.getDirection()+
+                            "\n  Distance: " + obstacle.getSteps() +
+                            "\n  Type: " + obstacle.getType());
+                }
+            }else {
+                System.out.println("Nothing around in visibility constraint");
+            }
         }
     }
 
