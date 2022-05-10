@@ -10,4 +10,8 @@ public interface IObstacle extends IWorldObject{
 
     int getBottomLeftX();
     int getBottomLeftY();
+
+    int getBottomRightX();
+    int getTopLeftY();
+
 }

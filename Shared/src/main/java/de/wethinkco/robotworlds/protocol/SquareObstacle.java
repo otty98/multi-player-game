@@ -106,6 +106,16 @@ public class SquareObstacle implements IObstacle{
         return this.y;
     }
 
+    @Override
+    public int getBottomRightX() {
+        return this.x + getSize() - 1;
+    }
+
+    @Override
+    public int getTopLeftY() {
+        return this.y + getSize() - 1;
+    }
+
     private int getSize() {
         return 5;
     }

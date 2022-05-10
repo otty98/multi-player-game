@@ -117,49 +117,100 @@ public class World {
     public NewPositionResponse isPathBlocked(Position robotPosition, Position newPosition, Robot target) {
 
         for (IObstacle obstacle : obstacles) {
-            if (obstacle.isPathBlocked(robotPosition, newPosition)) {
-                updatePositionAfterBlocked(target, new Position(obstacle.getBottomLeftX(), obstacle.getBottomLeftY()));
-                return NewPositionResponse.OBSTACLE_BLOCKED;
+            try {
+                if (obstacle.isPathBlocked(robotPosition, newPosition)) {
+                    updatePositionAfterObstacleBlocked(target, obstacle);
+                    return NewPositionResponse.OBSTACLE_BLOCKED;
+                }
+            } catch (RuntimeException e){
+                return NewPositionResponse.INVALID_MOVEMENT;
             }
         }
         for (Robot robot : connectedRobots){
             if (robot.isRobotInPath(robotPosition, newPosition)) {
-                updatePositionAfterBlocked(target, robot.getRobotPosition());
+                updatePositionAfterRobotBlocked(target, robot.getRobotPosition());
                 return NewPositionResponse.ROBOT_BLOCKED;
             }
         }
         return NewPositionResponse.NOT_BLOCKED;
     }
 
-    public void updatePositionAfterBlocked(Robot target, Position obstaclePosition){
+    public void updatePositionAfterRobotBlocked(Robot target, Position blockRobotPosition){
         Position robotPosition = target.getRobotPosition();
         Position newPosition;
 
-        if (robotPosition.getX() == obstaclePosition.getX()) {
-            if (robotPosition.getY() > obstaclePosition.getY()) {
+        if (robotPosition.getX() >= blockRobotPosition.getX() && robotPosition.getX() >= blockRobotPosition.getX() + 4) {
+            if (robotPosition.getY() > blockRobotPosition.getY()) {
                 newPosition = new Position(robotPosition.getX(),
-                                        obstaclePosition.getY()+1);
+                                        blockRobotPosition.getY()+1);
                 target.setRobotPosition(newPosition);
                 target.setPosition(newPosition.getX(), newPosition.getY());
             } else {
                 newPosition = new Position(robotPosition.getX(),
-                                        obstaclePosition.getY()-1);
+                                        blockRobotPosition.getY()-1);
                 target.setRobotPosition(newPosition);
                 target.setPosition(newPosition.getX(), newPosition.getY());
             }
         }
 
-        if (robotPosition.getY() == obstaclePosition.getY()) {
-            if (robotPosition.getX() > obstaclePosition.getX()) {
-                newPosition = new Position(obstaclePosition.getX() + 1, robotPosition.getY());
+        if (robotPosition.getY() >= blockRobotPosition.getY() && robotPosition.getY() <= blockRobotPosition.getY() + 4) {
+            if (robotPosition.getX() > blockRobotPosition.getX()) {
+                newPosition = new Position(blockRobotPosition.getX() + 1, robotPosition.getY());
                 target.setRobotPosition(newPosition);
                 target.setPosition(newPosition.getX(), newPosition.getY());
             } else {
-                newPosition = new Position(obstaclePosition.getX() - 1, robotPosition.getY());
+                newPosition = new Position(blockRobotPosition.getX() - 1, robotPosition.getY());
                 target.setRobotPosition(newPosition);
                 target.setPosition(newPosition.getX(), newPosition.getY());
             }
         }
+
+    }
+
+    public void updatePositionAfterObstacleBlocked(Robot target, IObstacle obstacle){
+
+        Position robotPosition = target.getRobotPosition();
+        Position newPosition;
+
+        if (robotPosition.getX() >= obstacle.getBottomLeftX() && robotPosition.getX() <= obstacle.getBottomRightX()) {
+            //Checking if above obstacle
+            if (robotPosition.getY() > obstacle.getTopLeftY()){
+                newPosition = new Position(robotPosition.getX(), obstacle.getTopLeftY() + 1);
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            // Checking if below obstacle
+            } else if (robotPosition.getY() < obstacle.getBottomLeftY()){
+                newPosition = new Position(robotPosition.getX(), obstacle.getBottomLeftY()-1);
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            }
+        }
+
+        if (robotPosition.getY() >= obstacle.getBottomLeftY() && robotPosition.getY() <= obstacle.getTopLeftY()){
+            //Checking if on right side of obstacle wall
+            if (robotPosition.getX() > obstacle.getBottomRightX()){
+                newPosition = new Position(obstacle.getBottomRightX() + 1, robotPosition.getY());
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            //Checking if on left side of obstacle wall
+            } else if (robotPosition.getX() < obstacle.getBottomLeftX()){
+                newPosition = new Position(obstacle.getBottomLeftX() - 1, robotPosition.getY());
+                target.setRobotPosition(newPosition);
+                target.setPosition(newPosition.getX(), newPosition.getY());
+            }
+        }
+//
+//        if (robotPosition.getY() >= obstaclePosition.getY() && robotPosition.getY() <= obstaclePosition.getY() + 4) {
+//            if (robotPosition.getX() > obstaclePosition.getX()) {
+//                newPosition = new Position(obstaclePosition.getX() + 1, robotPosition.getY());
+//                target.setRobotPosition(newPosition);
+//                target.setPosition(newPosition.getX(), newPosition.getY());
+//            } else {
+//                newPosition = new Position(obstaclePosition.getX() - 1, robotPosition.getY());
+//                target.setRobotPosition(newPosition);
+//                target.setPosition(newPosition.getX(), newPosition.getY());
+//            }
+//        }
 
     }
 
