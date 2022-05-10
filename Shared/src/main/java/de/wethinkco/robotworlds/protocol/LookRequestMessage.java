@@ -23,7 +23,7 @@ public class LookRequestMessage extends RequestMessage{
     public ResponseMessage execute(Robot target, World world) {
         List<Integer> intPosition = target.getPosition();
         Position robotPosition = new Position(intPosition.get(0),intPosition.get(1));
-        List<IWorldObject>obstacles = world.obstaclesInDirection(robotPosition);
+        List<IWorldObject>obstacles = world.obstaclesInAllDirection(robotPosition);
         List<ObstacleResponse> responseData = new ArrayList<>();
 
         lookAtObstacles(target, robotPosition, obstacles, responseData);
