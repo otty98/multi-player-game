@@ -180,7 +180,7 @@ public class Robot implements IWorldObject{
         return null;
     }
 
-    public boolean updatePosition(int nrSteps, World world)
+    public NewPositionResponse updatePosition(int nrSteps, World world)
     {
         int newX = this.robotPosition.getX();
         int newY = this.robotPosition.getY();
@@ -198,7 +198,13 @@ public class Robot implements IWorldObject{
 
         Position newPosition = new Position(newX, newY);
 
-
+        NewPositionResponse checkPathBlocked = world.isPathBlocked(this.robotPosition,
+                                                                    newPosition,
+                                                                this);
+        if(!(checkPathBlocked == NewPositionResponse.NOT_BLOCKED)) {
+            System.out.println(this.robotPosition);
+            return checkPathBlocked;
+        }
 
         if (newPosition.isInBounds(TOP_LEFT,BOTTOM_RIGHT) )
         {
@@ -206,9 +212,25 @@ public class Robot implements IWorldObject{
             this.position.set(0, newX);
             this.position.set(1, newY);
 
-            return true;
+            return NewPositionResponse.NOT_BLOCKED;
         }
-        return false;
+
+        if (newX >= getBOTTOM_RIGHT().getX()){
+            newX = getBOTTOM_RIGHT().getX() - (newX - getBOTTOM_RIGHT().getX() - 1);
+        } else if (newX <= getTOP_LEFT().getX()){
+            newX = getTOP_LEFT().getX() - (newX - getTOP_LEFT().getX() - 1);
+        } else if (newY >= getTOP_LEFT().getY()){
+            newY = getTOP_LEFT().getY() - (newY - getTOP_LEFT().getY() - 1);
+        } else if (newY <= getBOTTOM_RIGHT().getY()){
+            newY = getBOTTOM_RIGHT().getY() - (newY - getBOTTOM_RIGHT().getY() - 1);
+        }
+
+        newPosition = new Position(newX, newY);
+        this.robotPosition = newPosition;
+        this.position.set(0, newX);
+        this.position.set(1, newY);
+
+        return NewPositionResponse.OUTSIDE_WORLD;
     }
 
     public boolean updateDirection(String directionSignal){
@@ -318,25 +340,33 @@ public class Robot implements IWorldObject{
             throw new RuntimeException("Invalid path");
         }
     }
-
+    @JsonIgnore
     public Position getTOP_LEFT(){
         return TOP_LEFT;
     }
 
+    @JsonIgnore
     public void setTOP_LEFT(int x, int y){
         this.TOP_LEFT = new Position(x, y);
     }
 
+    @JsonIgnore
     public void setBOTTOM_RIGHT(int x, int y){
         this.BOTTOM_RIGHT = new Position(x, y);
     }
 
+    @JsonIgnore
     public Position getBOTTOM_RIGHT(){
         return BOTTOM_RIGHT;
     }
 
     public void setRobotPosition(Position newPosition){
         this.robotPosition = newPosition;
+    }
+
+    @JsonIgnore
+    public Robot getUpdatedRobot(){
+        return this;
     }
 
     public void setPosition(int x, int y){
