@@ -1,6 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.*;
 import org.codehaus.jackson.annotate.JsonIgnore;
 
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ public class FireRequestMessage extends RequestMessage{
 
             List<Integer> intPosition = target.getPosition();
             Position robotPosition = new Position(intPosition.get(0), intPosition.get(1));
-            List<IWorldObject> obstacles = world.obstaclesInAllDirection(robotPosition);
+            List<IWorldObject> obstacles = world.obstaclesInAllDirection(robotPosition, target);
 
             obstacles = hitObstaclesInPath(target, robotPosition, obstacles);
 
@@ -76,8 +77,10 @@ public class FireRequestMessage extends RequestMessage{
 
         for (IWorldObject obstacle: obstacles) {
             if (obstacle instanceof Robot){
-                if (((Robot) obstacle).isRobotInPath(robotPosition, rangePosition)){
-                    obstaclesInFire.add(obstacle);
+                if (((Robot) obstacle) != target) {
+                    if (((Robot) obstacle).isRobotInPath(robotPosition, rangePosition)) {
+                        obstaclesInFire.add(obstacle);
+                    }
                 }
             }
             if (obstacle instanceof IObstacle) {
@@ -120,7 +123,7 @@ public class FireRequestMessage extends RequestMessage{
                     }
                 }
 
-                if (object instanceof Robot) {
+                if (object instanceof Robot && object != target) {
                     if (((Robot) object).isRobotInPath(robotPosition, movingShot)) {
                         return object;
                     }
@@ -212,19 +215,19 @@ public class FireRequestMessage extends RequestMessage{
         switch (direction) {
             case "NORTH":
                 rangePosition = new Position(robotPosition.getX(),
-                        robotPosition.getX() + fireRange);
+                        robotPosition.getY() + fireRange);
                 break;
             case "SOUTH":
                 rangePosition = new Position(robotPosition.getX(),
-                        robotPosition.getX() - fireRange);
+                        robotPosition.getY() - fireRange);
                 break;
             case "EAST":
                 rangePosition = new Position(robotPosition.getX() + fireRange,
-                        robotPosition.getX());
+                        robotPosition.getY());
                 break;
             case "WEST":
                 rangePosition = new Position(robotPosition.getX() - fireRange,
-                        robotPosition.getX());
+                        robotPosition.getY());
                 break;
         }
         return rangePosition;
