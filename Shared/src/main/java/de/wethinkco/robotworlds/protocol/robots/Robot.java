@@ -181,6 +181,7 @@ public class Robot implements IWorldObject{
     }
 
     @Override
+    @JsonIgnore
     public TypeOfObject getTypeOfObject() {
         return TypeOfObject.ROBOT;
     }

@@ -105,11 +105,5 @@ public abstract class RequestMessage {
     public void setArguments(List<Object> arguments) {
         this.arguments = arguments;
     }
-    public String getName() {
-        return "look";
-    }
 
-    public String getArgument() {
-        return "look";
-    }
 }
