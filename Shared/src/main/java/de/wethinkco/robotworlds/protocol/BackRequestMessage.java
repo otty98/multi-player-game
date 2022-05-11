@@ -1,6 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.World;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,8 +33,10 @@ public class BackRequestMessage extends RequestMessage {
             } else if (newPositionResponse == NewPositionResponse.OBSTACLE_BLOCKED){
                 mapData.put("message", "There is an obstacle in the way.");
                 return new SuccessResponseMessage("Blocked", mapData, target);
-            }
-            else
+            } else if (newPositionResponse == NewPositionResponse.ROBOT_BLOCKED) {
+                mapData.put("message", "There is a robot in the way.");
+                return new SuccessResponseMessage("Blocked", mapData, target);
+            } else
             {
                 mapData.put("message", "Sorry, I cannot go outside my safe zone.");
                 return new SuccessResponseMessage("Blocked", mapData, target);
