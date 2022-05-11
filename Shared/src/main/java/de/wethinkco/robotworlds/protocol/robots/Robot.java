@@ -208,7 +208,6 @@ public class Robot implements IWorldObject{
                                                                     newPosition,
                                                                 this);
         if(!(checkPathBlocked == NewPositionResponse.NOT_BLOCKED)) {
-            System.out.println(this.robotPosition);
             return checkPathBlocked;
         }
 

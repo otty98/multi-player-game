@@ -1,6 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import org.codehaus.jackson.annotate.JsonIgnore;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,30 +41,16 @@ public class FireRequestMessage extends RequestMessage{
 
         List<IWorldObject> obstaclesInFire = new ArrayList<>();
 
+        Position rangePosition = getMaxRangePosition(target.getDirection(), robotPosition, target.getDamagePerShot());
+
         for (IWorldObject obstacle: obstacles) {
             if (obstacle instanceof Robot){
-                Position shotPosition = new Position(0,0);
-                switch (target.getDirection()) {
-                    case "NORTH":
-                        shotPosition = new Position(robotPosition.getX(),
-                                    robotPosition.getX() + target.getDamagePerShot());
-                    case "SOUTH":
-//                        Position p = obstacle.getObstacles().stream().filter(x -> x.getX() == robotPosition.getX()).findFirst().orElse(null);
-//                        int differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
-//                        System.out.println(p);
-                        shotPosition = new Position(robotPosition.getX(),
-                                robotPosition.getX() - target.getDamagePerShot());
-
-                    case "EAST":
-                        shotPosition = new Position(robotPosition.getX() + target.getDamagePerShot(),
-                                robotPosition.getX());
-                    case "WEST":
-//                        p = obstacle.getObstacles().stream().filter(x -> x.getY() == robotPosition.getY()).findFirst().orElse(null);
-//                        differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
-                        shotPosition = new Position(robotPosition.getX() - target.getDamagePerShot(),
-                                robotPosition.getX());
+                if (((Robot) obstacle).isRobotInPath(robotPosition, rangePosition)){
+                    obstaclesInFire.add(obstacle);
                 }
-                if (((Robot) obstacle).isRobotInPath(robotPosition, shotPosition)){
+            }
+            if (obstacle instanceof IObstacle) {
+                if (((IObstacle) obstacle).isPathBlocked(robotPosition, rangePosition)) {
                     obstaclesInFire.add(obstacle);
                 }
             }
@@ -72,9 +59,35 @@ public class FireRequestMessage extends RequestMessage{
         return obstaclesInFire;
     }
 
+    @JsonIgnore
     public IWorldObject getClosestObject(Position robotPosition, List<IWorldObject> obstaclesInFire) {
         //Find out how to get the closest object to robot
         return null;
+    }
+
+    public Position getMaxRangePosition(String direction, Position robotPosition, int fireRange){
+
+        Position rangePosition = new Position(0,0);
+
+        switch (direction) {
+            case "NORTH":
+                rangePosition = new Position(robotPosition.getX(),
+                        robotPosition.getX() + fireRange);
+                break;
+            case "SOUTH":
+                rangePosition = new Position(robotPosition.getX(),
+                        robotPosition.getX() - fireRange);
+                break;
+            case "EAST":
+                rangePosition = new Position(robotPosition.getX() + fireRange,
+                        robotPosition.getX());
+                break;
+            case "WEST":
+                rangePosition = new Position(robotPosition.getX() - fireRange,
+                        robotPosition.getX());
+                break;
+        }
+        return rangePosition;
     }
 
 }
