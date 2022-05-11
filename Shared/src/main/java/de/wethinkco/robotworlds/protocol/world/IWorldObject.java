@@ -1,4 +1,6 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.world;
+
+import de.wethinkco.robotworlds.protocol.Position;
 
 import java.util.List;
 

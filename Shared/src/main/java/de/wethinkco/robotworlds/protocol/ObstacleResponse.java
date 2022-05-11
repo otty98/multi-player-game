@@ -1,5 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
+import de.wethinkco.robotworlds.protocol.world.TypeOfObject;
+
 public class ObstacleResponse
 {
     public void setDirection(String direction) {

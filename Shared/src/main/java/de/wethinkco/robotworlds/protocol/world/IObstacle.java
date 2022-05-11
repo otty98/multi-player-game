@@ -1,6 +1,6 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.world;
 
-import java.util.List;
+import de.wethinkco.robotworlds.protocol.Position;
 
 public interface IObstacle extends IWorldObject{
     void generateObstacles();

@@ -3,6 +3,7 @@ package de.wethinkco.robotworlds;
 import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
+import de.wethinkco.robotworlds.protocol.world.ServerConfig;
 
 import java.io.*;
 import java.net.Socket;
@@ -35,6 +36,10 @@ public class RobotClient {
             this.username = "";
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+
+            String serverConfigJson = bufferedReader.readLine();
+            ServerConfig serverConfig = jsonHelper.JsonToServerConfig(serverConfigJson);
+
         } catch (IOException e) {
             // Gracefully close everything.
             closeEverything(socket, bufferedReader, bufferedWriter);
@@ -79,6 +84,31 @@ public class RobotClient {
             // Gracefully close everything.
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
+    }
+
+    // Listening for a message is blocking so need a separate thread for that.
+    public void listenForMessage() {
+        new Thread(() -> {
+            String jsonResponseFromServer;
+            // While there is still a connection with the server, continue to listen for messages on a separate thread.
+            while (socket.isConnected()) {
+                try {
+                    // Get the json response sent from the server.
+                    jsonResponseFromServer = bufferedReader.readLine();
+                    System.out.println(jsonResponseFromServer);
+                    ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
+
+                    //TODO: handle the response, update the local state of the robot.
+                    if(message.getResult().equalsIgnoreCase("ok")){
+                        this.state = ((SuccessResponseMessage)message).getState();
+                    }
+                    handleResponse(message);
+                } catch (IOException e) {
+                    // Close everything gracefully.
+                    closeEverything(socket, bufferedReader, bufferedWriter);
+                }
+            }
+        }).start();
     }
 
     private RequestMessage HandleCommand(String commandString) {
@@ -134,31 +164,6 @@ public class RobotClient {
                 System.out.println("Nothing around in visibility constraint");
             }
         }
-    }
-
-    // Listening for a message is blocking so need a separate thread for that.
-    public void listenForMessage() {
-        new Thread(() -> {
-            String jsonResponseFromServer;
-            // While there is still a connection with the server, continue to listen for messages on a separate thread.
-            while (socket.isConnected()) {
-                try {
-                    // Get the json response sent from the server.
-                    jsonResponseFromServer = bufferedReader.readLine();
-                    System.out.println(jsonResponseFromServer);
-                    ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
-
-                    //TODO: handle the response, update the local state of the robot.
-                    if(message.getResult().equalsIgnoreCase("ok")){
-                        this.state = ((SuccessResponseMessage)message).getState();
-                    }
-                    handleResponse(message);
-                } catch (IOException e) {
-                    // Close everything gracefully.
-                    closeEverything(socket, bufferedReader, bufferedWriter);
-                }
-            }
-        }).start();
     }
 
     // Helper method to close everything so you don't have to repeat yourself.

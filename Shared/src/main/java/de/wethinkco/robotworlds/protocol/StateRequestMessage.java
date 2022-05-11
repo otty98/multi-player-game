@@ -2,7 +2,7 @@ package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
-import de.wethinkco.robotworlds.protocol.robots.*;
+import de.wethinkco.robotworlds.protocol.world.World;
 
 import java.util.HashMap;
 import java.util.List;

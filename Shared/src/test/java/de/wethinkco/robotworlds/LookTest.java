@@ -1,8 +1,6 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.LookRequestMessage;
-import de.wethinkco.robotworlds.protocol.World;
-import de.wethinkco.robotworlds.protocol.robots.Robot;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

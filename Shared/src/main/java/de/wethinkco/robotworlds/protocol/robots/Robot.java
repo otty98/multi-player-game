@@ -1,7 +1,10 @@
 package de.wethinkco.robotworlds.protocol.robots;
 
-import de.wethinkco.robotworlds.GridSize;
+import de.wethinkco.robotworlds.protocol.world.GridSize;
 import de.wethinkco.robotworlds.protocol.*;
+import de.wethinkco.robotworlds.protocol.world.IWorldObject;
+import de.wethinkco.robotworlds.protocol.world.TypeOfObject;
+import de.wethinkco.robotworlds.protocol.world.World;
 import org.codehaus.jackson.annotate.JsonIgnore;
 import org.codehaus.jackson.annotate.JsonSubTypes;
 import org.codehaus.jackson.annotate.JsonTypeInfo;
@@ -23,7 +26,7 @@ import java.util.Random;
         @JsonSubTypes.Type(value = SniperRobot.class, name = "sniper"),
         @JsonSubTypes.Type(value = SpyRobot.class, name = "spy"),
 })
-public class Robot implements IWorldObject{
+public class Robot implements IWorldObject {
 
     private String robotName;
     private List<Integer> position = null;
@@ -220,14 +223,14 @@ public class Robot implements IWorldObject{
             return NewPositionResponse.NOT_BLOCKED;
         }
 
-        if (newX <= getBOTTOM_RIGHT().getX()){
-            newX = getBOTTOM_RIGHT().getX() - (newX - getBOTTOM_RIGHT().getX() - 1);
-        } else if (newX >= getTOP_LEFT().getX()){
-            newX = getTOP_LEFT().getX() - (newX - getTOP_LEFT().getX() - 1);
+        if (newX >= getBOTTOM_RIGHT().getX()){
+            newX = getBOTTOM_RIGHT().getX() - 1;
+        } else if (newX <= getTOP_LEFT().getX()){
+            newX = getTOP_LEFT().getX() - 1;
         } else if (newY >= getTOP_LEFT().getY()){
-            newY = getTOP_LEFT().getY() - (newY - getTOP_LEFT().getY() - 1);
+            newY = getTOP_LEFT().getY() - 1;
         } else if (newY <= getBOTTOM_RIGHT().getY()){
-            newY = getBOTTOM_RIGHT().getY() - (newY - getBOTTOM_RIGHT().getY() - 1);
+            newY = getBOTTOM_RIGHT().getY() - 1;
         }
 
         newPosition = new Position(newX, newY);
@@ -309,14 +312,14 @@ public class Robot implements IWorldObject{
             if (forwardMovement) {
                 for (int y = robotPosition.getY(); y <= edgePosition.getY(); y++) {
                     final Position currentPosition = new Position(edgePosition.getX(), y);
-                    if (currentPosition == this.robotPosition) {
+                    if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()) {
                         return true;
                     }
                 }
             } else {
                 for (int y = edgePosition.getY(); y >= edgePosition.getY(); y--) {
                     final Position currentPosition = new Position(edgePosition.getX(), y);
-                    if (currentPosition == this.robotPosition) {
+                    if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()) {
                         return true;
                     }
                 }
@@ -328,14 +331,14 @@ public class Robot implements IWorldObject{
             if (forwardMovement) {
                 for (int x = robotPosition.getX(); x <= edgePosition.getX(); x++) {
                     final Position currentPosition = new Position(x, robotPosition.getY());
-                    if (currentPosition == this.robotPosition) {
+                    if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()) {
                         return true;
                     }
                 }
             } else {
                 for (int x = robotPosition.getX(); x >= edgePosition.getX(); x--) {
                     final Position currentPosition = new Position(x, robotPosition.getY());
-                    if (currentPosition == this.robotPosition){
+                    if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()){
                         return true;
                     }
                 }
@@ -377,5 +380,9 @@ public class Robot implements IWorldObject{
     public void setPosition(int x, int y){
         this.position.set(0, x);
         this.position.set(1, y);
+    }
+
+    public void minusShots(){
+        this.shots -= 1;
     }
 }
