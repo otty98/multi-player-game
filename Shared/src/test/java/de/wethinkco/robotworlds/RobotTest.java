@@ -1,13 +1,7 @@
 package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.protocol.IObstacle;
-import de.wethinkco.robotworlds.protocol.SquareObstacle;
-import de.wethinkco.robotworlds.protocol.World;
 import de.wethinkco.robotworlds.protocol.robots.*;
 import org.junit.jupiter.api.Test;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
