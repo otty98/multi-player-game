@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds;
+package de.wethinkco.robotworlds.protocol.world;
 
 import org.codehaus.jackson.annotate.JsonIgnoreProperties;
 
@@ -10,6 +10,11 @@ public class GridSize {
 
     public GridSize(){
 
+    }
+
+    public GridSize(int height, int width) {
+        this.setHeight(height);
+        this.setWidth(width);
     }
 
     public static int getHeight() {
@@ -29,5 +34,11 @@ public class GridSize {
     public void setWidth(int width) {
 
         this.width = width;
+    }
+
+    @Override
+    public String toString(){
+        return "{height: " + height +
+                ", width: " + width + "}";
     }
 }
