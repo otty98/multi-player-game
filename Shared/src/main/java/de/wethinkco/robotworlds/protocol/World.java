@@ -11,7 +11,6 @@ import java.util.Random;
 public class World {
 
     private final List<Robot> connectedRobots = new ArrayList<>();
-
     private final int width = GridSize.getWidth();
     private final int height = GridSize.getHeight();
 

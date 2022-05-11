@@ -106,6 +106,7 @@ public class ClientHandler implements Runnable {
 
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
 
+
         try {
             this.bufferedWriter.write(jsonToSend);
             this.bufferedWriter.newLine();

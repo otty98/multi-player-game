@@ -105,4 +105,5 @@ public abstract class RequestMessage {
     public void setArguments(List<Object> arguments) {
         this.arguments = arguments;
     }
+
 }
