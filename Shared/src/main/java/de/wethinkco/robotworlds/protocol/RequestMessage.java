@@ -76,6 +76,10 @@ public abstract class RequestMessage {
                 return new RepairRequestMessage(robot);
             case "launch":
                 return new LaunchRequestMessage(robot, args);
+            case "shutdown":
+            case "quit":
+            case "off":
+                return new LaunchRequestMessage(robot);
             default:
                 System.out.println("Invalid command.");
         }

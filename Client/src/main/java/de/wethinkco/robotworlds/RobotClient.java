@@ -107,6 +107,11 @@ public class RobotClient {
 
                 case ("Robot already launched"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
+
+                case "shutdown":
+                case  "off":
+                case  "quit":
+                    closeEverything(socket, bufferedReader, bufferedWriter);
                     break;
 
             }

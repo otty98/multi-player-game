@@ -10,6 +10,10 @@ import java.util.Random;
 
 public class World {
 
+    public List<Robot> getConnectedRobots(int size) {
+        return connectedRobots;
+    }
+
     private final List<Robot> connectedRobots = new ArrayList<>();
 
     private final int width = GridSize.getWidth();
@@ -33,6 +37,10 @@ public class World {
 
     public World(List<IObstacle> obstacles){
         this.obstacles = obstacles;
+    }
+
+    public void removeRobot (Robot robot) {
+        this.connectedRobots.remove(robot);
     }
 
     public boolean isNewPositionAllowed(Position position) {
