@@ -220,14 +220,14 @@ public class Robot implements IWorldObject{
             return NewPositionResponse.NOT_BLOCKED;
         }
 
-        if (newX <= getBOTTOM_RIGHT().getX()){
-            newX = getBOTTOM_RIGHT().getX() - (newX - getBOTTOM_RIGHT().getX() - 1);
-        } else if (newX >= getTOP_LEFT().getX()){
-            newX = getTOP_LEFT().getX() - (newX - getTOP_LEFT().getX() - 1);
+        if (newX >= getBOTTOM_RIGHT().getX()){
+            newX = getBOTTOM_RIGHT().getX() - 1;
+        } else if (newX <= getTOP_LEFT().getX()){
+            newX = getTOP_LEFT().getX() - 1;
         } else if (newY >= getTOP_LEFT().getY()){
-            newY = getTOP_LEFT().getY() - (newY - getTOP_LEFT().getY() - 1);
+            newY = getTOP_LEFT().getY() - 1;
         } else if (newY <= getBOTTOM_RIGHT().getY()){
-            newY = getBOTTOM_RIGHT().getY() - (newY - getBOTTOM_RIGHT().getY() - 1);
+            newY = getBOTTOM_RIGHT().getY() - 1;
         }
 
         newPosition = new Position(newX, newY);
@@ -377,5 +377,9 @@ public class Robot implements IWorldObject{
     public void setPosition(int x, int y){
         this.position.set(0, x);
         this.position.set(1, y);
+    }
+
+    public void minusShots(){
+        this.shots -= 1;
     }
 }
