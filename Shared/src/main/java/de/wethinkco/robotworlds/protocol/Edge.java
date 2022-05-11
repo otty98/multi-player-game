@@ -11,6 +11,11 @@ public class Edge implements IWorldObject{
         return edgePositions;
     }
 
+    @Override
+    public TypeOfObject getTypeOfObject() {
+        return TypeOfObject.EDGE;
+    }
+
     public void addEdgePosition(Position position){
         edgePositions.add(position);
     }

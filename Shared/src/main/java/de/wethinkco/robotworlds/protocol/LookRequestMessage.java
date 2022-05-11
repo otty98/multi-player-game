@@ -41,8 +41,9 @@ public class LookRequestMessage extends RequestMessage{
                 case "SOUTH": Position p = obstacle.getObstacles().stream().filter(x->x.getX() == robotPosition.getX()).findFirst().orElse(null);
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
+                        //TODO: use the obstacles direction, not the robot's direction.
                         responseData.add(new ObstacleResponse(target.getDirection(),
-                                obstacle.getClass().getTypeName(), differenceInSteps));
+                                obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
                 case "EAST":
@@ -50,10 +51,12 @@ public class LookRequestMessage extends RequestMessage{
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
                         responseData.add(new ObstacleResponse(target.getDirection(),
-                                obstacle.getClass().getTypeName(), differenceInSteps));
+                                obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
             }
         }
     }
+
+
 }
