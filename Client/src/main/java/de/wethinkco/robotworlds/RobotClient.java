@@ -48,56 +48,58 @@ public class RobotClient {
 
     // Sending a message isn't blocking and can be done without spawning a thread, unlike waiting for a message.
     public void sendMessage() {
-
-        try {
+        new Thread(() -> {
+            try {
 //            // Initially send the username of the client.
 //            bufferedWriter.write(username + " " + make);
 //            bufferedWriter.newLine();
 //            bufferedWriter.flush();
-            // Create a scanner for user input.
-            Scanner scanner = new Scanner(System.in);
-            String commandString = null;
-            // While there is still a connection with the server, continue to scan the terminal and then send the message.
+                // Create a scanner for user input.
+                Scanner scanner = new Scanner(System.in);
+                String commandString = null;
+                // While there is still a connection with the server, continue to scan the terminal and then send the message.
 
-            System.out.print("Welcome to Robots! \n");
+                System.out.print("Welcome to Robots! \n");
 
-            while (socket.isConnected()) {
+                while (socket.isConnected()) {
 
-                if (!launch){
+                    if (!launch) {
 
-                    System.out.println("\nTo START the game, please enter the below commands, in the following order: \n" +
-                            "'launch'," + "'robot type'," + "'robot name'\n");
-                    System.out.print("Robot type options: \n"+
-                            "'Assault','Runner','Heavy', 'Spy','Sniper'\n");
-                    System.out.print("\nE.G launch spy Hal\n");
+                        System.out.println("\nTo START the game, please enter the below commands, in the following order: \n" +
+                                "'launch'," + "'robot type'," + "'robot name'\n");
+                        System.out.print("Robot type options: \n" +
+                                "'Assault','Runner','Heavy', 'Spy','Sniper'\n");
+                        System.out.print("\nE.G launch spy Hal\n");
+                    }
+
+                    System.out.print("\nEnter Command: ");
+                    commandString = scanner.nextLine();
+
+                    RequestMessage requestMessage = HandleCommand(commandString);
+
+                    //Checks if username is blank and requestMessage is a launch message
+                    // Then assigns username if conditions meet
+                    checkUsername(requestMessage);
+
+                    String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
+                    bufferedWriter.write(jsonToSend);
+                    bufferedWriter.newLine();
+                    bufferedWriter.flush();
+                    listenForMessage();
                 }
-
-                System.out.print("\nEnter Command: ");
-                commandString = scanner.nextLine();
-
-                RequestMessage requestMessage = HandleCommand(commandString);
-
-                //Checks if username is blank and requestMessage is a launch message
-                // Then assigns username if conditions meet
-                checkUsername(requestMessage);
-
-                String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
-                bufferedWriter.write(jsonToSend);
-                bufferedWriter.newLine();
-                bufferedWriter.flush();
+            } catch (IOException e) {
+                // Gracefully close everything.
+                closeEverything(socket, bufferedReader, bufferedWriter);
             }
-        } catch (IOException e) {
-            // Gracefully close everything.
-            closeEverything(socket, bufferedReader, bufferedWriter);
-        }
+        }).start();
     }
 
     // Listening for a message is blocking so need a separate thread for that.
     public void listenForMessage() {
-        new Thread(() -> {
+
             String jsonResponseFromServer;
             // While there is still a connection with the server, continue to listen for messages on a separate thread.
-            while (socket.isConnected()) {
+            if (socket.isConnected()) {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
@@ -113,8 +115,9 @@ public class RobotClient {
                     // Close everything gracefully.
                     closeEverything(socket, bufferedReader, bufferedWriter);
                 }
+            } else {
+                throw new RuntimeException("You are no longer connected to the server.");
             }
-        }).start();
     }
 
     private RequestMessage HandleCommand(String commandString) {
