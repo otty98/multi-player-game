@@ -22,7 +22,8 @@ import java.util.List;
         @JsonSubTypes.Type(value = ReloadRequestMessage.class, name = "reload"),
         @JsonSubTypes.Type(value = RepairRequestMessage.class, name = "repair"),
         @JsonSubTypes.Type(value = StateRequestMessage.class, name = "state"),
-        @JsonSubTypes.Type(value = TurnRequestMessage.class, name = "turn")
+        @JsonSubTypes.Type(value = TurnRequestMessage.class, name = "turn"),
+        @JsonSubTypes.Type(value = ShutdownQuitOffRequestMessage.class, name = "shutdown")
 })
 public abstract class RequestMessage {
 
