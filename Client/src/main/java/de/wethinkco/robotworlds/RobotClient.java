@@ -6,10 +6,12 @@ import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.world.ServerConfig;
 
 import java.io.*;
-import java.net.Socket;
+import java.net.*;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+
+import static de.wethinkco.robotworlds.InputValidation.checkIpAndPort;
 
 // A client sends messages to the server, the server spawns a thread to communicate with the client.
 // Each communication with a client is added to an array list that the server maintains
@@ -318,20 +320,30 @@ public class RobotClient {
         // Get a username for the user and a socket connection.
         Scanner scanner = new Scanner(System.in);
 
-//        System.out.print("Enter IP: ");
-//        String ip = scanner.nextLine();
-//        System.out.print("Enter port: ");
-//        String port = scanner.nextLine();
-//
-//        while (!checkIpAndPort(ip, port)){
-//            System.out.println("Enter IP: ");
-//            ip = scanner.nextLine();
-//            System.out.println("Enter port: ");
-//            port = scanner.nextLine();
-//        }
+
+
+        System.out.print("Enter IP: ");
+        String ip = scanner.nextLine();
+        System.out.print("Enter port: ");
+        String port = scanner.nextLine();
+
+        while (!checkIpAndPort(ip, port)){
+            System.out.println("Enter IP: ");
+            ip = scanner.nextLine();
+            System.out.println("Enter port: ");
+            port = scanner.nextLine();
+        }
 
         // Create a socket to connect to the server.
-        Socket socket = new Socket("localhost", 5000);
+
+        Socket socket = new Socket();
+        SocketAddress socketAddress = new InetSocketAddress(ip, Integer.parseInt(port));
+        try {
+            socket.connect(socketAddress, 1);
+        } catch (SocketTimeoutException e) {
+            System.out.println("Invalid IP, please contact Server host for IP and Port");
+            RobotClient.main(new String[]{});
+        }
 
         // Pass the socket and give the robotClient a username.
         RobotClient robotClient = new RobotClient(socket);

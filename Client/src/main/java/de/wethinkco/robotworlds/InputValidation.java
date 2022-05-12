@@ -5,7 +5,7 @@ import java.util.Locale;
 
 public class InputValidation {
 
-    public boolean checkIpAndPort(String ip, String port){
+    public static boolean checkIpAndPort(String ip, String port){
 
         if (ip.contains(".")) {
             String[] splitIP = ip.split("\\.");
