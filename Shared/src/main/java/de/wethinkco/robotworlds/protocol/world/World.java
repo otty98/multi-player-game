@@ -62,11 +62,7 @@ public class World {
         connectedRobots.add(newRobot);
     }
 
-    public void generateObstacles() {
-        for (IObstacle obj : obstacles) {
-            obj.generateObstacles();
-        }
-    }
+
 
     @Override
     public String toString() {
@@ -89,22 +85,29 @@ public class World {
     }
 
     public List<IWorldObject> obstaclesInAllDirection(Position robotPosition, Robot target){
-        List<Position> positions = new ArrayList<>();
-        positions.add(new Position(robotPosition.getX(),robotPosition.getY() + this.visibility));
-        positions.add(new Position(robotPosition.getX(),robotPosition.getY() - this.visibility));
-        positions.add(new Position(robotPosition.getX() + this.visibility, robotPosition.getY()));
-        positions.add(new Position(robotPosition.getX() - this.visibility, robotPosition.getY()));
+        List<PositionAndDirection> positions = new ArrayList<>();
+        Position north = new Position(robotPosition.getX(),robotPosition.getY() + this.visibility);
+        Position south = (new Position(robotPosition.getX(),robotPosition.getY() - this.visibility));
+        Position east = (new Position(robotPosition.getX() + this.visibility, robotPosition.getY()));
+        Position west = (new Position(robotPosition.getX() - this.visibility, robotPosition.getY()));
+
+        positions.add(new PositionAndDirection(north, "NORTH"));
+        positions.add(new PositionAndDirection(south, "SOUTH"));
+        positions.add(new PositionAndDirection(east, "EAST"));
+        positions.add(new PositionAndDirection(west, "WEST"));
 
         List<IWorldObject> list = new ArrayList<>();
-        for(Position edgePosition : positions){
+        for(PositionAndDirection edgePosition : positions){
 
             for (IObstacle obstacle : obstacles) {
-                if (obstacle.isPathBlocked(robotPosition, edgePosition)) {
+                if (obstacle.isPathBlocked(robotPosition, edgePosition.getPosition())) {
+                    obstacle.setDirectionOfObject(edgePosition.getDirection());
                     list.add(obstacle);
                 }
             }
             for (Robot robot : connectedRobots){
-                if (robot.isRobotInPath(robotPosition, edgePosition) && robot != target) {
+                if (robot.isRobotInPath(robotPosition, edgePosition.getPosition()) && robot != target) {
+                    robot.setDirectionOfObject(edgePosition.getDirection());
                     list.add(robot);
                 }
             }
@@ -213,25 +216,30 @@ public class World {
 
     }
 
-    private void checkEdges(List<IWorldObject> list, Position edgePosition) {
-        if(edgePosition.getX() >= right){
+    private void checkEdges(List<IWorldObject> list, PositionAndDirection edgePosition) {
+        Position position = edgePosition.getPosition();
+        if(position.getX() >= right){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(right, edgePosition.getY()));
+            newEdge.addEdgePosition(new Position(right, position.getY()));
+            newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
-        if(edgePosition.getX() <= left){
+        if(position.getX() <= left){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(left, edgePosition.getY()));
+            newEdge.addEdgePosition(new Position(left, position.getY()));
+            newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
-        if(edgePosition.getY() >= top){
+        if(position.getY() >= top){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(edgePosition.getX(), top));
+            newEdge.addEdgePosition(new Position(position.getX(), top));
+            newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
-        if(edgePosition.getY() <= bottom){
+        if(position.getY() <= bottom){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(edgePosition.getX(), bottom));
+            newEdge.addEdgePosition(new Position(position.getX(), bottom));
+            newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
     }

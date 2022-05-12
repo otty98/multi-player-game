@@ -50,7 +50,6 @@ public class ClientHandler implements Runnable {
 //            this.clientUsername = splitInitInput[0];
 //            this.clientMake = splitInitInput[1];
             // Add the new robot client to the array so they can can interact on server with other robots.
-            this.world.generateObstacles();
 //            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
