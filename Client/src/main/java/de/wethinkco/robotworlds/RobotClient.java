@@ -100,7 +100,6 @@ public class RobotClient {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
-                    System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
 
 
@@ -175,6 +174,32 @@ public class RobotClient {
                     System.out.println("\\u001B[1m You died!");
                     System.out.println("Thank you for playing Robot Worlds!");
                     System.out.println("If you'd like to play again, relaunch the program :)");
+                    break;
+                case "0 steps":
+                    System.out.println("No movement done, 0 steps provided.");
+                    break;
+                case "Not enough arguments provided.":
+                    System.out.println("Not enough arguments provided");
+                    break;
+                case "Too many arguments provided.":
+                    System.out.println("Too many arguments provided.");
+                    break;
+                case "There is an obstacle in the way.":
+                    System.out.println("Could not move the whole way, there is a obstacle in the way.");
+                    break;
+                case "There is a robot in the way.":
+                    System.out.println("Could not move the whole way, there is a robot in the way.");
+                    System.out.println(".\n.\n.\n");
+                    System.out.println("WATCH OUT!");
+                    break;
+                case "Sorry, I cannot go outside my safe zone.":
+                    System.out.println("Sorry, I cannot move outside of my safe zone");
+                    System.out.println("We've got limits too you know...");
+                    break;
+                case "Invalid Steps":
+                    System.out.println("Could not do any movement.");
+                    System.out.println("Please make sure you use a valid number...");
+                    break;
             }
 
             if (((String) responseMessage.getData().get("message")).toLowerCase().contains("moved forward")){
