@@ -59,7 +59,9 @@ public class RobotClient {
             String commandString = null;
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
 
-            while (socket.isConnected()) {
+                System.out.print("Welcome to Robots! \n");
+
+                while (socket.isConnected()) {
 
                 if (!launch){
                     System.out.println("Make sure to launch your robot before you do anything else!"
@@ -76,17 +78,16 @@ public class RobotClient {
                 // Then assigns username if conditions meet
                 checkUsername(requestMessage);
 
-                String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
-                bufferedWriter.write(jsonToSend);
-                bufferedWriter.newLine();
-                bufferedWriter.flush();
-
-                listenForMessage();
+                    String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
+                    bufferedWriter.write(jsonToSend);
+                    bufferedWriter.newLine();
+                    bufferedWriter.flush();
+                    listenForMessage();
+                }
+            } catch (IOException e) {
+                // Gracefully close everything.
+                closeEverything(socket, bufferedReader, bufferedWriter);
             }
-        } catch (IOException e) {
-            // Gracefully close everything.
-            closeEverything(socket, bufferedReader, bufferedWriter);
-        }
         }).start();
     }
 
@@ -141,15 +142,19 @@ public class RobotClient {
 
                 case ("Robot already launched"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
+
                 case "shutdown":
                 case  "off":
                 case  "quit":
                     closeEverything(socket, bufferedReader, bufferedWriter);
-                    System.exit(0);
                     break;
 
                 case "state":
                     printState();
+
+                case "No robot launched":
+                    System.out.println("\nInvalid launch command\n");
+                    System.out.print("\nE.G launch spy Hal\n");
                     break;
                 case "Reloaded":
                     doReload();
@@ -166,9 +171,8 @@ public class RobotClient {
                     "\n  Shots: " + responseData.get("shots") +
                     "\n  Shields: " + responseData.get("shield") +
                     "\n  Visibility: " + responseData.get("visibility") +
-                    "\n  Status: " + responseData.get("status") +
-                    "\n");
-            return;
+                    "\n  Position: " + responseData.get("position"));
+
         }
 
         // look response
@@ -285,4 +289,5 @@ public class RobotClient {
         // Infinite loop to read and send messages from the server.
         robotClient.sendMessage();
     }
+
 }
