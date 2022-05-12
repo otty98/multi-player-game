@@ -142,11 +142,15 @@ public class RobotClient {
 
                 case ("Robot already launched"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
+                    break;
 
                 case "shutdown":
                 case  "off":
                 case  "quit":
+                    System.out.println("Shutting down...");
                     closeEverything(socket, bufferedReader, bufferedWriter);
+                    System.out.println("Thank you for playing Robot World!");
+                    System.exit(0);
                     break;
 
                 case "state":
@@ -158,7 +162,27 @@ public class RobotClient {
                     break;
                 case "Reloaded":
                     doReload();
+                    break;
+
+                case "Turned left":
+                    System.out.println("\nTurned left\n");
+                    break;
+                case "Turned right":
+                    System.out.println("\nTurned right\n");
+                    break;
+                case "Your robot is dead.":
+                    System.out.println("\\033[H\\033[2J");
+                    System.out.println("\\u001B[1m You died!");
+                    System.out.println("Thank you for playing Robot Worlds!");
+                    System.out.println("If you'd like to play again, relaunch the program :)");
             }
+
+            if (((String) responseMessage.getData().get("message")).toLowerCase().contains("moved forward")){
+                System.out.println(((String) responseMessage.getData().get("message")));
+            } else if (((String) responseMessage.getData().get("message")).toLowerCase().contains("moved back")) {
+                System.out.println(((String) responseMessage.getData().get("message")));
+            }
+
         } else if (responseMessage.getData().containsKey("position") &&
                     responseMessage.getData().containsKey("shield") &&
                     responseMessage.getData().containsKey("visibility")){
@@ -172,7 +196,7 @@ public class RobotClient {
                     "\n  Shields: " + responseData.get("shield") +
                     "\n  Visibility: " + responseData.get("visibility") +
                     "\n  Position: " + responseData.get("position"));
-
+            return;
         }
 
         // look response
