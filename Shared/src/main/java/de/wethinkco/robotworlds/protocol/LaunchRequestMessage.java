@@ -22,10 +22,11 @@ public class LaunchRequestMessage extends RequestMessage{
         Map<String, Object> mappedRobot = new HashMap<>();
 
         mappedRobot.put("position", robot.getPosition());
+        mappedRobot.put("direction", robot.getDirection());
         mappedRobot.put("visibility", RobotVisionField.getVisibility());
-        // mappedRobot.put("reload", robot.getReload());
-        // mappedRobot.put("repair", robot.getRepair());
         mappedRobot.put("shield", robot.getShields());
+        mappedRobot.put("shots", robot.getMAX_SHOTS());
+        mappedRobot.put("status", robot.getStatus());
 
         return mappedRobot;
     }
