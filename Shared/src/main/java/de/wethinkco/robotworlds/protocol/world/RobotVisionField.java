@@ -1,4 +1,4 @@
-package de.wethinkco.robotworlds;
+package de.wethinkco.robotworlds.protocol.world;
 
 import org.codehaus.jackson.annotate.JsonIgnoreProperties;
 
@@ -11,6 +11,9 @@ public class RobotVisionField {
     public RobotVisionField(){
 
     }
+    public RobotVisionField(int visibility){
+        this.setVisibility(visibility);
+    }
 
     public static int getVisibility() {
         return visibility;
@@ -18,5 +21,10 @@ public class RobotVisionField {
 
     public void setVisibility(int visibility) {
         this.visibility = visibility;
+    }
+
+    @Override
+    public String toString(){
+        return Integer.toString(visibility);
     }
 }

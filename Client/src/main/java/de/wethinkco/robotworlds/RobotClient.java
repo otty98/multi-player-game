@@ -1,14 +1,13 @@
 package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.protocol.LaunchRequestMessage;
-import de.wethinkco.robotworlds.protocol.RequestMessage;
-import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
-import de.wethinkco.robotworlds.protocol.SuccessResponseMessage;
+import de.wethinkco.robotworlds.protocol.world.ServerConfig;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -37,6 +36,10 @@ public class RobotClient {
             this.username = "";
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+
+            String serverConfigJson = bufferedReader.readLine();
+            ServerConfig serverConfig = jsonHelper.JsonToServerConfig(serverConfigJson);
+
         } catch (IOException e) {
             // Gracefully close everything.
             closeEverything(socket, bufferedReader, bufferedWriter);
@@ -83,6 +86,31 @@ public class RobotClient {
         }
     }
 
+    // Listening for a message is blocking so need a separate thread for that.
+    public void listenForMessage() {
+        new Thread(() -> {
+            String jsonResponseFromServer;
+            // While there is still a connection with the server, continue to listen for messages on a separate thread.
+            while (socket.isConnected()) {
+                try {
+                    // Get the json response sent from the server.
+                    jsonResponseFromServer = bufferedReader.readLine();
+                    System.out.println(jsonResponseFromServer);
+                    ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
+
+                    //TODO: handle the response, update the local state of the robot.
+                    if(message.getResult().equalsIgnoreCase("ok")){
+                        this.state = ((SuccessResponseMessage)message).getState();
+                    }
+                    handleResponse(message);
+                } catch (IOException e) {
+                    // Close everything gracefully.
+                    closeEverything(socket, bufferedReader, bufferedWriter);
+                }
+            }
+        }).start();
+    }
+
     private RequestMessage HandleCommand(String commandString) {
         // TODO: based on the commandString return the appropriate RequestMessage subclass
         return RequestMessage.createRequest(this.username, commandString);
@@ -126,31 +154,21 @@ public class RobotClient {
                     "\n  Position: " + responseData.get("position"));
 
         }
-    }
 
-    // Listening for a message is blocking so need a separate thread for that.
-    public void listenForMessage() {
-        new Thread(() -> {
-            String jsonResponseFromServer;
-            // While there is still a connection with the server, continue to listen for messages on a separate thread.
-            while (socket.isConnected()) {
-                try {
-                    // Get the json response sent from the server.
-                    jsonResponseFromServer = bufferedReader.readLine();
-                    System.out.println(jsonResponseFromServer);
-                    ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
-
-                    //TODO: handle the response, update the local state of the robot.
-                    if(message.getResult().equalsIgnoreCase("ok")){
-                        this.state = ((SuccessResponseMessage)message).getState();
-                    }
-                    handleResponse(message);
-                } catch (IOException e) {
-                    // Close everything gracefully.
-                    closeEverything(socket, bufferedReader, bufferedWriter);
+        // look response
+        if (responseMessage.getData().containsKey("objects")){
+            List<ObstacleResponse> lookList = (List<ObstacleResponse>) responseMessage.getData().get("objects");
+            if(lookList.size() > 0){
+                System.out.println("Robot look result: ");
+                for (ObstacleResponse obstacle: lookList) {
+                    System.out.println("\n  Direction: " + obstacle.getDirection()+
+                            "\n  Distance: " + obstacle.getSteps() +
+                            "\n  Type: " + obstacle.getType());
                 }
+            }else {
+                System.out.println("Nothing around in visibility constraint");
             }
-        }).start();
+        }
     }
 
     // Helper method to close everything so you don't have to repeat yourself.

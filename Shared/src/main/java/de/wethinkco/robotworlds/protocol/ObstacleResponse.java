@@ -1,12 +1,14 @@
 package de.wethinkco.robotworlds.protocol;
 
+import de.wethinkco.robotworlds.protocol.world.TypeOfObject;
+
 public class ObstacleResponse
 {
     public void setDirection(String direction) {
         this.direction = direction;
     }
 
-    public void setType(String type) {
+    public void setType(TypeOfObject type) {
         this.type = type;
     }
 
@@ -15,12 +17,12 @@ public class ObstacleResponse
     }
 
     private String direction;
-    private String type;
+    private TypeOfObject type;
     private int steps;
 
     public ObstacleResponse(){}
 
-    public ObstacleResponse(String direction, String type, int steps){
+    public ObstacleResponse(String direction, TypeOfObject type, int steps){
         this.direction = direction;
         this.type = type;
         this.steps = steps;
@@ -30,7 +32,7 @@ public class ObstacleResponse
         return direction;
     }
 
-    public String getType() {
+    public TypeOfObject getType() {
         return type;
     }
 

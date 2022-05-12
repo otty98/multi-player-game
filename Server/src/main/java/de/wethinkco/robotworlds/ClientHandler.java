@@ -3,6 +3,8 @@ package de.wethinkco.robotworlds;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.ServerConfig;
+import de.wethinkco.robotworlds.protocol.world.World;
 
 import java.io.*;
 import java.net.Socket;
@@ -42,6 +44,7 @@ public class ClientHandler implements Runnable {
             this.socket = socket;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            sendServerConfig(bufferedWriter);
             // When a client connects their username is sent.
 //            String[] splitInitInput = bufferedReader.readLine().split(" ");
 //            this.clientUsername = splitInitInput[0];
@@ -106,6 +109,7 @@ public class ClientHandler implements Runnable {
 
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
 
+
         try {
             this.bufferedWriter.write(jsonToSend);
             this.bufferedWriter.newLine();
@@ -156,6 +160,19 @@ public class ClientHandler implements Runnable {
             }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public void sendServerConfig(BufferedWriter bufferedWriter){
+        ServerConfig serverConfig = Server.getConfig();
+        String serverConfigJson = jsonHelper.ServerConfigToJson(serverConfig);
+
+        try {
+            this.bufferedWriter.write(serverConfigJson);
+            this.bufferedWriter.newLine();
+            this.bufferedWriter.flush();
+        } catch (IOException e) {
+            closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
 

@@ -1,6 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.World;
 import org.codehaus.jackson.annotate.JsonSubTypes;
 import org.codehaus.jackson.annotate.JsonTypeInfo;
 
@@ -109,4 +110,5 @@ public abstract class RequestMessage {
     public void setArguments(List<Object> arguments) {
         this.arguments = arguments;
     }
+
 }

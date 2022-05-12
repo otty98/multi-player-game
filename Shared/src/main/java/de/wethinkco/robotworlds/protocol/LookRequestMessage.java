@@ -1,6 +1,8 @@
 package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.IWorldObject;
+import de.wethinkco.robotworlds.protocol.world.World;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,7 +25,7 @@ public class LookRequestMessage extends RequestMessage{
     public ResponseMessage execute(Robot target, World world) {
         List<Integer> intPosition = target.getPosition();
         Position robotPosition = new Position(intPosition.get(0),intPosition.get(1));
-        List<IWorldObject>obstacles = world.obstaclesInAllDirection(robotPosition);
+        List<IWorldObject>obstacles = world.obstaclesInAllDirection(robotPosition, target);
         List<ObstacleResponse> responseData = new ArrayList<>();
 
         lookAtObstacles(target, robotPosition, obstacles, responseData);
@@ -41,8 +43,9 @@ public class LookRequestMessage extends RequestMessage{
                 case "SOUTH": Position p = obstacle.getObstacles().stream().filter(x->x.getX() == robotPosition.getX()).findFirst().orElse(null);
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
+                        //TODO: use the obstacles direction, not the robot's direction.
                         responseData.add(new ObstacleResponse(target.getDirection(),
-                                obstacle.getClass().getTypeName(), differenceInSteps));
+                                obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
                 case "EAST":
@@ -50,10 +53,12 @@ public class LookRequestMessage extends RequestMessage{
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
                         responseData.add(new ObstacleResponse(target.getDirection(),
-                                obstacle.getClass().getTypeName(), differenceInSteps));
+                                obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
             }
         }
     }
+
+
 }

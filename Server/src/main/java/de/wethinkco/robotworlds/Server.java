@@ -1,10 +1,12 @@
 package de.wethinkco.robotworlds;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.wethinkco.robotworlds.protocol.IObstacle;
-import de.wethinkco.robotworlds.protocol.SquareObstacle;
-import de.wethinkco.robotworlds.protocol.World;
+import de.wethinkco.robotworlds.protocol.world.IObstacle;
+import de.wethinkco.robotworlds.protocol.world.ServerConfig;
+import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
+import de.wethinkco.robotworlds.protocol.world.World;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -104,6 +106,7 @@ public class Server implements Runnable {
     public static ServerConfig getConfig() {
         try {
             ObjectMapper mapper = new ObjectMapper();
+            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
             String projectRootPath = Paths.get("").toAbsolutePath().toString();
             String configFilePath = projectRootPath.concat("/Server/src/Configuration.json");
             ServerConfig serverConfig = mapper.readValue(Paths.get(configFilePath).toFile(), ServerConfig.class);

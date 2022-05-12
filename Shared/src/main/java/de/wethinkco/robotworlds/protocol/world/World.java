@@ -1,7 +1,7 @@
-package de.wethinkco.robotworlds.protocol;
+package de.wethinkco.robotworlds.protocol.world;
 
-import de.wethinkco.robotworlds.GridSize;
-import de.wethinkco.robotworlds.RobotVisionField;
+import de.wethinkco.robotworlds.protocol.NewPositionResponse;
+import de.wethinkco.robotworlds.protocol.Position;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
 import java.util.ArrayList;
@@ -15,7 +15,6 @@ public class World {
     }
 
     private final List<Robot> connectedRobots = new ArrayList<>();
-
     private final int width = GridSize.getWidth();
     private final int height = GridSize.getHeight();
 
@@ -97,7 +96,7 @@ public class World {
                 .orElse(null);
     }
 
-    public List<IWorldObject> obstaclesInAllDirection(Position robotPosition){
+    public List<IWorldObject> obstaclesInAllDirection(Position robotPosition, Robot target){
         List<Position> positions = new ArrayList<>();
         positions.add(new Position(robotPosition.getX(),robotPosition.getY() + this.visibility));
         positions.add(new Position(robotPosition.getX(),robotPosition.getY() - this.visibility));
@@ -113,7 +112,7 @@ public class World {
                 }
             }
             for (Robot robot : connectedRobots){
-                if (robot.isRobotInPath(robotPosition, edgePosition)) {
+                if (robot.isRobotInPath(robotPosition, edgePosition) && robot != target) {
                     list.add(robot);
                 }
             }
@@ -135,7 +134,7 @@ public class World {
             }
         }
         for (Robot robot : connectedRobots){
-            if (robot.isRobotInPath(robotPosition, newPosition)) {
+            if (robot.isRobotInPath(robotPosition, newPosition) && robot != target) {
                 updatePositionAfterRobotBlocked(target, robot.getRobotPosition());
                 return NewPositionResponse.ROBOT_BLOCKED;
             }
