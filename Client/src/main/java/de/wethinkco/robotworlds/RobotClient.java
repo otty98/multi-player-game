@@ -98,7 +98,7 @@ public class RobotClient {
                     System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
 
-                    //TODO: handle the response, update the local state of the robot.
+
                     if(message.getResult().equalsIgnoreCase("ok")){
                         this.state = ((SuccessResponseMessage)message).getState();
                     }
@@ -112,7 +112,7 @@ public class RobotClient {
     }
 
     private RequestMessage HandleCommand(String commandString) {
-        // TODO: based on the commandString return the appropriate RequestMessage subclass
+
         return RequestMessage.createRequest(this.username, commandString);
     }
 
@@ -142,6 +142,8 @@ public class RobotClient {
                     closeEverything(socket, bufferedReader, bufferedWriter);
                     break;
 
+                case "state":
+                    printState();
             }
         } else if (responseMessage.getData().containsKey("position") &&
                     responseMessage.getData().containsKey("shield") &&
@@ -169,6 +171,16 @@ public class RobotClient {
                 System.out.println("Nothing around in visibility constraint");
             }
         }
+    }
+
+    private void printState() {
+
+        System.out.println("This is the Robot's current state: ");
+        System.out.println("position: " + this.state.getPosition());
+        System.out.println("direction: " + this.state.getDirection());
+        System.out.println("shields: " + this.state.getShields());
+        System.out.println("shots: " + this.state.getShots());
+        System.out.println("status: " + this.state.getStatus());
     }
 
     // Helper method to close everything so you don't have to repeat yourself.
