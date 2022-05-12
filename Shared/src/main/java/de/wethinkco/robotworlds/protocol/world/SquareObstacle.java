@@ -16,6 +16,14 @@ public class SquareObstacle implements IObstacle{
     public SquareObstacle(int x, int y) {
         this.x = x;
         this.y = y;
+
+        int xPlusSize = this.x + getSize();
+        int yPlusSize = this.y + getSize();
+
+        obstacleSet.add(new Position(x,y));
+        obstacleSet.add(new Position(xPlusSize,y));
+        obstacleSet.add(new Position(x,yPlusSize));
+        obstacleSet.add(new Position(xPlusSize,yPlusSize));
     }
 
     @Override

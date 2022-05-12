@@ -80,7 +80,7 @@ public abstract class RequestMessage {
             case "shutdown":
             case "quit":
             case "off":
-                return new LaunchRequestMessage(robot);
+                return new ShutdownQuitOffRequestMessage(robot);
             default:
                 System.out.println("Invalid command.");
         }

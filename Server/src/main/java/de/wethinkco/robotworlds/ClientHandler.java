@@ -116,7 +116,12 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
-
+        // if quit was successful, then close off the connection and remove the clienthandler
+        // only close off after response written to client
+        if (requestMessage instanceof ShutdownQuitOffRequestMessage
+                && responseMessage instanceof SuccessResponseMessage){
+            closeEverything(socket,bufferedReader,bufferedWriter);
+        }
     }
 
     private void HandleUnsupportedCommand(ResponseMessage errorResponse){

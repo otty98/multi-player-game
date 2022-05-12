@@ -1,7 +1,13 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.LookRequestMessage;
+import de.wethinkco.robotworlds.protocol.ResponseMessage;
+import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.*;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -14,12 +20,18 @@ public class LookTest {
         assertEquals("look", test.getCommand());
     }
 
-//    @Test
-//    public void lookRequest() {
-//        LookRequestMessage test = new LookRequestMessage();
-//        Robot robot = new Robot();
-//        World world = new World();
-//        test.execute(robot, world);
-//        assertEquals("{\"type\":\"launch\",\"robot\":\"\",\"command\":\"launch\",\"arguments\":[\"spy\",\"aalz\"],\"name\":\"look\",\"argument\":\"look\"}", test.getArguments());
-//    }
+    @Test
+    public void lookRequest() {
+        List<IObstacle> list = new ArrayList<IObstacle>();
+        IObstacle obstacle = new SquareObstacle(1,1);
+        LookRequestMessage test = new LookRequestMessage();
+        list.add(obstacle);
+        GridSize grid = new GridSize(200, 100);
+        RobotVisionField visionField = new RobotVisionField(10);
+        Robot robot = new Robot();
+        World world = new World(list);
+
+        ResponseMessage responseMessage= test.execute(robot, world);
+        assertEquals("{\"type\":\"launch\",\"robot\":\"\",\"command\":\"launch\",\"arguments\":[\"spy\",\"aalz\"],\"name\":\"look\",\"argument\":\"look\"}", test.getArguments());
+    }
 }
