@@ -15,6 +15,9 @@ public class LaunchRequestMessage extends RequestMessage{
         super(robotName, "launch", arguments);
     }
 
+    public LaunchRequestMessage(String robot) {
+    }
+
     public Map<String, Object> mapNewRobot(Robot robot){
         Map<String, Object> mappedRobot = new HashMap<>();
 

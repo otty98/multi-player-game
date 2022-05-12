@@ -38,13 +38,12 @@ public class LookRequestMessage extends RequestMessage{
     private void lookAtObstacles(Robot target, Position robotPosition, List<IWorldObject> obstacles, List<ObstacleResponse> responseData) {
         int differenceInSteps = 0;
         for (IWorldObject obstacle: obstacles) {
-            switch (target.getDirection()){
+            switch (obstacle.directionOfObject()){
                 case "NORTH":
                 case "SOUTH": Position p = obstacle.getObstacles().stream().filter(x->x.getX() == robotPosition.getX()).findFirst().orElse(null);
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
-                        //TODO: use the obstacles direction, not the robot's direction.
-                        responseData.add(new ObstacleResponse(target.getDirection(),
+                        responseData.add(new ObstacleResponse(obstacle.directionOfObject(),
                                 obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
@@ -52,13 +51,11 @@ public class LookRequestMessage extends RequestMessage{
                 case "WEST":  p = obstacle.getObstacles().stream().filter(x->x.getY() == robotPosition.getY()).findFirst().orElse(null);
                     if (p != null) {
                         differenceInSteps = Math.abs(p.getX() - robotPosition.getX());
-                        responseData.add(new ObstacleResponse(target.getDirection(),
+                        responseData.add(new ObstacleResponse(obstacle.directionOfObject(),
                                 obstacle.getTypeOfObject(), differenceInSteps));
                         break;
                     }
             }
         }
     }
-
-
 }

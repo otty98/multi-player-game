@@ -7,4 +7,6 @@ import java.util.List;
 public interface IWorldObject {
     List<Position> getObstacles();
     TypeOfObject getTypeOfObject();
+    void setDirectionOfObject(String directionOfObject);
+    String directionOfObject();
 }

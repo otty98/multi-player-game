@@ -44,6 +44,8 @@ public class Robot implements IWorldObject {
     int MAX_SHOTS;
     @JsonIgnore
     int damagePerShot;
+    @JsonIgnore
+    private String directionOfObject;
 
     public Robot(String robotName)
     {
@@ -58,7 +60,16 @@ public class Robot implements IWorldObject {
         this.status = RobotStatus.NORMAL;
     }
 
+    // for unit test
     public Robot() {
+        this.robotPosition = new Position(1,0);
+        this.position = new ArrayList<>();
+        this.position.add(1);
+        this.position.add(0); //Position gets randomly generated inside LaunchRequestMessage
+        this.direction = "NORTH";
+        this.shots = 0; //Based on class
+        this.shields = 0; //Based on config
+        this.status = RobotStatus.NORMAL;
     }
 
     public void setRobotName(String robotName) {
@@ -187,6 +198,16 @@ public class Robot implements IWorldObject {
     @JsonIgnore
     public TypeOfObject getTypeOfObject() {
         return TypeOfObject.ROBOT;
+    }
+
+    @Override
+    public void setDirectionOfObject(String directionOfObject) {
+        this.directionOfObject = directionOfObject;
+    }
+
+    @Override
+    public String directionOfObject() {
+        return this.directionOfObject;
     }
 
     public NewPositionResponse updatePosition(int nrSteps, World world)

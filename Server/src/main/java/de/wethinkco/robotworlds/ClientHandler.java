@@ -50,7 +50,6 @@ public class ClientHandler implements Runnable {
 //            this.clientUsername = splitInitInput[0];
 //            this.clientMake = splitInitInput[1];
             // Add the new robot client to the array so they can can interact on server with other robots.
-            this.world.generateObstacles();
 //            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
@@ -117,7 +116,12 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
-
+        // if quit was successful, then close off the connection and remove the clienthandler
+        // only close off after response written to client
+        if (requestMessage instanceof ShutdownQuitOffRequestMessage
+                && responseMessage instanceof SuccessResponseMessage){
+            closeEverything(socket,bufferedReader,bufferedWriter);
+        }
     }
 
     private void HandleUnsupportedCommand(ResponseMessage errorResponse){
