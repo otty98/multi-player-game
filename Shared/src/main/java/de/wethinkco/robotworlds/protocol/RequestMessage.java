@@ -81,6 +81,8 @@ public abstract class RequestMessage {
             case "quit":
             case "off":
                 return new ShutdownQuitOffRequestMessage(robot);
+            case "state":
+                return new StateRequestMessage(robot);
             default:
                 System.out.println("Invalid command.");
         }

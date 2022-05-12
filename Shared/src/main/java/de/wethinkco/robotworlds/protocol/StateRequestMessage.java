@@ -18,12 +18,12 @@ public class StateRequestMessage extends RequestMessage{
     }
 
     public StateRequestMessage() {
-
     }
 
     @Override
     public ResponseMessage execute(Robot target, World world) {
         Map<String, Object> mapData = new HashMap<>();
+        mapData.put("message", "state");
         return new SuccessResponseMessage("OK",mapData, target);
     }
 }
