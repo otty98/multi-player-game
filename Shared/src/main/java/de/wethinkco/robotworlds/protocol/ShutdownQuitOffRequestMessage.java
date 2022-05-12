@@ -9,6 +9,10 @@ import java.util.Map;
 
 public class ShutdownQuitOffRequestMessage extends RequestMessage{
 
+    public ShutdownQuitOffRequestMessage(){
+
+    }
+
     public ShutdownQuitOffRequestMessage(String robot) {
         super(robot, "quit", new ArrayList<>());
     }
