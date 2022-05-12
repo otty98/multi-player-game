@@ -88,3 +88,10 @@ fabric.properties
 
 # Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
+/Client/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+/Server/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+/Shared/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+/Client/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+/Server/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+/Shared/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+/Client/target/classes/META-INF/MANIFEST.MF
