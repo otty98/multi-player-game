@@ -145,6 +145,11 @@ public class Robot implements IWorldObject {
         return this.status == RobotStatus.DEAD;
     }
 
+    @JsonIgnore
+    public boolean isReloading(){
+        return this.status == RobotStatus.RELOAD;
+    }
+
     public void applyDamage(int damage){
         this.shields -= damage;
         if (this.shields <= 0) {

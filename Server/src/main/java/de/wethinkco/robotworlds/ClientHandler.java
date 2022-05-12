@@ -90,14 +90,22 @@ public class ClientHandler implements Runnable {
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
         ResponseMessage responseMessage = null;
-
+        Robot robot = this.world.getRobotByName(this.clientUsername);
         if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "No robot launched");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
 
-        } else {
-            Robot robot = this.world.getRobotByName(this.clientUsername);
+        } else if (!(robot == null) && robot.isDead()) {
+            Map<String, Object> mapData = new HashMap<>();
+            mapData.put("message", "Your robot is dead.");
+            responseMessage = new ErrorResponseMessage("ERROR", mapData);
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
+        else {
+            if (!(robot == null) && robot.isReloading()){
+                robot.setStatus(RobotStatus.NORMAL);
+            }
             responseMessage = requestMessage.execute(robot, this.world);
 
             if (requestMessage instanceof LaunchRequestMessage

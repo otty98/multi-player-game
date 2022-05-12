@@ -80,6 +80,7 @@ public class RobotClient {
                 bufferedWriter.write(jsonToSend);
                 bufferedWriter.newLine();
                 bufferedWriter.flush();
+
                 listenForMessage();
             }
         } catch (IOException e) {
@@ -102,7 +103,8 @@ public class RobotClient {
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
 
 
-                    if(message.getResult().equalsIgnoreCase("ok")){
+                    if(message.getResult().equalsIgnoreCase("ok") &&
+                            ((SuccessResponseMessage)message).getState() != null){
                         this.state = ((SuccessResponseMessage)message).getState();
                     }
                     handleResponse(message);
@@ -139,26 +141,34 @@ public class RobotClient {
 
                 case ("Robot already launched"):
                     System.out.println("You are only allowed a maximum of 1 robot at a time!");
-
                 case "shutdown":
                 case  "off":
                 case  "quit":
                     closeEverything(socket, bufferedReader, bufferedWriter);
+                    System.exit(0);
                     break;
 
                 case "state":
                     printState();
+                    break;
+                case "Reloaded":
+                    doReload();
             }
         } else if (responseMessage.getData().containsKey("position") &&
                     responseMessage.getData().containsKey("shield") &&
                     responseMessage.getData().containsKey("visibility")){
 
             Map<String, Object> responseData = responseMessage.getData();
-            System.out.println("Robot launched! " +
+            System.out.println("\nRobot launched! " +
+
+                    "\n  Position: " + responseData.get("position") +
+                    "\n  Direction: " + responseData.get("direction") +
+                    "\n  Shots: " + responseData.get("shots") +
                     "\n  Shields: " + responseData.get("shield") +
                     "\n  Visibility: " + responseData.get("visibility") +
-                    "\n  Position: " + responseData.get("position"));
-
+                    "\n  Status: " + responseData.get("status") +
+                    "\n");
+            return;
         }
 
         // look response
@@ -175,16 +185,31 @@ public class RobotClient {
                 System.out.println("Nothing around in visibility constraint");
             }
         }
+
+        if (responseMessage instanceof SuccessResponseMessage &&
+                ((SuccessResponseMessage)responseMessage).getState() != null){
+            System.out.println();
+            printState();
+        }
     }
 
     private void printState() {
 
         System.out.println("This is the Robot's current state: ");
-        System.out.println("position: " + this.state.getPosition());
-        System.out.println("direction: " + this.state.getDirection());
-        System.out.println("shields: " + this.state.getShields());
-        System.out.println("shots: " + this.state.getShots());
-        System.out.println("status: " + this.state.getStatus());
+        System.out.println("Position: " + this.state.getPosition());
+        System.out.println("Direction: " + this.state.getDirection());
+        System.out.println("Shields: " + this.state.getShields());
+        System.out.println("Shots: " + this.state.getShots());
+        System.out.println("Status: " + this.state.getStatus());
+        System.out.println();
+    }
+
+    public void printLaunch(){
+
+    }
+
+    private void repair(){
+
     }
 
     // Helper method to close everything so you don't have to repeat yourself.
@@ -208,6 +233,23 @@ public class RobotClient {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void doReload(){
+        System.out.println("RELOADING!");
+
+        try
+        {
+            for (int i = 0; i < 7; i++) {
+                System.out.print(".");
+                Thread.sleep(500);
+            }
+        }
+        catch(InterruptedException ex)
+        {
+            Thread.currentThread().interrupt();
+        }
+        System.out.println("\nDONE RELOADING!\n");
     }
 
     public void checkUsername(RequestMessage launchMessage){
@@ -243,5 +285,4 @@ public class RobotClient {
         // Infinite loop to read and send messages from the server.
         robotClient.sendMessage();
     }
-
 }
