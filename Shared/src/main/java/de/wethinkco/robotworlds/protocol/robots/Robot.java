@@ -56,7 +56,7 @@ public class Robot implements IWorldObject {
         this.position.add(0); //Position gets randomly generated inside LaunchRequestMessage
         generateRandomDirection(); // Randomly generated
         this.shots = 0; //Based on class
-        this.shields = 0; //Based on config
+        this.shields = 10; //Based on config
         this.status = RobotStatus.NORMAL;
     }
 

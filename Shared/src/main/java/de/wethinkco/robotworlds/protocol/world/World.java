@@ -51,10 +51,11 @@ public class World {
     public List<IObstacle> getObstacles() {
         Random random = new Random();
         List<IObstacle> obstacleList = new ArrayList<>();
-        int randomNum = random.nextInt(9) + 1;
+        int randomNum = random.nextInt(20) + 1;
         for (int index = 0; index < randomNum; index++) {
             int xCoordinate = random.nextInt(95 - (-width)) + (-width);
             int yCoordinate = random.nextInt(195 - (-height)) + (-height);
+
             obstacleList.add(new SquareObstacle(xCoordinate, yCoordinate));
 //                System.out.println(obstacleList);
         }
