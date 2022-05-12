@@ -48,7 +48,7 @@ public class RobotClient {
 
     // Sending a message isn't blocking and can be done without spawning a thread, unlike waiting for a message.
     public void sendMessage() {
-
+        new Thread(() -> {
         try {
 //            // Initially send the username of the client.
 //            bufferedWriter.write(username + " " + make);
@@ -64,6 +64,7 @@ public class RobotClient {
                 if (!launch){
                     System.out.println("Make sure to launch your robot before you do anything else!"
                             + " (use format 'launch (make) (robot_name)'");
+                    //Robots
                 }
 
                 System.out.print("Enter Command: ");
@@ -79,19 +80,21 @@ public class RobotClient {
                 bufferedWriter.write(jsonToSend);
                 bufferedWriter.newLine();
                 bufferedWriter.flush();
+                listenForMessage();
             }
         } catch (IOException e) {
             // Gracefully close everything.
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
+        }).start();
     }
 
     // Listening for a message is blocking so need a separate thread for that.
     public void listenForMessage() {
-        new Thread(() -> {
+
             String jsonResponseFromServer;
             // While there is still a connection with the server, continue to listen for messages on a separate thread.
-            while (socket.isConnected()) {
+            if (socket.isConnected()) {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
@@ -107,8 +110,9 @@ public class RobotClient {
                     // Close everything gracefully.
                     closeEverything(socket, bufferedReader, bufferedWriter);
                 }
+            } else {
+                throw new RuntimeException("You are no longer connected to the server.");
             }
-        }).start();
     }
 
     private RequestMessage HandleCommand(String commandString) {
@@ -237,7 +241,6 @@ public class RobotClient {
         // Pass the socket and give the robotClient a username.
         RobotClient robotClient = new RobotClient(socket);
         // Infinite loop to read and send messages from the server.
-        robotClient.listenForMessage();
         robotClient.sendMessage();
     }
 
