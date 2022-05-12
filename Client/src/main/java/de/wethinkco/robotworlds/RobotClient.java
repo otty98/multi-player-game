@@ -54,32 +54,28 @@ public class RobotClient {
 //            bufferedWriter.write(username + " " + make);
 //            bufferedWriter.newLine();
 //            bufferedWriter.flush();
-                // Create a scanner for user input.
-                Scanner scanner = new Scanner(System.in);
-                String commandString = null;
-                // While there is still a connection with the server, continue to scan the terminal and then send the message.
+            // Create a scanner for user input.
+            Scanner scanner = new Scanner(System.in);
+            String commandString = null;
+            // While there is still a connection with the server, continue to scan the terminal and then send the message.
 
                 System.out.print("Welcome to Robots! \n");
 
                 while (socket.isConnected()) {
 
-                    if (!launch) {
+                if (!launch){
+                    System.out.println("Make sure to launch your robot before you do anything else!"
+                            + " (use format 'launch (make) (robot_name)'");
+                }
 
-                        System.out.println("\nTo START the game, please enter the below commands, in the following order: \n" +
-                                "'launch'," + "'robot type'," + "'robot name'\n");
-                        System.out.print("Robot type options: \n" +
-                                "'Assault','Runner','Heavy', 'Spy','Sniper'\n");
-                        System.out.print("\nE.G launch spy Hal\n");
-                    }
+                System.out.print("Enter Command: ");
+                commandString = scanner.nextLine();
 
-                    System.out.print("\nEnter Command: ");
-                    commandString = scanner.nextLine();
+                RequestMessage requestMessage = HandleCommand(commandString);
 
-                    RequestMessage requestMessage = HandleCommand(commandString);
-
-                    //Checks if username is blank and requestMessage is a launch message
-                    // Then assigns username if conditions meet
-                    checkUsername(requestMessage);
+                //Checks if username is blank and requestMessage is a launch message
+                // Then assigns username if conditions meet
+                checkUsername(requestMessage);
 
                     String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
                     bufferedWriter.write(jsonToSend);
