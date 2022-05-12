@@ -59,14 +59,20 @@ public class RobotClient {
             String commandString = null;
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
 
+            System.out.print("Welcome to Robots! \n");
+
             while (socket.isConnected()) {
 
                 if (!launch){
-                    System.out.println("Make sure to launch your robot before you do anything else!"
-                            + " (use format 'launch (make) (robot_name)'");
+
+                    System.out.println("\nTo START the game, please enter the below commands, in the following order: \n" +
+                            "'launch'," + "'robot type'," + "'robot name'\n");
+                    System.out.print("Robot type options: \n"+
+                            "'Assault','Runner','Heavy', 'Spy','Sniper'\n");
+                    System.out.print("\nE.G launch spy Hal\n");
                 }
 
-                System.out.print("Enter Command: ");
+                System.out.print("\nEnter Command: ");
                 commandString = scanner.nextLine();
 
                 RequestMessage requestMessage = HandleCommand(commandString);
@@ -144,6 +150,10 @@ public class RobotClient {
 
                 case "state":
                     printState();
+
+                case "No robot launched":
+                    System.out.println("\nInvalid launch command\n");
+                    System.out.print("\nE.G launch spy Hal\n");
             }
         } else if (responseMessage.getData().containsKey("position") &&
                     responseMessage.getData().containsKey("shield") &&
