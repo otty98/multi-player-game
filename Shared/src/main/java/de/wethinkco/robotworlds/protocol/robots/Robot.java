@@ -44,6 +44,8 @@ public class Robot implements IWorldObject {
     int MAX_SHOTS;
     @JsonIgnore
     int damagePerShot;
+    @JsonIgnore
+    private String directionOfObject;
 
     public Robot(String robotName)
     {
@@ -187,6 +189,16 @@ public class Robot implements IWorldObject {
     @JsonIgnore
     public TypeOfObject getTypeOfObject() {
         return TypeOfObject.ROBOT;
+    }
+
+    @Override
+    public void setDirectionOfObject(String directionOfObject) {
+        this.directionOfObject = directionOfObject;
+    }
+
+    @Override
+    public String directionOfObject() {
+        return this.directionOfObject;
     }
 
     public NewPositionResponse updatePosition(int nrSteps, World world)

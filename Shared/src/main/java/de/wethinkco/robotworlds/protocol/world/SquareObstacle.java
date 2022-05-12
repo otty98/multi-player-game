@@ -11,28 +11,11 @@ public class SquareObstacle implements IObstacle{
 
     private final List<Position> obstacleSet = new ArrayList<>();
     private final int x, y;
+    private String directionOfObject;
 
     public SquareObstacle(int x, int y) {
         this.x = x;
         this.y = y;
-    }
-
-    @Override
-    public void generateObstacles() {
-        Random random = new Random();
-
-        for (int i = 0; i < ((int) (Math.random() * 1000) % 10 + 1); i++) {
-            int x = random.nextInt(200) - 200;
-            int y = random.nextInt(400) - 200;
-
-            int xPlusSize = x + getSize();
-            int yPlusSize = y + getSize();
-            obstacleSet.add(new Position(x,y));
-            obstacleSet.add(new Position(xPlusSize,y));
-            obstacleSet.add(new Position(x,yPlusSize));
-            obstacleSet.add(new Position(xPlusSize,yPlusSize));
-
-        }
     }
 
     @Override
@@ -43,6 +26,16 @@ public class SquareObstacle implements IObstacle{
     @Override
     public TypeOfObject getTypeOfObject() {
         return TypeOfObject.OBSTACLE;
+    }
+
+    @Override
+    public void setDirectionOfObject(String directionOfObject) {
+        this.directionOfObject = directionOfObject;
+    }
+
+    @Override
+    public String directionOfObject() {
+        return this.directionOfObject;
     }
 
     @Override
@@ -74,7 +67,6 @@ public class SquareObstacle implements IObstacle{
 
     @Override
     public boolean isPositionBlocked(Position newPosition) {
-        // index at 2 is topLeft and index at 1 is bottomRight
         return (newPosition.getX() >= this.x && newPosition.getX() <= this.x + getSize() - 1) &&
                 (newPosition.getY() >= this.y && newPosition.getY() <= this.y + getSize() - 1);
     }
