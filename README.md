@@ -43,4 +43,4 @@ Take a look at our wiki to get a general idea of how the game works! :)
 
 # Thank you for playing!
 
-![Thanks](https://media.giphy.com/media/ZfK4cXKJTTay1Ava29/giphy.gif)
+![Thanks](https://media.giphy.com/media/Xk6awip87ICFG/giphy.gif)
