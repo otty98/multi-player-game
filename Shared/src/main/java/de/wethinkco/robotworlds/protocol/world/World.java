@@ -10,8 +10,8 @@ import java.util.Random;
 
 public class World {
 
-    public List<Robot> getConnectedRobots(int size) {
-        return connectedRobots;
+    public int getConnectedRobotsSize() {
+        return connectedRobots.size();
     }
 
     private final List<Robot> connectedRobots = new ArrayList<>();

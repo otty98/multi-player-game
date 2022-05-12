@@ -1,8 +1,7 @@
 package de.wethinkco.robotworlds;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import de.wethinkco.robotworlds.protocol.World;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import de.wethinkco.robotworlds.protocol.world.World;
 import org.junit.Assert;
 import org.junit.jupiter.api.Test;
 
@@ -16,9 +15,9 @@ public class WorldTest {
         Robot robot = new Robot();
 
         world.addRobot(robot);
-        Assert.assertEquals(world.getConnectedRobots(1), 1);
+        Assert.assertEquals(world.getConnectedRobotsSize(), 1);
 
         world.removeRobot(robot);
-        Assert.assertEquals(world.getConnectedRobots(0), 0);
+        Assert.assertEquals(world.getConnectedRobotsSize(), 0);
     }
 }
