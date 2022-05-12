@@ -163,7 +163,7 @@ public class RobotClient {
                 for (ObstacleResponse obstacle: lookList) {
                     System.out.println("\n  Direction: " + obstacle.getDirection()+
                             "\n  Distance: " + obstacle.getSteps() +
-                            "\n  Type: " + obstacle.getType());
+                            "\n  Type: " + obstacle.getTypeOfObject());
                 }
             }else {
                 System.out.println("Nothing around in visibility constraint");

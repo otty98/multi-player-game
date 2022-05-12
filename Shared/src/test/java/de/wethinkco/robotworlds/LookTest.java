@@ -1,6 +1,7 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.LookRequestMessage;
+import de.wethinkco.robotworlds.protocol.ObstacleResponse;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.protocol.world.*;
@@ -9,8 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LookTest {
 
@@ -32,6 +32,14 @@ public class LookTest {
         World world = new World(list);
 
         ResponseMessage responseMessage= test.execute(robot, world);
-        assertEquals("{\"type\":\"launch\",\"robot\":\"\",\"command\":\"launch\",\"arguments\":[\"spy\",\"aalz\"],\"name\":\"look\",\"argument\":\"look\"}", test.getArguments());
+        assertEquals("OK",responseMessage.getResult());
+        assertEquals(1, responseMessage.getData().size());
+        assertTrue(responseMessage.getData().containsKey("objects"));
+        List<ObstacleResponse> obstacles = (List<ObstacleResponse>) responseMessage.getData().get("objects");
+        assertEquals(1, obstacles.size());
+        ObstacleResponse obstacleResponse = obstacles.get(0);
+        assertEquals("NORTH", obstacleResponse.getDirection());
+        assertEquals(TypeOfObject.OBSTACLE, obstacleResponse.getTypeOfObject());
+        assertEquals(1, obstacleResponse.getSteps());
     }
 }

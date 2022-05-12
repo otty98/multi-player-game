@@ -32,7 +32,7 @@ public class ObstacleResponse
         return direction;
     }
 
-    public TypeOfObject getType() {
+    public TypeOfObject getTypeOfObject() {
         return type;
     }
 
