@@ -37,5 +37,17 @@ public class StateTest {
         assertNotNull(success);
         assertNotNull(success.getState());
         assertEquals("NORTH", success.getState().getDirection());
+
+        //do a move to blocked
+        // assert state again
+        RequestMessage forward = RequestMessage.createRequest("aalz", "forward 1");
+        responseMessage= forward.execute(robot, world);
+        assertEquals("Blocked",responseMessage.getResult());
+        assertEquals(1, responseMessage.getData().size());
+        assertInstanceOf(SuccessResponseMessage.class, responseMessage);
+        success = (SuccessResponseMessage) responseMessage;
+        assertNotNull(success);
+        assertNotNull(success.getState());
+        assertEquals("NORTH", success.getState().getDirection());
     }
 }
