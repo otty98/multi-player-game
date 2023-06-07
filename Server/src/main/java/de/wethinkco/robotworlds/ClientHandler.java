@@ -25,7 +25,7 @@ import java.util.Map;
 public class ClientHandler implements Runnable {
 
     // Array list of all the threads handling clients.
-    public static ArrayList<ClientHandler> clientHandlers = new ArrayList<>();
+    public static  ArrayList<ClientHandler> clientHandlers = new ArrayList<>();
 
     // Socket for a connection, buffer reader and writer for receiving and sending data respectively.
     private Socket socket;
