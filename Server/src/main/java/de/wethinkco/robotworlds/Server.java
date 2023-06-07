@@ -109,7 +109,7 @@ public class Server implements Runnable {
             mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
 //            String projectRootPath = Paths.get("").toAbsolutePath().toString();
             String projectRootPath = System.getProperty("user.dir");
-            String configFilePath = projectRootPath.concat("/Configuration.json");
+            String configFilePath = projectRootPath.concat("/Configuration.json");// hello
             ServerConfig serverConfig = mapper.readValue(Paths.get(configFilePath).toFile(), ServerConfig.class);
             return serverConfig;
         } catch (Exception ex) {
