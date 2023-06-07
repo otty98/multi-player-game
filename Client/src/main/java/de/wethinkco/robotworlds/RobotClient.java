@@ -19,7 +19,7 @@ import static de.wethinkco.robotworlds.InputValidation.checkIpAndPort;
 
 public class RobotClient {
 
-    public boolean launch = false;
+    public boolean launch = false;// test
 
     // A client has a socket to connect to the server and a reader and writer to receive and send messages respectively.
     private Socket socket;
