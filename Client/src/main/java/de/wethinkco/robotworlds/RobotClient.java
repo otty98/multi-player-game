@@ -337,14 +337,14 @@ public class RobotClient {
 
         // Create a socket to connect to the server.
 
-        Socket socket = new Socket();
+        Socket socket = new Socket(ip,Integer.parseInt(port));
         SocketAddress socketAddress = new InetSocketAddress(ip, Integer.parseInt(port));
-        try {
-            socket.connect(socketAddress, 1);
-        } catch (SocketTimeoutException e) {
-            System.out.println("Invalid IP, please contact Server host for IP and Port");
-            RobotClient.main(new String[]{});
-        }
+//        try {
+////            socket.connect(socketAddress, 1);
+//        } catch (SocketTimeoutException e) {
+//            System.out.println("Invalid IP, please contact Server host for IP and Port");
+//            RobotClient.main(new String[]{});
+//        }
 
         // Pass the socket and give the robotClient a username.
         RobotClient robotClient = new RobotClient(socket);
