@@ -43,7 +43,7 @@ public class Server implements Runnable {
         serverThread.start();
         Scanner in = new Scanner(System.in);
         System.out.println("Enter your command:");
-        String command = in.nextLine();
+        String command = "";
         while(!command.equalsIgnoreCase("quit")){
             command = in.nextLine();
             //handle command here

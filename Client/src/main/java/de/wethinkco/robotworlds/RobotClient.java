@@ -316,30 +316,29 @@ public class RobotClient {
 
     // Run the program.
     public static void main(String[] args) throws IOException {
-        String ip = "localhost";
-        int port = 5000;
+
 
         // Get a username for the user and a socket connection.
         Scanner scanner = new Scanner(System.in);
 
 
 
-//        System.out.print("Enter IP: ");
-//        String ip = scanner.nextLine();
-//        System.out.print("Enter port: ");
-//        String port = scanner.nextLine();
-//
-//        while (!checkIpAndPort(ip, port)){
-//            System.out.println("Enter IP: ");
-//            ip = scanner.nextLine();
-//            System.out.println("Enter port: ");
-//            port = scanner.nextLine();
-//        }
+        System.out.print("Enter IP: ");
+        String ip = scanner.nextLine();
+        System.out.print("Enter port: ");
+        String port = scanner.nextLine();
+
+        while (!checkIpAndPort(ip, port)){
+            System.out.println("Enter IP: ");
+            ip = scanner.nextLine();
+            System.out.println("Enter port: ");
+            port = scanner.nextLine();
+        }
 
         // Create a socket to connect to the server.
 
         Socket socket = new Socket();
-        SocketAddress socketAddress = new InetSocketAddress(ip, port);
+        SocketAddress socketAddress = new InetSocketAddress(ip, Integer.parseInt(port));
         try {
             socket.connect(socketAddress, 1);
         } catch (SocketTimeoutException e) {
