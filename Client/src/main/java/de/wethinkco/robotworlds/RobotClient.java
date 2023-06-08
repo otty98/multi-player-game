@@ -23,8 +23,8 @@ public class RobotClient {
 
     // A client has a socket to connect to the server and a reader and writer to receive and send messages respectively.
     private Socket socket;
-    private BufferedReader bufferedReader;
-    private BufferedWriter bufferedWriter;
+    public BufferedReader bufferedReader;
+    public BufferedWriter bufferedWriter;
     private String username;
     private final JsonHelper jsonHelper = new JsonHelper();
     private Robot state;
@@ -44,15 +44,14 @@ public class RobotClient {
 
         } catch (IOException e) {
             // Gracefully close everything.
-            closeEverything(socket, bufferedReader, bufferedWriter);
+            closeEverything();
         }
     }
 
     // Sending a message isn't blocking and can be done without spawning a thread, unlike waiting for a message.
     public void sendMessage() {
         new Thread(() -> {
-        try {
-//            // Initially send the username of the client.
+            //            // Initially send the username of the client.
 //            bufferedWriter.write(username + " " + make);
 //            bufferedWriter.newLine();
 //            bufferedWriter.flush();
@@ -61,42 +60,47 @@ public class RobotClient {
             String commandString = null;
             // While there is still a connection with the server, continue to scan the terminal and then send the message.
 
-                System.out.print("Welcome to Robots! \n");
+            System.out.print("Welcome to Robots! \n");
 
-                while (socket.isConnected()) {
+            while (socket.isConnected()) {
 
-                if (!launch){
-                    System.out.println("Make sure to launch your robot before you do anything else!"
-                            + " (use format 'launch (make) (robot_name)'");
-                    //Robots
-                }
+            if (!launch){
+                System.out.println("Make sure to launch your robot before you do anything else!"
+                        + " (use format 'launch (make) (robot_name)'");
+                //Robots
+            }
 
-                System.out.print("Enter Command: ");
-                commandString = scanner.nextLine();
+            System.out.print("Enter Command: ");
+            commandString = scanner.nextLine();
 
-                RequestMessage requestMessage = HandleCommand(commandString);
+            RequestMessage requestMessage = HandleCommand(commandString);
 
-                //Checks if username is blank and requestMessage is a launch message
-                // Then assigns username if conditions meet
-                checkUsername(requestMessage);
+            //Checks if username is blank and requestMessage is a launch message
+            // Then assigns username if conditions meet
+            checkUsername(requestMessage);
 
-                    String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
-                    bufferedWriter.write(jsonToSend);
-                    bufferedWriter.newLine();
-                    bufferedWriter.flush();
-                    listenForMessage();
-                }
-            } catch (IOException e) {
-                // Gracefully close everything.
-                closeEverything(socket, bufferedReader, bufferedWriter);
+                String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
+                sendToServer(jsonToSend);
+                listenForMessage();
             }
         }).start();
     }
 
-    // Listening for a message is blocking so need a separate thread for that.
-    public void listenForMessage() {
+    public void sendToServer(String jsonToSend){
+        try{
+            bufferedWriter.write(jsonToSend);
+            bufferedWriter.newLine();
+            bufferedWriter.flush();
+        }
+        catch (IOException e){
+            closeEverything();
+        }
+    }
 
-            String jsonResponseFromServer;
+    // Listening for a message is blocking so need a separate thread for that.
+    public String listenForMessage() {
+
+            String jsonResponseFromServer = "";
             // While there is still a connection with the server, continue to listen for messages on a separate thread.
             if (socket.isConnected()) {
                 try {
@@ -112,11 +116,12 @@ public class RobotClient {
                     handleResponse(message);
                 } catch (IOException e) {
                     // Close everything gracefully.
-                    closeEverything(socket, bufferedReader, bufferedWriter);
+                    closeEverything();
                 }
             } else {
                 throw new RuntimeException("You are no longer connected to the server.");
             }
+            return jsonResponseFromServer;
     }
 
     private RequestMessage HandleCommand(String commandString) {
@@ -149,7 +154,7 @@ public class RobotClient {
                 case  "off":
                 case  "quit":
                     System.out.println("Shutting down...");
-                    closeEverything(socket, bufferedReader, bufferedWriter);
+                    closeEverything();
                     System.out.println("Thank you for playing Robot World!");
                     System.exit(0);
                     break;
@@ -268,7 +273,7 @@ public class RobotClient {
     }
 
     // Helper method to close everything so you don't have to repeat yourself.
-    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
+    public void closeEverything() {
         // Note you only need to close the outer wrapper as the underlying streams are closed when you close the wrapper.
         // Note you want to close the outermost wrapper so that everything gets flushed.
         // Note that closing a socket will also close the socket's InputStream and OutputStream.
