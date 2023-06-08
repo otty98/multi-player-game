@@ -10,7 +10,8 @@ import java.io.IOException;
 
 
 public class JsonHelper {
-    private final ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper = new ObjectMapper(); // responsible for converting objects to
+                                                            // Json and vice versa
 
     public String RequestMessageToJson(RequestMessage message){
         try {
