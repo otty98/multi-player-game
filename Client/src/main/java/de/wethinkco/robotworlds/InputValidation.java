@@ -7,7 +7,6 @@ public class InputValidation {
 
     public static boolean checkIpAndPort(String ip, String port){
         if (ip.equalsIgnoreCase("localhost")) return true;
-        System.out.println("Hello");
         if (ip.contains(".")) {
             String[] splitIP = ip.split("\\.");
             if (splitIP.length == 4) {
