@@ -15,7 +15,6 @@ public class JsonHelper {
 
     public String RequestMessageToJson(RequestMessage message){
         try {
-            System.out.println("hello world");
             return mapper.writeValueAsString(message);
         } catch (IOException e) {
             e.printStackTrace();
