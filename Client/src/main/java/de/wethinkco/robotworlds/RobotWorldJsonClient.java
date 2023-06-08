@@ -15,7 +15,10 @@ public class RobotWorldJsonClient implements RobotWorldClient {
     @Override
     public void connect(String ipAddress, int port) {
         try {
+<<<<<<< HEAD
             System.out.println(ipAddress);
+=======
+>>>>>>> 890a74b (Sample Tests implemented)
             socket = new Socket(ipAddress, port);
             out = new PrintStream(socket.getOutputStream());
             in = new BufferedReader(new InputStreamReader(
