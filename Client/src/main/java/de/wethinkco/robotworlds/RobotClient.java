@@ -64,20 +64,20 @@ public class RobotClient {
 
             while (socket.isConnected()) {
 
-            if (!launch){
-                System.out.println("Make sure to launch your robot before you do anything else!"
-                        + " (use format 'launch (make) (robot_name)'");
-                //Robots
-            }
+                if (!launch){
+                    System.out.println("Make sure to launch your robot before you do anything else!"
+                            + " (use format 'launch (make) (robot_name)'");
+                    //Robots
+                }
 
-            System.out.print("Enter Command: ");
-            commandString = scanner.nextLine();
+                System.out.print("Enter Command: ");
+                commandString = scanner.nextLine();
 
-            RequestMessage requestMessage = HandleCommand(commandString);
-
-            //Checks if username is blank and requestMessage is a launch message
-            // Then assigns username if conditions meet
-            checkUsername(requestMessage);
+                RequestMessage requestMessage = HandleCommand(commandString);
+                System.out.println(requestMessage.toString());
+                //Checks if username is blank and requestMessage is a launch message
+                // Then assigns username if conditions meet
+                checkUsername(requestMessage);
 
                 String jsonToSend = jsonHelper.RequestMessageToJson(requestMessage);
                 sendToServer(jsonToSend);
@@ -88,6 +88,7 @@ public class RobotClient {
 
     public void sendToServer(String jsonToSend){
         try{
+
             bufferedWriter.write(jsonToSend);
             bufferedWriter.newLine();
             bufferedWriter.flush();
@@ -99,6 +100,9 @@ public class RobotClient {
 
     // Listening for a message is blocking so need a separate thread for that.
     public String listenForMessage() {
+        // The listenForMessage method blocks until a response is received from the server.
+        // It reads the JSON response from the input stream, converts it to a ResponseMessage object,
+        // and then handles the response by calling the handleResponse method.
 
             String jsonResponseFromServer = "";
             // While there is still a connection with the server, continue to listen for messages on a separate thread.

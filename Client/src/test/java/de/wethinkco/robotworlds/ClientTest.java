@@ -37,20 +37,22 @@ public class ClientTest {
                 "  \"command\": \"launch\"," +
                 "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
                 "}";
+
+
         serverClient.sendToServer(request);
         System.out.println("1");
         String response = serverClient.listenForMessage();
         System.out.println("2");
 
-        String expectedResponse = "{\n" +
-                "  \"result\": \"OK\",\n" +
-                "  \"data\": { },                                              \n" +
-                "  \"state\": {\n" +
-                "    \"position\": [x,y],                                      \n" +
-                "    \"direction: \"NORTH\",                                    \n" +
-                "    \"shields\": hits,                                        \n" +
-                "    \"shots\": shots,                                         \n" +
-                "    \"status\": \"NORMAL\"                                      \n" +
+        String expectedResponse = "{" +
+                "  \"result\": \"OK\"," +
+                "  \"data\": { }," +
+                "  \"state\": {" +
+                "    \"position\": [x,y]," +
+                "    \"direction: \"NORTH\"," +
+                "    \"shields\": hits," +
+                "    \"shots\": shots," +
+                "    \"status\": \"NORMAL\"" +
                 "   }\n" +
                 "}";
         assertEquals(response, expectedResponse);
