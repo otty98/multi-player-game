@@ -1,7 +1,7 @@
 package de.wethinkco.robotworlds;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.google.gson.JsonObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,6 +20,12 @@ public class RobotLookTests {
     public void connecting(){
         try{
             this.serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
+            serverClient.sendToServer("{" +
+                    "  \"robot\": \"HAL\"," +
+                    "  \"command\": \"launch\"," +
+                    "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                    "}");
+            String message = serverClient.listenForMessage();
         }
         catch (IOException e){
             System.out.println("Please run server before running tests");
@@ -39,25 +45,10 @@ public class RobotLookTests {
                 "  \"command\": \"look\"," +
                 "  \"arguments\": []" +
                 "}";
-
-
         serverClient.sendToServer(request);
-        System.out.println("1");
         String response = serverClient.listenForMessage();
-
-        System.out.println("2");
-
-        String expectedResponse = "{" +
-                "  \"result\": \"OK\"," +
-                "  \"data\": {\"objects\": [] }," +
-                "  \"state\": {" +
-                "    \"position\": [0,0]," +
-                "    \"direction: \"NORTH\"," +
-                "    \"shields\": hits," +
-                "    \"shots\": shots," +
-                "    \"status\": \"NORMAL\"" +
-                "   }\n" +
-                "}";
-        assertEquals(response, expectedResponse);
+        JSONObject json = new JSONObject(response);
+        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+        assertEquals(0, objectsInView.length());
     }
 }
