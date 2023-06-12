@@ -1,0 +1,52 @@
+package de.wethinkco.robotworlds;
+
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+
+
+import java.io.IOException;
+import java.net.Socket;
+
+/**
+ * As a player
+ * I want to ask so assistance on how to play in the online robot world,
+ * So that I can receive the necessary help without any issues.
+ */
+
+public class HelpCommandTest {
+    private final static int DEFAULT_PORT = 9000;
+    private final static String DEFAULT_IP = "localhost";
+    private RobotClient serverClient;
+
+    @BeforeEach
+    public void connection(){
+        try{
+            this.serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
+        }catch (IOException e){
+            System.out.println("Please run server before running tests");
+        }
+    }
+    @AfterEach
+    public void disconnect(){
+        serverClient.closeEverything();
+    }
+
+    @Test
+    public void SuccessfulRequestingAssistance() {
+        /**
+         Given that I am connected to a Robot Worlds server,
+         And I am currently playing in a world of size 5x5,
+         **/
+        assertTrue(serverClient.isConnected());
+
+        /**
+         When I send a help command to the server,
+         Then I should receive a response containing helpful information and instructions.
+         */
+    }
+
+
+}
