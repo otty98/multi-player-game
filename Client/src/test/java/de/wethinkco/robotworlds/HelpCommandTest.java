@@ -55,9 +55,60 @@ public class HelpCommandTest {
         /**
          Then I should receive a response containing helpful information and instructions.
          */
+        JsonNode response = serverClient.sendToServer(request);
+        assertNotNull(response.get("result"));
+        assertEquals("OK", response.get("result").asText());
+
+        assertNotNull(response.get("data"));
+    }
+
+    @Test
+    public void SuccessfulRequestingAssistanceNotYetPlaying() {
+        /**
+         Given that I am connected to a Robot Worlds server,
+         And I am not currently playing in a world of size 5x5,
+         **/
+        assertTrue(serverClient.isConnected());
+
+        /**
+         When I send a help command to the server,
+         **/
+        String request = "{" +
+                "  \"robot\": \"\"," +
+                "  \"command\": \"help\"," +
+                "  \"arguments\": []" +
+                "}";
+        /**
+         Then I should receive a response containing helpful information and instructions.
+         */
         serverClient.sendToServer(request);
         assertNotNull(response.get("result"));
         assertEquals("OK", response.get("result").asText());
+
+        assertNotNull(response.get("data"));
+    }
+    @Test
+    public void UnSuccessfulRequestingAssistance() {
+        /**
+         Given that I am connected to a Robot Worlds server,
+         And I am currently playing in a world of size 5x5,
+         **/
+        assertTrue(serverClient.isConnected());
+
+        /**
+         When I send a help command to the server,
+         **/
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"helppp\"," +
+                "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "}";
+        /**
+         Then I should receive a response containing helpful information and instructions.
+         */
+        serverClient.sendToServer(request);
+        assertNotNull(response.get("result"));
+        assertEquals("ERROR", response.get("result").asText());
 
         assertNotNull(response.get("data"));
     }
