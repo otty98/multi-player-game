@@ -4,6 +4,7 @@ package de.wethinkco.robotworlds;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.json.JSONObject;
 import org.junit.Test;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -55,9 +56,13 @@ public class HelpCommandTest {
         /**
          Then I should receive a response containing helpful information and instructions.
          */
-        JsonNode response = serverClient.sendToServer(request);
+        serverClient.sendToServer(request);
+        String rawMessage = serverClient.listenForMessage();
+
+        //converting response into json object
+        JSONObject response = new JSONObject(rawMessage);
         assertNotNull(response.get("result"));
-        assertEquals("OK", response.get("result").asText());
+        assertEquals("OK", response.getString("result"));
 
         assertNotNull(response.get("data"));
     }
@@ -82,8 +87,12 @@ public class HelpCommandTest {
          Then I should receive a response containing helpful information and instructions.
          */
         serverClient.sendToServer(request);
+        String rawMessage = serverClient.listenForMessage();
+
+        //converting response into json object
+        JSONObject response = new JSONObject(rawMessage);
         assertNotNull(response.get("result"));
-        assertEquals("OK", response.get("result").asText());
+        assertEquals("OK", response.getString("result"));
 
         assertNotNull(response.get("data"));
     }
@@ -107,8 +116,12 @@ public class HelpCommandTest {
          Then I should receive a response containing helpful information and instructions.
          */
         serverClient.sendToServer(request);
+        String rawMessage = serverClient.listenForMessage();
+
+        //converting response into json object
+        JSONObject response = new JSONObject(rawMessage);
         assertNotNull(response.get("result"));
-        assertEquals("ERROR", response.get("result").asText());
+        assertEquals("ERROR", response.getString("result"));
 
         assertNotNull(response.get("data"));
     }
