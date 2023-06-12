@@ -2,6 +2,8 @@ package de.wethinkco.robotworlds;
 
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.Test;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,8 +46,20 @@ public class HelpCommandTest {
 
         /**
          When I send a help command to the server,
+         **/
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"help\"," +
+                "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "}";
+        /**
          Then I should receive a response containing helpful information and instructions.
          */
+        serverClient.sendToServer(request);
+        assertNotNull(response.get("result"));
+        assertEquals("OK", response.get("result").asText());
+
+        assertNotNull(response.get("data"));
     }
 
 

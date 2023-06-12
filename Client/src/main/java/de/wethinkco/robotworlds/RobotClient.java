@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
@@ -255,6 +256,10 @@ public class RobotClient {
             System.out.println();
             printState();
         }
+    }
+
+    public boolean isConnected() {
+        return socket.isConnected();
     }
 
     private void printState() {
