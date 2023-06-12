@@ -37,8 +37,8 @@ public class RobotClient {
         try {
             this.socket = socket;
             this.username = "";
-            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
 
             String serverConfigJson = bufferedReader.readLine();
             ServerConfig serverConfig = jsonHelper.JsonToServerConfig(serverConfigJson);
@@ -94,9 +94,12 @@ public class RobotClient {
             bufferedWriter.newLine();
             bufferedWriter.flush();
         }
-        catch (IOException e){
+        catch (IOException e) {
+            System.out.println("An error occurred while sending the request:");
+            e.printStackTrace();
             closeEverything();
         }
+
     }
 
     // Listening for a message is blocking so need a separate thread for that.

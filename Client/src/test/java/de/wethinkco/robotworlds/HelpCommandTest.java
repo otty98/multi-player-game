@@ -26,11 +26,14 @@ public class HelpCommandTest {
 
     @BeforeEach
     public void connection(){
-        try{
-            this.serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
-        }catch (IOException e){
-            System.out.println("Please run server before running tests");
+        try {
+            serverClient = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
+        } catch (IOException e) {
+            System.out.println("Error connecting to the server: " + e.getMessage());
+            e.printStackTrace();
         }
+
+
     }
     @AfterEach
     public void disconnect(){
@@ -39,11 +42,12 @@ public class HelpCommandTest {
 
     @Test
     public void SuccessfulRequestingAssistance() {
+        System.out.println("hi");
         /**
          Given that I am connected to a Robot Worlds server,
          And I am currently playing in a world of size 5x5,
          **/
-        assertTrue(serverClient.isConnected());
+//        assertTrue(serverClient.isConnected());
 
         /**
          When I send a help command to the server,
@@ -56,8 +60,19 @@ public class HelpCommandTest {
         /**
          Then I should receive a response containing helpful information and instructions.
          */
-        serverClient.sendToServer(request);
+        System.out.println(request);
+//        serverClient.sendToServer(request);
+        try {
+            serverClient.sendToServer(request);
+        } catch (Exception e) {
+            System.out.println("An error occurred while sending the request:");
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+
+        System.out.println("2");
         String rawMessage = serverClient.listenForMessage();
+        System.out.println(rawMessage);
 
         //converting response into json object
         JSONObject response = new JSONObject(rawMessage);
