@@ -74,6 +74,8 @@ public class FireAcceptanceTest {
         // Add your assertions here
     }
 
+    // failing tests :(())
+
     @Test
     public void errorForWeaponWithNoAmmunitionTest() {
         /**
