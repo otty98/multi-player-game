@@ -89,7 +89,6 @@ public class RobotClient {
 
     public void sendToServer(String jsonToSend){
         try{
-
             bufferedWriter.write(jsonToSend);
             bufferedWriter.newLine();
             bufferedWriter.flush();

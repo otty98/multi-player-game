@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.json.JSONObject;
-import org.junit.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -42,12 +42,12 @@ public class HelpCommandTest {
 
     @Test
     public void SuccessfulRequestingAssistance() {
-        System.out.println("hi");
+
         /**
          Given that I am connected to a Robot Worlds server,
          And I am currently playing in a world of size 5x5,
          **/
-//        assertTrue(serverClient.isConnected());
+        assertTrue(serverClient.isConnected());
 
         /**
          When I send a help command to the server,
@@ -60,19 +60,19 @@ public class HelpCommandTest {
         /**
          Then I should receive a response containing helpful information and instructions.
          */
-        System.out.println(request);
-//        serverClient.sendToServer(request);
+
+
         try {
             serverClient.sendToServer(request);
         } catch (Exception e) {
-            System.out.println("An error occurred while sending the request:");
+            System.out.println("An error occurred while sending the request:"+ e.getMessage());
             e.printStackTrace();
             throw new RuntimeException(e);
         }
 
-        System.out.println("2");
+;
         String rawMessage = serverClient.listenForMessage();
-        System.out.println(rawMessage);
+
 
         //converting response into json object
         JSONObject response = new JSONObject(rawMessage);
@@ -101,8 +101,17 @@ public class HelpCommandTest {
         /**
          Then I should receive a response containing helpful information and instructions.
          */
-        serverClient.sendToServer(request);
+        try {
+            serverClient.sendToServer(request);
+        } catch (Exception e) {
+            System.out.println("An error occurred while sending the request:"+ e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+
+        ;
         String rawMessage = serverClient.listenForMessage();
+
 
         //converting response into json object
         JSONObject response = new JSONObject(rawMessage);
@@ -130,7 +139,15 @@ public class HelpCommandTest {
         /**
          Then I should receive a response containing helpful information and instructions.
          */
-        serverClient.sendToServer(request);
+        try {
+            serverClient.sendToServer(request);
+        } catch (Exception e) {
+            System.out.println("An error occurred while sending the request:"+ e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+
+
         String rawMessage = serverClient.listenForMessage();
 
         //converting response into json object
