@@ -1,5 +1,8 @@
 package de.wethinkco.robotworlds.protocol.world;
 
+
+// this class is responsible for storing configuration settings related
+// to the client's view of the world
 public class ClientConfig {
     private int gridHeight;
     private int gridWidth;

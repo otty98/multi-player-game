@@ -2,6 +2,8 @@ package de.wethinkco.robotworlds.protocol.world;
 
 import de.wethinkco.robotworlds.protocol.Position;
 
+
+// This class is used to represent a combination of a position and a direction
 public class PositionAndDirection {
     public Position getPosition() {
         return position;
