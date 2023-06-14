@@ -14,6 +14,7 @@ class LaunchRobotTests {
     private final static String DEFAULT_IP = "localhost";
     private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
+
     @BeforeEach
     void connectToServer(){
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
@@ -28,7 +29,6 @@ class LaunchRobotTests {
         // Given that I am connected to a running Robot Worlds server
         // And the world is of size 1x1 (The world is configured or hardcoded to this size)
         assertTrue(serverClient.isConnected());
-
         // When I send a valid launch request to the server
         String request = "{" +
                 "  \"robot\": \"HAL\"," +

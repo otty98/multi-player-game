@@ -1,3 +1,4 @@
+
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.*;
@@ -10,6 +11,7 @@ import java.net.*;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.concurrent.TimeUnit;
 
 import static de.wethinkco.robotworlds.InputValidation.checkIpAndPort;
 
@@ -110,6 +112,7 @@ public class RobotClient {
                 try {
                     // Get the json response sent from the server.
                     jsonResponseFromServer = bufferedReader.readLine();
+                    System.out.println(jsonResponseFromServer);
                     ResponseMessage message = jsonHelper.JsonToResponseMessage(jsonResponseFromServer);
 
 
@@ -299,22 +302,63 @@ public class RobotClient {
         }
     }
 
-    public void doReload(){
-        System.out.println("RELOADING!");
 
-        try
-        {
-            for (int i = 0; i < 7; i++) {
-                System.out.print(".");
-                Thread.sleep(500);
-            }
-        }
-        catch(InterruptedException ex)
-        {
+    // public boolean doReload(boolean simulateTimeout) {
+    //     System.out.println("RELOADING!");
+    
+    //     try {
+    //         if (simulateTimeout) {
+    //             // Simulate the reload process with a timeout
+    //             TimeUnit.SECONDS.sleep(3);
+    //         } else {
+    //             // Simulate the reload process without a timeout
+    //             for (int i = 0; i < 7; i++) {
+    //                 System.out.print(".");
+    //                 Thread.sleep(500);
+    //             }
+    //         }
+    //     } catch (InterruptedException ex) {
+    //         Thread.currentThread().interrupt();
+    //     }
+    
+    //     System.out.println("\nDONE RELOADING!");
+    //     return true;  // Indicate the successful completion of the reload operation
+    // }
+    
+
+    // public void doReload(){
+    //     System.out.println("RELOADING!");
+
+    //     try
+    //     {
+    //         for (int i = 0; i < 7; i++) {
+    //             System.out.print(".");
+    //             Thread.sleep(500);
+    //         }
+    //     }
+    //     catch(InterruptedException ex)
+    //     {
+    //         Thread.currentThread().interrupt();
+    //     }
+    //     System.out.println("\nDONE RELOADING!\n");
+    // }
+
+    public boolean doReload() {
+        System.out.println("RELOADING!");
+    
+        try {
+            // Simulate the reload process
+            // Wait for a fixed duration without blocking the test execution
+            // You can adjust the duration as needed
+            TimeUnit.SECONDS.sleep(3);
+        } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
         }
-        System.out.println("\nDONE RELOADING!\n");
+    
+        System.out.println("DONE RELOADING!");
+        return true;  // Indicate the successful completion of the reload operation
     }
+    
 
     public void checkUsername(RequestMessage launchMessage){
         if (this.username.equalsIgnoreCase("") && launchMessage instanceof LaunchRequestMessage){
