@@ -19,7 +19,8 @@ public class WorldAcceptanceTest {
     public void connecting(){
         try{
             this.serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
-            launchMultipleRobots(5); // the number of clients concurrently launching a robot
+            String [] robotName = {"max", "hal", "sue", "rax"};
+            launchMultipleRobots(robotName); // the number of clients concurrently launching a robot
         }
         catch (IOException e){
             System.out.println("Please run server before running tests");
@@ -69,16 +70,17 @@ public class WorldAcceptanceTest {
 
 
 // this method will launch multiple robots - well i hope it does
-    private void launchMultipleRobots(int count) {
-        Thread[] threads = new Thread[count];
+    private void launchMultipleRobots(String[] robotNames) {
+        Thread[] threads = new Thread[robotNames.length];
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < robotNames.length; i++) {
             final int index = i;
+            final String robotName = robotNames[i];
             threads[i] = new Thread(() -> {
                 try {
                     RobotClient client = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
                     client.sendToServer("{" +
-                            "  \"robot\": \"HAL\"," +
+                            "  \"robot\": \"" + robotName + "\"," +
                             "  \"command\": \"launch\"," +
                             "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
                             "}");
