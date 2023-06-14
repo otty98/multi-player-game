@@ -1,11 +1,14 @@
 package de.wethinkco.robotworlds;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 import java.net.Socket;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class WorldAcceptanceTest {
     private final static int DEFAULT_PORT = 9000;
@@ -31,7 +34,7 @@ public class WorldAcceptanceTest {
     @Test
     public void WorldRequestTest(){
         String request = "{" +
-                "\"robot\": \"Hal\"," +
+                "\"robot\": \"\"," +
                 "\"command\": \"world\"," +
                 "\"arguments\": \"[]\"," +
                 "}";
@@ -43,30 +46,29 @@ public class WorldAcceptanceTest {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+
+        //receiving the response from server
+        String response = serverClient.listenForMessage();
+
+        //converting response into json object
+        JSONObject json = new JSONObject(response);
+        assertNotNull(json.get("result"));
+        assertEquals("OK", json.getString("result"));
+
+        //extracting the array of objects from the json
+        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+
+        //assertion tests
+        assertNotNull(json.getJSONObject("data"));
+        assertNotNull(json.getJSONObject("state"));
+        assertEquals(0, objectsInView.length());
     }
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// this method will launch multiple robots - well i hope it does
     private void launchMultipleRobots(int count) {
         Thread[] threads = new Thread[count];
 
