@@ -10,6 +10,12 @@ import java.net.Socket;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+
+/**
+ * As a player
+ * I want to check the online robot world settings,
+ * So that I can see the dimensions and robot settings.
+ */
 public class WorldAcceptanceTest {
     private final static int DEFAULT_PORT = 9000;
     private final static String DEFAULT_IP = "localhost";
@@ -34,6 +40,51 @@ public class WorldAcceptanceTest {
 
     @Test
     public void WorldRequestTest(){
+        /**
+         Given that I am connected to a Robot Worlds server,
+         And I am currently playing in a world of size 5x5,
+         **/
+
+        /**
+         When I send a world command to the server,
+         **/
+        String request = "{" +
+                "\"robot\": \"max\"," +
+                "\"command\": \"world\"," +
+                "\"arguments\": \"[]\"," +
+                "}";
+
+
+        try {
+            serverClient.sendToServer(request);
+        } catch (Exception e) {
+            System.out.println("An error occurred while sending the request:"+ e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+
+        /**
+         Then I should receive a response containing the world settings.
+         */
+
+        String response = serverClient.listenForMessage();
+
+        //converting response into json object
+        JSONObject json = new JSONObject(response);
+        assertNotNull(json.get("result"));
+        assertEquals("OK", json.getString("result"));
+
+        //extracting the array of objects from the json
+        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+
+        //assertion tests
+        assertNotNull(json.getJSONObject("data"));
+        assertNotNull(json.getJSONObject("state"));
+        assertEquals(0, objectsInView.length());
+    }
+
+    @Test
+    public void WorldRequestTestWithoutLaunch(){
         String request = "{" +
                 "\"robot\": \"\"," +
                 "\"command\": \"world\"," +
