@@ -2,6 +2,8 @@ package de.wethinkco.robotworlds.protocol.world;
 
 import org.codehaus.jackson.annotate.JsonIgnoreProperties;
 
+
+// This class represents the vision field of a robot in the Robot Worlds protocol
 @JsonIgnoreProperties(ignoreUnknown = true)
 
 public class RobotVisionField {

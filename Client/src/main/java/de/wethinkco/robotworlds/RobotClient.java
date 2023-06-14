@@ -1,6 +1,7 @@
 
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
@@ -38,8 +39,8 @@ public class RobotClient {
         try {
             this.socket = socket;
             this.username = "";
-            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
 
             String serverConfigJson = bufferedReader.readLine();
             ServerConfig serverConfig = jsonHelper.JsonToServerConfig(serverConfigJson);
@@ -90,14 +91,16 @@ public class RobotClient {
 
     public void sendToServer(String jsonToSend){
         try{
-
             bufferedWriter.write(jsonToSend);
             bufferedWriter.newLine();
             bufferedWriter.flush();
         }
-        catch (IOException e){
+        catch (IOException e) {
+            System.out.println("An error occurred while sending the request:");
+            e.printStackTrace();
             closeEverything();
         }
+
     }
 
     // Listening for a message is blocking so need a separate thread for that.
@@ -258,6 +261,10 @@ public class RobotClient {
             System.out.println();
             printState();
         }
+    }
+
+    public boolean isConnected() {
+        return socket.isConnected();
     }
 
     private void printState() {
