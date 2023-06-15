@@ -85,6 +85,14 @@ public class WorldAcceptanceTest {
 
     @Test
     public void WorldRequestTestWithoutLaunch(){
+
+        /**
+         Given that I am connected to a Robot Worlds server,
+         **/
+
+        /**
+         When I send a world command to the server without being in the game,
+         **/
         String request = "{" +
                 "\"robot\": \"\"," +
                 "\"command\": \"world\"," +
@@ -99,13 +107,19 @@ public class WorldAcceptanceTest {
             throw new RuntimeException(e);
         }
 
+        /**
+         Then I should get an error response
+         */
+
         //receiving the response from server
         String response = serverClient.listenForMessage();
 
         //converting response into json object
         JSONObject json = new JSONObject(response);
         assertNotNull(json.get("result"));
-        assertEquals("OK", json.getString("result"));
+        assertEquals("ERROR", json.getString("result"));
+
+        /** And the message "Unsupported command"*/
 
         //extracting the array of objects from the json
         JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
