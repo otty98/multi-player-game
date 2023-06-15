@@ -38,7 +38,7 @@ public class RobotLookTests {
     }
 
     @Test
-    public void EmptyWordLookTest(){
+    public void EmptyWorldLookTest(){
 
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
