@@ -53,6 +53,30 @@ class RobotStateTest {
         assertEquals("OK", response.get("result").asText());
 
     }
+
+    // @Test
+    // void invalidStateRequestShouldFail() {
+    //     // Given that I am connected to a running Robot Worlds server
+    //     assertTrue(serverClient.isConnected());
+
+    //     // When I request the state of the robot with an invalid ID or name
+    //     String request = "{" +
+    //             "\"robot\": \"InvalidRobot\"," +
+    //             "\"command\": \"state\"," +
+    //             "\"arguments\": []" +
+    //             "}";
+    //     JsonNode response = serverClient.sendRequest(request);
+
+    //     // Then I should receive an "ERROR" response
+    //     assertNotNull(response.get("result"));
+    //     assertEquals("ERROR", response.get("result").asText());
+
+    //     // And the message should indicate that the robot does not exist or the provided ID/name is invalid
+    //     assertNotNull(response.get("data"));
+    //     assertTrue(response.get("data").has("message"));
+    //     String errorMessage = response.get("data").get("message").asText();
+    //     assertTrue(errorMessage.contains("Robot does not exist or the provided ID/name is invalid"));
+    // }
 }
 
 

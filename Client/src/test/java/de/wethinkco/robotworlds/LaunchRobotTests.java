@@ -10,7 +10,7 @@ import org.junit.jupiter.api.*;
  * So that I can break the record for the most robot kills
  */
 class LaunchRobotTests {
-    private final static int DEFAULT_PORT = 9000;
+    private final static int DEFAULT_PORT = 5000;
     private final static String DEFAULT_IP = "localhost";
     private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
@@ -72,4 +72,60 @@ class LaunchRobotTests {
         assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Unsupported command"));
     }
+
+    // @Test
+    // void worldFullyOccupiedShouldFail() {
+    //     // Given that I am connected to a running Robot Worlds server
+    //     assertTrue(serverClient.isConnected());
+
+    //     // Simulate a world fully occupied by other robots
+    //     // Set up the world with robots occupying all available spaces
+
+    //     // When I send a launch request to the server
+    //     String request = "{" +
+    //             "\"robot\": \"HAL\"," +
+    //             "\"command\": \"launch\"," +
+    //             "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+    //             "}";
+    //     JsonNode response = serverClient.sendRequest(request);
+
+    //     // Then I should get an "ERROR" response
+    //     assertNotNull(response.get("result"));
+    //     assertEquals("ERROR", response.get("result").asText());
+
+    //     // And the message should indicate that there is no available space for launching a new robot
+    //     assertNotNull(response.get("data"));
+    //     assertTrue(response.get("data").has("message"));
+    //     String errorMessage = response.get("data").get("message").asText();
+    //     assertTrue(errorMessage.contains("No available space for launching a new robot"));
+    // }
+
+    // @Test
+    // void duplicateRobotNameShouldFail() {
+    //     // Given that I am connected to a running Robot Worlds server
+    //     assertTrue(serverClient.isConnected());
+
+    //     // Set up the world with an existing robot having the same name
+    //     // Create and launch a robot with the name "HAL"
+
+    //     // When I send a launch request with a duplicate robot name to the server
+    //     String request = "{" +
+    //             "\"robot\": \"HAL\"," +
+    //             "\"command\": \"launch\"," +
+    //             "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+    //             "}";
+    //     JsonNode response = serverClient.sendRequest(request);
+
+    //     // Then I should get an "ERROR" response
+    //     assertNotNull(response.get("result"));
+    //     assertEquals("ERROR", response.get("result").asText());
+
+    //     // And the message should indicate that the name is already taken by another robot
+    //     assertNotNull(response.get("data"));
+    //     assertNotNull(response.get("data").get("message"));
+    //     assertTrue(response.get("data").get("message").asText().contains("Robot name is already taken by another robot"));
+    // }
+
+
+
 }
