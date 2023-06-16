@@ -11,7 +11,7 @@ import java.util.List;
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,
-        property = "type"
+        property = "command"
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = BackRequestMessage.class, name = "back"),

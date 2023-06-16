@@ -23,7 +23,7 @@ public class RobotLookTests {
             serverClient.sendToServer("{" +
                     "  \"robot\": \"HAL\"," +
                     "  \"command\": \"launch\"," +
-                    "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                    "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
                     "}");
             String message = serverClient.listenForMessage();
         }
