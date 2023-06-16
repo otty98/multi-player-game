@@ -38,7 +38,7 @@ public class TurnRequestMessage extends RequestMessage
                 return new ErrorResponseMessage("Error", mapData);
             }
 
-            mapData.put("message", "Turned " + directionSignal);
+            mapData.put("message", "Done");
             return new SuccessResponseMessage("OK", mapData, target);
         }
         else if (getArguments().size() > 1)
