@@ -10,7 +10,7 @@ import java.net.Socket;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RobotLookTests {
-    private final static int DEFAULT_PORT = 9000;
+    private final static int DEFAULT_PORT = 8000;
     private final static String DEFAULT_IP = "localhost";
     private RobotClient serverClient;
 
