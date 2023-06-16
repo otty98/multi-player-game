@@ -2,9 +2,7 @@ package de.wethinkco.robotworlds;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 import java.net.Socket;
@@ -15,10 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class TurnTests {
     private final static int DEFAULT_PORT = 9000;
     private final static String DEFAULT_IP = "localhost";
-    private RobotClient serverClient;
+    private static RobotClient serverClient;
 
-    @BeforeEach
-    public void connecting() {
+    @BeforeAll
+    public static void connecting() {
         try {
             serverClient = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
             serverClient.sendToServer("{" +
@@ -32,8 +30,8 @@ public class TurnTests {
         }
     }
 
-    @AfterEach
-    public void disconnect() {
+    @AfterAll
+    public static void disconnect() {
         serverClient.closeEverything();
     }
 
@@ -67,8 +65,8 @@ public class TurnTests {
 
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"left\"," +
-                "  \"arguments\": [\"right\"]" +
+                "  \"command\": \"turn\"," +
+                "  \"arguments\": [\"left\"]" +
                 "}";
         //sending mock request to server
         serverClient.sendToServer(request);
