@@ -10,7 +10,9 @@ import java.util.Map;
 
 public class LaunchRequestMessage extends RequestMessage{
 
-    public LaunchRequestMessage(){}
+    public LaunchRequestMessage(){
+        setCommand("launch");
+    }
     public LaunchRequestMessage(String robotName, List<Object> arguments){
         super(robotName, "launch", arguments);
     }
@@ -38,7 +40,7 @@ public class LaunchRequestMessage extends RequestMessage{
 
         if (target == null){
 
-            Robot newRobot = Robot.createRobot((String) this.getArguments().get(1),
+            Robot newRobot = Robot.createRobot((String) this.getRobot(),
                     (String) this.getArguments().get(0));
 
             if (newRobot == null){
@@ -46,7 +48,7 @@ public class LaunchRequestMessage extends RequestMessage{
                 return new ErrorResponseMessage("ERROR", mapData);
             }
 
-            if (!(world.getRobotByName((String) getArguments().get(1)) == null)){
+            if (!(world.getRobotByName((String) getRobot()) == null)){
                 mapData.put("message", "Robot name already in use");
 
                 // Error message stating that the user already has a robot launched.

@@ -2,9 +2,7 @@ package de.wethinkco.robotworlds;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 import java.net.Socket;
@@ -14,12 +12,12 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RobotLookTests {
     private final static int DEFAULT_PORT = 9000;
     private final static String DEFAULT_IP = "localhost";
-    private RobotClient serverClient;
+    private static RobotClient serverClient;
 
-    @BeforeEach
-    public void connecting(){
+    @BeforeAll
+    public static void connecting(){
         try{
-            this.serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
+            serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
             serverClient.sendToServer("{" +
                     "  \"robot\": \"HAL\"," +
                     "  \"command\": \"launch\"," +
@@ -32,8 +30,8 @@ public class RobotLookTests {
         }
     }
 
-    @AfterEach
-    public void disconnect(){
+    @AfterAll
+    public static void disconnect(){
         serverClient.closeEverything();
     }
 
@@ -69,6 +67,15 @@ public class RobotLookTests {
         //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
         try {
             RobotClient robot2 = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
+
+            String LaunchRequest = "{" +
+                    "  \"robot\": \"Max\"," +
+                    "  \"command\": \"launch\"," +
+                    "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                    "}";
+            robot2.sendToServer(LaunchRequest);
+            robot2.listenForMessage();
+
             robot2.sendToServer("{" +
                     "  \"robot\": \"Max\"," +
                     "  \"command\": \"forward\"," +
