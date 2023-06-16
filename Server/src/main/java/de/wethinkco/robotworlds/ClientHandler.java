@@ -110,7 +110,7 @@ public class ClientHandler implements Runnable {
 
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
-                this.clientUsername = (String) requestMessage.getArguments().get(1);
+                this.clientUsername = (String) requestMessage.getRobot();
             }
         }
 

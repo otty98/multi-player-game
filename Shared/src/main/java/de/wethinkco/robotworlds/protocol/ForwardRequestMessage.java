@@ -20,7 +20,6 @@ public class ForwardRequestMessage extends RequestMessage {
     {
         List<Object> args = getArguments();
         Map<String, Object> mapData = new HashMap<>();
-
         if(getArguments().size()==1)
         {
             int nrSteps = 0;
@@ -34,7 +33,8 @@ public class ForwardRequestMessage extends RequestMessage {
 
             NewPositionResponse newPositionResponse = null;
             try {
-                newPositionResponse = target.updatePosition(-nrSteps, world);
+                System.out.println("this nrSteps "+ nrSteps);
+                newPositionResponse = target.updatePosition(nrSteps, world);
             } catch (RuntimeException e) {
                 mapData.put("message", "0 steps");
                 return new ErrorResponseMessage("ERROR", mapData);
