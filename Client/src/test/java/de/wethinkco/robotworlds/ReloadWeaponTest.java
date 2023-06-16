@@ -53,4 +53,18 @@ class ReloadWeaponTest {
         assertEquals("OK", response.get("result").asText());
 
     }
+
+    @Test
+    void errorForAlreadyFullyLoadedWeapon() {
+        String request = "{" +
+                "\"robot\": \"HAL\"," +
+                "\"command\": \"reload\"," +
+                "\"arguments\": []" +
+                "}";
+        JsonNode response = serverClient.sendRequest(request);
+
+        // Check if the reload request resulted in an error
+        assertNotNull(response.get("result"));
+        assertEquals("ERROR", response.get("result").asText());
+    }
 }
