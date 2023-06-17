@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 import java.io.IOException;
 import java.net.Socket;
 
+import static org.junit.Assert.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MovementAcceptanceTests {
@@ -37,7 +38,7 @@ public class MovementAcceptanceTests {
     public void successfullyMovedForwardTest() {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"move\"," +
+                "  \"command\": \"forward\"," +
                 "  \"arguments\": [\"10\"]" +
                 "}";
         // Send mock request to the server
@@ -50,18 +51,21 @@ public class MovementAcceptanceTests {
         JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        // ...
+        JSONObject data = json.getJSONObject("data");
+        String message = data.getString("message");
 
         // Perform assertions to verify the expected behavior
-        // ...
+        assertNotNull(data);
+        assertEquals("Moved forward 10 steps.", message);
+        assertEquals("OK", json.getString("status"));
     }
 
     @Test
     public void successfullyMovedBackTest() {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"move\"," +
-                "  \"arguments\": [\"10\"]" +
+                "  \"command\": \"back\"," +
+                "  \"arguments\": [\"5\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
@@ -73,10 +77,13 @@ public class MovementAcceptanceTests {
         JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        // ...
+        JSONObject data = json.getJSONObject("data");
+        String message = data.getString("message");
 
         // Perform assertions to verify the expected behavior
-        // ...
+        assertNotNull(data);
+        assertEquals("Moved back 5 steps.", message);
+        assertEquals("OK", json.getString("status"));
     }
 
     @Test
@@ -156,7 +163,6 @@ public class MovementAcceptanceTests {
         // Perform assertions to verify the expected behavior
         assertEquals("Blocked", json.getString("status"));
         assertEquals("Sorry, I cannot go outside my safe zone.", message);
-        // Add additional assertions if necessary
     }
 
     @Test
@@ -184,7 +190,6 @@ public class MovementAcceptanceTests {
         // Perform assertions to verify the expected behavior
         assertEquals("Blocked", json.getString("status"));
         assertEquals("Sorry, I cannot go outside my safe zone.", message);
-        // Add additional assertions if necessary
     }
 }
 
