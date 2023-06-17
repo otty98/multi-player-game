@@ -1,5 +1,5 @@
 package de.wethinkco.robotworlds;
 
-public class ForwardAcceptanceTest {
+public class MovementAcceptanceTest {
 
 }
