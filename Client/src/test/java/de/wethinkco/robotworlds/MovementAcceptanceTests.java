@@ -35,7 +35,7 @@ public class MovementAcceptanceTests {
     }
 
     @Test
-    public void successfullyMovedTest() {
+    public void successfullyMovedForwardTest() {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"move\"," +
@@ -58,9 +58,55 @@ public class MovementAcceptanceTests {
     }
 
     @Test
-    public void unableToMoveDueToObstructionTest() {
+    public void successfullyMovedBackTest() {
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"move\"," +
+                "  \"arguments\": [\"back\"]" +
+                "}";
+        // Send mock request to the server
+        serverClient.sendToServer(request);
+
+        // Receive the response from the server
+        String response = serverClient.listenForMessage();
+
+        // Convert response to JSON object
+        JSONObject json = new JSONObject(response);
+
+        // Extract relevant information from the JSON object
         // ...
 
+        // Perform assertions to verify the expected behavior
+        // ...
+    }
+
+    @Test
+    public void unableToMoveForwardDueToObstructionTest() {
+        // ...
+
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"move\"," +
+                "  \"arguments\": [\"forward\"]" +
+                "}";
+        // Send mock request to the server
+        serverClient.sendToServer(request);
+
+        // Receive the response from the server
+        String response = serverClient.listenForMessage();
+
+        // Convert response to JSON object
+        JSONObject json = new JSONObject(response);
+
+        // Extract relevant information from the JSON object
+        // ...
+
+        // Perform assertions to verify the expected behavior
+        // ...
+    }
+
+    @Test
+    public void unableToMoveBackDueToObstructionTest() {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"move\"," +
@@ -84,6 +130,31 @@ public class MovementAcceptanceTests {
 
     @Test
     public void unableToMoveDueToBoundsTest() {
+        // ...
+
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"move\"," +
+                "  \"arguments\": [\"forward\"]" +
+                "}";
+        // Send mock request to the server
+        serverClient.sendToServer(request);
+
+        // Receive the response from the server
+        String response = serverClient.listenForMessage();
+
+        // Convert response to JSON object
+        JSONObject json = new JSONObject(response);
+
+        // Extract relevant information from the JSON object
+        // ...
+
+        // Perform assertions to verify the expected behavior
+        // ...
+    }
+
+    @Test
+    public void unableToMoveBackDueToBoundsTest() {
         // ...
 
         String request = "{" +
