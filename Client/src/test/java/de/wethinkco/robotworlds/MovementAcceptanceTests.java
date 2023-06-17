@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.net.Socket;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class MovementAcceptanceTests {
     private final static int DEFAULT_PORT = 9000;
