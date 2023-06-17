@@ -39,7 +39,7 @@ public class MovementAcceptanceTests {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"move\"," +
-                "  \"arguments\": [\"forward\"]" +
+                "  \"arguments\": [\"10\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
@@ -62,7 +62,7 @@ public class MovementAcceptanceTests {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"move\"," +
-                "  \"arguments\": [\"back\"]" +
+                "  \"arguments\": [\"10\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
@@ -86,8 +86,8 @@ public class MovementAcceptanceTests {
 
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"move\"," +
-                "  \"arguments\": [\"forward\"]" +
+                "  \"command\": \"forward\"," +
+                "  \"arguments\": [\"40\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
@@ -109,8 +109,8 @@ public class MovementAcceptanceTests {
     public void unableToMoveBackDueToObstructionTest() {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"move\"," +
-                "  \"arguments\": [\"forward\"]" +
+                "  \"command\": \"back\"," +
+                "  \"arguments\": [\"40\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
@@ -129,13 +129,13 @@ public class MovementAcceptanceTests {
     }
 
     @Test
-    public void unableToMoveDueToBoundsTest() {
+    public void unableToMoveForwardDueToBoundsTest() {
         // ...
 
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"move\"," +
-                "  \"arguments\": [\"forward\"]" +
+                "  \"command\": \"forward\"," +
+                "  \"arguments\": [\"2000\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
@@ -159,8 +159,8 @@ public class MovementAcceptanceTests {
 
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
-                "  \"command\": \"move\"," +
-                "  \"arguments\": [\"forward\"]" +
+                "  \"command\": \"back\"," +
+                "  \"arguments\": [\"2000\"]" +
                 "}";
         // Send mock request to the server
         serverClient.sendToServer(request);
