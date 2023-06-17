@@ -99,10 +99,12 @@ public class MovementAcceptanceTests {
         JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        // ...
+        JSONObject data = json.getJSONObject("data");
+        String message = data.getString("message");
 
         // Perform assertions to verify the expected behavior
-        // ...
+        assertEquals("Blocked", json.getString("status"));
+        assertEquals("There is an obstacle in the way.", message);
     }
 
     @Test
@@ -122,10 +124,12 @@ public class MovementAcceptanceTests {
         JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        // ...
+        JSONObject data = json.getJSONObject("data");
+        String message = data.getString("message");
 
         // Perform assertions to verify the expected behavior
-        // ...
+        assertEquals("Blocked", json.getString("status"));
+        assertEquals("There is an obstacle in the way.", message);
     }
 
     @Test
@@ -147,10 +151,13 @@ public class MovementAcceptanceTests {
         JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        // ...
+        JSONObject data = json.getJSONObject("data");
+        String message = data.getString("message");
 
         // Perform assertions to verify the expected behavior
-        // ...
+        assertEquals("Blocked", json.getString("status"));
+        assertEquals("Sorry, I cannot go outside my safe zone.", message);
+        // Add additional assertions if necessary
     }
 
     @Test
@@ -172,10 +179,13 @@ public class MovementAcceptanceTests {
         JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        // ...
+        JSONObject data = json.getJSONObject("data");
+        String message = data.getString("message");
 
         // Perform assertions to verify the expected behavior
-        // ...
+        assertEquals("Blocked", json.getString("status"));
+        assertEquals("Sorry, I cannot go outside my safe zone.", message);
+        // Add additional assertions if necessary
     }
 }
 
