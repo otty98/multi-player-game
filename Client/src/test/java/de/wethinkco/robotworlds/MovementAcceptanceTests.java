@@ -85,7 +85,7 @@ public class MovementAcceptanceTests {
         assertEquals("Moved back 5 steps.", message);
         assertEquals("OK", json.getString("status"));
     }
-
+// NOT SURE HOW TO TEST FOR THE OBSTRUCTIONS YET :(
     @Test
     public void unableToMoveForwardDueToObstructionTest() {
         // ...
