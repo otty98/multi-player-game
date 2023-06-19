@@ -25,7 +25,7 @@ stages:          # List of stages for jobs, and their order of execution
   - test
 
 
-cache:         # setting cache paths. caching speeds up proccessing time.
+cache:         # setting cache paths. caching speeds up processing time.
   paths:
     - .m2/repository
     - target   
