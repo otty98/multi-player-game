@@ -32,8 +32,8 @@ public class SquareObstacle implements IObstacle{
     }
 
     @Override
-    public TypeOfObject getTypeOfObject() {
-        return TypeOfObject.OBSTACLE;
+    public Type getTypeOfObject() {
+        return Type.OBSTACLE;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
@@ -10,29 +11,24 @@ import java.net.Socket;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RobotLookTests {
-    private final static int DEFAULT_PORT = 5000;
+    private final static int DEFAULT_PORT = 9000;
     private final static String DEFAULT_IP = "localhost";
-    private RobotClient serverClient;
+    private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
     @BeforeEach
     public void connecting(){
-        try{
-            serverClient = new RobotClient(new Socket(DEFAULT_IP,DEFAULT_PORT));
-            serverClient.sendToServer("{" +
-                    "  \"robot\": \"HAL\"," +
-                    "  \"command\": \"launch\"," +
-                    "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
-                    "}");
-            String message = serverClient.listenForMessage();
-        }
-        catch (IOException e){
-            System.out.println("Please run server before running tests");
-        }
+        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+        serverClient.sendRequest("{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"launch\"," +
+                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}");
+
     }
 
     @AfterEach
     public void disconnect(){
-        serverClient.closeEverything();
+        serverClient.disconnect();
     }
 
     @Test
@@ -44,21 +40,23 @@ public class RobotLookTests {
                 "  \"arguments\": []" +
                 "}";
         //sending mock request to server
-        serverClient.sendToServer(request);
-
+        JsonNode response =serverClient.sendRequest(request);
+        System.out.println(response);
         //receiving the response from server
-        String response = serverClient.listenForMessage();
+
 
         //converting response into json object
-        JSONObject json = new JSONObject(response);
+
 
         //extracting the array of objects from the json
-        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+        JsonNode objectsInView = response.get("data").get("objects");
 
         //assertion tests
-        assertNotNull(json.getJSONObject("data"));
-        assertNotNull(json.getJSONObject("state"));
-        assertEquals(0, objectsInView.length());
+        assertNotNull(response.get("data"));
+        assertNotNull(response.get("state"));
+        assertEquals(4, objectsInView.size()); // only 4 edges should be found
+        assertEquals("EDGE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else
+        serverClient.disconnect();
     }
 
 //    @Test

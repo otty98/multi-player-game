@@ -1,7 +1,9 @@
 package de.wethinkco.robotworlds.helpers;
 
+import de.wethinkco.robotworlds.protocol.invalidRequestMessage;
 import de.wethinkco.robotworlds.protocol.world.ClientConfig;
 import de.wethinkco.robotworlds.protocol.world.ServerConfig;
+import org.codehaus.jackson.map.JsonMappingException;
 import org.codehaus.jackson.map.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
@@ -29,7 +31,8 @@ public class JsonHelper {
             message = mapper.readValue(json, RequestMessage.class);
             System.out.println(message.getArguments() + " after mapping");
         } catch (IOException e) {
-            e.printStackTrace();
+            message = new invalidRequestMessage();
+
         }
         return message;
     }

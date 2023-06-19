@@ -44,7 +44,11 @@ public class ClientHandler implements Runnable {
             this.socket = socket;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+<<<<<<< Updated upstream
             // sendServerConfig(bufferedWriter);
+=======
+//            sendServerConfig(bufferedWriter);
+>>>>>>> Stashed changes
             // When a client connects their username is sent.
 //            String[] splitInitInput = bufferedReader.readLine().split(" ");
 //            this.clientUsername = splitInitInput[0];
@@ -80,18 +84,24 @@ public class ClientHandler implements Runnable {
                     RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
                     HandleRequestMessage(requestMessage);
                 }
-            } catch (IOException e) {
+            } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
-            }// The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
+            }
+            // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
         }
     }
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
         ResponseMessage responseMessage = null;
         Robot robot = this.world.getRobotByName(this.clientUsername);
-        if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
+        if (requestMessage instanceof invalidRequestMessage){
+            Map<String, Object> mapData = new HashMap<>();
+            mapData.put("message", "invalid Command");
+            responseMessage = new ErrorResponseMessage("ERROR", mapData);
+        }
+        else if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "No robot launched");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);

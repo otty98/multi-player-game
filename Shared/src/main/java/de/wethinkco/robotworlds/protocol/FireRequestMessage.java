@@ -50,7 +50,7 @@ public class FireRequestMessage extends RequestMessage{
                 mapData.put("message", "Hit");
                 mapData.put("distance", distanceToObject);
 
-                if (hitObject.getTypeOfObject() == TypeOfObject.ROBOT) {
+                if (hitObject.getTypeOfObject() == Type.ROBOT) {
                     ((Robot) hitObject).applyDamage(target.getDamagePerShot());
                     mapData.put("robot", ((Robot) hitObject).getRobotName());
                     mapData.put("state", hitObject);
@@ -155,9 +155,9 @@ public class FireRequestMessage extends RequestMessage{
         switch (target.getDirection()) {
             case "NORTH":
                 //Oy - Ry
-                if (object.getTypeOfObject() == TypeOfObject.ROBOT) {
+                if (object.getTypeOfObject() == Type.ROBOT) {
                     objectY = ((Robot) object).getRobotPosition().getY();
-                } else if (object.getTypeOfObject() == TypeOfObject.OBSTACLE) {
+                } else if (object.getTypeOfObject() == Type.OBSTACLE) {
                     //Bottom of obstacle
                     objectY = ((SquareObstacle) object).getBottomLeftY();
                 }
@@ -168,9 +168,9 @@ public class FireRequestMessage extends RequestMessage{
                 return objectY - robotY;
             case "SOUTH":
                 //Ry - Oy
-                if (object.getTypeOfObject() == TypeOfObject.ROBOT) {
+                if (object.getTypeOfObject() == Type.ROBOT) {
                     objectY = ((Robot) object).getRobotPosition().getY();
-                } else if (object.getTypeOfObject() == TypeOfObject.OBSTACLE) {
+                } else if (object.getTypeOfObject() == Type.OBSTACLE) {
                     //Top of obstacle
                     objectY = ((SquareObstacle) object).getTopLeftY();
                 }
@@ -180,9 +180,9 @@ public class FireRequestMessage extends RequestMessage{
                 return robotY - objectY;
             case "EAST":
                 //Ox - Rx
-                if (object.getTypeOfObject() == TypeOfObject.ROBOT) {
+                if (object.getTypeOfObject() == Type.ROBOT) {
                     objectX = ((Robot) object).getRobotPosition().getX();
-                } else if (object.getTypeOfObject() == TypeOfObject.OBSTACLE) {
+                } else if (object.getTypeOfObject() == Type.OBSTACLE) {
                     //Left side of obstacle
                     objectX = ((SquareObstacle) object).getBottomLeftX();
                 }
@@ -192,9 +192,9 @@ public class FireRequestMessage extends RequestMessage{
                 return objectX - robotX;
             case "WEST":
                 //Rx - Ox
-                if (object.getTypeOfObject() == TypeOfObject.ROBOT) {
+                if (object.getTypeOfObject() == Type.ROBOT) {
                     objectX = ((Robot) object).getRobotPosition().getX();
-                } else if (object.getTypeOfObject() == TypeOfObject.OBSTACLE) {
+                } else if (object.getTypeOfObject() == Type.OBSTACLE) {
                     //Right side of obstacle
                     objectX = ((SquareObstacle) object).getBottomRightX();
                 }

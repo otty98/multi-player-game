@@ -18,6 +18,7 @@ public class LaunchRequestMessage extends RequestMessage{
     }
 
     public LaunchRequestMessage(String robot) {
+        setCommand("launch");
     }
 
     public Map<String, Object> mapNewRobot(Robot robot){

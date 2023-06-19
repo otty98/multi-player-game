@@ -3,7 +3,7 @@ package de.wethinkco.robotworlds.protocol.robots;
 import de.wethinkco.robotworlds.protocol.world.GridSize;
 import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.world.IWorldObject;
-import de.wethinkco.robotworlds.protocol.world.TypeOfObject;
+import de.wethinkco.robotworlds.protocol.world.Type;
 import de.wethinkco.robotworlds.protocol.world.World;
 import org.codehaus.jackson.annotate.JsonIgnore;
 import org.codehaus.jackson.annotate.JsonSubTypes;
@@ -201,8 +201,8 @@ public class Robot implements IWorldObject {
 
     @Override
     @JsonIgnore
-    public TypeOfObject getTypeOfObject() {
-        return TypeOfObject.ROBOT;
+    public Type getTypeOfObject() {
+        return Type.ROBOT;
     }
 
     @Override

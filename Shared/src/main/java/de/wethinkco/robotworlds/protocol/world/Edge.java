@@ -22,9 +22,9 @@ public class Edge implements IWorldObject{
     }
 
     @Override
-    public TypeOfObject getTypeOfObject() {
+    public Type getTypeOfObject() {
         // returns the type of object, which is specified as TypeOfObject.EDGE
-        return TypeOfObject.EDGE;
+        return Type.EDGE;
     }
 
     @Override

@@ -39,7 +39,7 @@ public class LookTest {
         assertEquals(1, obstacles.size());
         ObstacleResponse obstacleResponse = obstacles.get(0);
         assertEquals("NORTH", obstacleResponse.getDirection());
-        assertEquals(TypeOfObject.OBSTACLE, obstacleResponse.getTypeOfObject());
+        assertEquals(Type.OBSTACLE, obstacleResponse.getType());
         assertEquals(1, obstacleResponse.getSteps());
     }
 }
