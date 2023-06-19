@@ -44,11 +44,11 @@ public class ClientHandler implements Runnable {
             this.socket = socket;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
-<<<<<<< Updated upstream
+
             // sendServerConfig(bufferedWriter);
-=======
+
 //            sendServerConfig(bufferedWriter);
->>>>>>> Stashed changes
+
             // When a client connects their username is sent.
 //            String[] splitInitInput = bufferedReader.readLine().split(" ");
 //            this.clientUsername = splitInitInput[0];
@@ -75,11 +75,13 @@ public class ClientHandler implements Runnable {
                 jsonFromClient = bufferedReader.readLine();
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
-                if (jsonFromClient.equals("null")) {
-                    Map<String, Object> mapData = new HashMap<>();
-                    mapData.put("message", "Unsupported command");
-                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
-                    HandleUnsupportedCommand(responseMessage);
+                if (jsonFromClient.equalsIgnoreCase("null")) {
+                    System.out.println("Hello world");
+                    closeEverything(socket, bufferedReader, bufferedWriter);
+//                    Map<String, Object> mapData = new HashMap<>();
+//                    mapData.put("message", "Unsupported command");
+//                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
+//                    HandleUnsupportedCommand(responseMessage);
                 } else{
                     RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
                     HandleRequestMessage(requestMessage);
@@ -98,7 +100,7 @@ public class ClientHandler implements Runnable {
         Robot robot = this.world.getRobotByName(this.clientUsername);
         if (requestMessage instanceof invalidRequestMessage){
             Map<String, Object> mapData = new HashMap<>();
-            mapData.put("message", "invalid Command");
+            mapData.put("message", "Unsupported Command");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
         }
         else if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){

@@ -51,7 +51,7 @@ public class LaunchRequestMessage extends RequestMessage{
             }
 
             if (!(world.getRobotByName((String) getRobot()) == null)){
-                mapData.put("message", "Robot name already in use");
+                mapData.put("message", "Too many of you in this world");
 
                 // Error message stating that the user already has a robot launched.
                 return new ErrorResponseMessage("ERROR", mapData);

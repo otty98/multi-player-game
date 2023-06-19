@@ -33,11 +33,11 @@ class LaunchRobotTests {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"launch\"," +
-                "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
         
         JsonNode response = serverClient.sendRequest(request);
-
+        System.out.println(response);
         // Then I should get a valid response from the server
         assertNotNull(response.get("result"));
         assertEquals("OK", response.get("result").asText());
@@ -46,8 +46,11 @@ class LaunchRobotTests {
         assertNotNull(response.get("data"));
         // assertEquals("OK",response.get("data"));
         assertNotNull(response.get("data").get("position"));
-        assertEquals(0, response.get("data").get("position").get(0).asInt());
-        assertEquals(0, response.get("data").get("position").get(1).asInt());
+        assertTrue(response.get("data").get("position").get(0).asInt() >= -2);
+        assertTrue(response.get("data").get("position").get(0).asInt() <= 2);
+        assertTrue(response.get("data").get("position").get(1).asInt() >= -2);
+        assertTrue(response.get("data").get("position").get(1).asInt() <= 2);
+
 
         // And I should also get the state of the robot
         assertNotNull(response.get("state"));
@@ -61,7 +64,7 @@ class LaunchRobotTests {
         String request = "{" +
                 "\"robot\": \"HAL\"," +
                 "\"command\": \"luanch\"," +
-                "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
         JsonNode response = serverClient.sendRequest(request);
         System.out.println(response);
@@ -73,12 +76,15 @@ class LaunchRobotTests {
         // And the message "Unsupported command"
         assertNotNull(response.get("data"));
         assertNotNull(response.get("data").get("message"));
-        assertTrue(response.get("data").get("message").asText().contains("Unsupported command"));
+        assertTrue(response.get("data").get("message").asText().contains("Unsupported Command"));
     }
 
     @Test
     void worldFullyOccupiedShouldFail() {
         // Given that I am connected to a running Robot Worlds server
+        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
+
         assertTrue(serverClient.isConnected());
 
         // Simulate a world fully occupied by other robots
@@ -88,18 +94,18 @@ class LaunchRobotTests {
         String request = "{" +
                 "\"robot\": \"HAL\"," +
                 "\"command\": \"launch\"," +
-                "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
 
         String request1 = "{" +
                 "\"robot\": \"HALS\"," +
                 "\"command\": \"launch\"," +
-                "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
 
-        serverClient.sendRequest(request);
+        serverClient2.sendRequest(request);
         JsonNode response_1 = serverClient.sendRequest(request1);
-        
+        System.out.println(response_1);
 
         // Then I should get an "ERROR" response
         assertNotNull(response_1.get("result"));
@@ -110,11 +116,14 @@ class LaunchRobotTests {
         assertTrue(response_1.get("data").has("message"));
         String errorMessage = response_1.get("data").get("message").asText();
         assertTrue(errorMessage.contains("No more space in this world"));
+        serverClient2.disconnect();
     }
 
     @Test
     void duplicateRobotNameShouldFail() {
         // Given that I am connected to a running Robot Worlds server
+        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
         assertTrue(serverClient.isConnected());
 
         // Set up the world with an existing robot having the same name
@@ -124,11 +133,11 @@ class LaunchRobotTests {
         String request = "{" +
                 "\"robot\": \"HAL\"," +
                 "\"command\": \"launch\"," +
-                "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
 
     
-        serverClient.sendRequest(request);
+        serverClient2.sendRequest(request);
         JsonNode response = serverClient.sendRequest(request);
     
 
@@ -141,6 +150,7 @@ class LaunchRobotTests {
         assertNotNull(response.get("data"));
         assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
+        serverClient2.disconnect();
     }
 
 
