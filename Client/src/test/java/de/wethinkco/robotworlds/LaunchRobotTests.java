@@ -35,6 +35,7 @@ class LaunchRobotTests {
                 "  \"command\": \"launch\"," +
                 "  \"arguments\": [\"shooter\",\"5\",\"5\"]" +
                 "}";
+        
         JsonNode response = serverClient.sendRequest(request);
 
         // Then I should get a valid response from the server
@@ -63,6 +64,7 @@ class LaunchRobotTests {
                 "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
                 "}";
         JsonNode response = serverClient.sendRequest(request);
+        System.out.println(response);
 
         // Then I should get an error response
         assertNotNull(response.get("result"));
@@ -132,6 +134,7 @@ class LaunchRobotTests {
 
         // Then I should get an "ERROR" response
         assertNotNull(response.get("result"));
+        System.out.println(response.toString());
         assertEquals("ERROR", response.get("result").asText());
 
         // And the message should indicate that the name is already taken by another robot

@@ -44,7 +44,7 @@ public class ClientHandler implements Runnable {
             this.socket = socket;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
-            sendServerConfig(bufferedWriter);
+            // sendServerConfig(bufferedWriter);
             // When a client connects their username is sent.
 //            String[] splitInitInput = bufferedReader.readLine().split(" ");
 //            this.clientUsername = splitInitInput[0];
