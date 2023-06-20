@@ -12,7 +12,7 @@ import java.net.Socket;
 
 
 public class MovementAcceptanceTests {
-    private final static int DEFAULT_PORT = 9000;
+    private final static int DEFAULT_PORT = 5000;
     private final static String DEFAULT_IP = "localhost";
     private static final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
