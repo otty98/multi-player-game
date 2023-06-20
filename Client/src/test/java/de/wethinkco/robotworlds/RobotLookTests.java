@@ -1,12 +1,12 @@
 package de.wethinkco.robotworlds;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
-
+import java.lang.Runtime;
 import java.io.IOException;
 import java.net.Socket;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,6 +17,7 @@ public class RobotLookTests {
 
     @BeforeEach
     public void connecting(){
+
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
         serverClient.sendRequest("{" +
                 "  \"robot\": \"HAL\"," +
@@ -33,7 +34,12 @@ public class RobotLookTests {
 
     @Test
     public void EmptyWorldLookTest(){
-
+//        try {
+//            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
+//        }
+//        catch (IOException e){
+//            System.out.println("invalid command "+ e.getMessage() );
+        }
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +

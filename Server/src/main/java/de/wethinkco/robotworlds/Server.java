@@ -37,6 +37,7 @@ public class Server implements Runnable {
     }
 
     public static void main(String[] args) throws IOException {
+        System.out.println(args);
         ServerSocket serverSocket = new ServerSocket(PORT);
         Server server = new Server(serverSocket);
         Thread serverThread = new Thread(server);

@@ -1,37 +1,34 @@
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.net.Socket;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 public class MovementAcceptanceTests {
     private final static int DEFAULT_PORT = 9000;
     private final static String DEFAULT_IP = "localhost";
-    private static RobotClient serverClient;
+    private static final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
-    @BeforeAll
-    public static void connecting() {
-        try {
-            serverClient = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
-            serverClient.sendToServer("{" +
+    @BeforeEach
+    public void connecting() {
+        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+        serverClient.sendRequest("{" +
                     "  \"robot\": \"HAL\"," +
                     "  \"command\": \"launch\"," +
                     "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
                     "}");
-            String message = serverClient.listenForMessage();
-        } catch (IOException e) {
-            System.out.println("Please run server before running tests");
-        }
     }
 
-    @AfterAll
-    public static void disconnect() {
-        serverClient.closeEverything();
+    @AfterEach
+    public void disconnect() {
+        serverClient.disconnect();
     }
 
     @Test
@@ -42,22 +39,22 @@ public class MovementAcceptanceTests {
                 "  \"arguments\": [\"10\"]" +
                 "}";
         // Send mock request to the server
-        serverClient.sendToServer(request);
+        JsonNode response = serverClient.sendRequest(request);
 
         // Receive the response from the server
-        String response = serverClient.listenForMessage();
+
 
         // Convert response to JSON object
-        JSONObject json = new JSONObject(response);
+
 
         // Extract relevant information from the JSON object
-        JSONObject data = json.getJSONObject("data");
-        String message = data.getString("message");
+        JsonNode data = response.get("data");
+        String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
         assertNotNull(data);
         assertEquals("Moved forward 10 steps.", message);
-        assertEquals("OK", json.getString("status"));
+        assertEquals("OK", response.get("status").asText());
     }
 
     @Test
@@ -67,23 +64,18 @@ public class MovementAcceptanceTests {
                 "  \"command\": \"back\"," +
                 "  \"arguments\": [\"5\"]" +
                 "}";
-        // Send mock request to the server
-        serverClient.sendToServer(request);
+        // Send mock request to the server// Receive the response from the server
+        JsonNode response = serverClient.sendRequest(request);
 
-        // Receive the response from the server
-        String response = serverClient.listenForMessage();
-
-        // Convert response to JSON object
-        JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        JSONObject data = json.getJSONObject("data");
-        String message = data.getString("message");
+        JsonNode data = response.get("data");
+        String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
         assertNotNull(data);
         assertEquals("Moved back 5 steps.", message);
-        assertEquals("OK", json.getString("status"));
+        assertEquals("OK", response.get("status").asText());
     }
 // NOT SURE HOW TO TEST FOR THE OBSTRUCTIONS YET :(
     @Test
@@ -96,20 +88,15 @@ public class MovementAcceptanceTests {
                 "  \"arguments\": [\"40\"]" +
                 "}";
         // Send mock request to the server
-        serverClient.sendToServer(request);
+        JsonNode respone = serverClient.sendRequest(request);
 
-        // Receive the response from the server
-        String response = serverClient.listenForMessage();
-
-        // Convert response to JSON object
-        JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        JSONObject data = json.getJSONObject("data");
-        String message = data.getString("message");
+        JsonNode data = respone.get("data");
+        String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
-        assertEquals("Blocked", json.getString("status"));
+        assertEquals("Blocked", respone.get("status").asText());
         assertEquals("There is an obstacle in the way.", message);
     }
 
@@ -121,20 +108,15 @@ public class MovementAcceptanceTests {
                 "  \"arguments\": [\"40\"]" +
                 "}";
         // Send mock request to the server
-        serverClient.sendToServer(request);
+        JsonNode respone = serverClient.sendRequest(request);
 
-        // Receive the response from the server
-        String response = serverClient.listenForMessage();
-
-        // Convert response to JSON object
-        JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        JSONObject data = json.getJSONObject("data");
-        String message = data.getString("message");
+        JsonNode data = respone.get("data");
+        String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
-        assertEquals("Blocked", json.getString("status"));
+        assertEquals("Blocked", respone.get("status").asText());
         assertEquals("There is an obstacle in the way.", message);
     }
 
@@ -148,20 +130,15 @@ public class MovementAcceptanceTests {
                 "  \"arguments\": [\"2000\"]" +
                 "}";
         // Send mock request to the server
-        serverClient.sendToServer(request);
+        JsonNode response = serverClient.sendRequest(request);
 
-        // Receive the response from the server
-        String response = serverClient.listenForMessage();
-
-        // Convert response to JSON object
-        JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        JSONObject data = json.getJSONObject("data");
-        String message = data.getString("message");
+        JsonNode data = response.get("data");
+        String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
-        assertEquals("Blocked", json.getString("status"));
+        assertEquals("Blocked", response.get("status").asText());
         assertEquals("Sorry, I cannot go outside my safe zone.", message);
     }
 
@@ -175,20 +152,15 @@ public class MovementAcceptanceTests {
                 "  \"arguments\": [\"2000\"]" +
                 "}";
         // Send mock request to the server
-        serverClient.sendToServer(request);
+        JsonNode response = serverClient.sendRequest(request);
 
-        // Receive the response from the server
-        String response = serverClient.listenForMessage();
-
-        // Convert response to JSON object
-        JSONObject json = new JSONObject(response);
 
         // Extract relevant information from the JSON object
-        JSONObject data = json.getJSONObject("data");
-        String message = data.getString("message");
+        JsonNode data = response.get("data");
+        String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
-        assertEquals("Blocked", json.getString("status"));
+        assertEquals("Blocked", response.get("status").asText());
         assertEquals("Sorry, I cannot go outside my safe zone.", message);
     }
 }
