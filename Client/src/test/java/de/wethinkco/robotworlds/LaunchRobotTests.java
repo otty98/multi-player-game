@@ -76,7 +76,7 @@ class LaunchRobotTests {
         // And the message "Unsupported command"
         assertNotNull(response.get("data"));
         assertNotNull(response.get("data").get("message"));
-        assertTrue(response.get("data").get("message").asText().contains("Unsupported Command"));
+        assertTrue(response.get("data").get("message").asText().contains("Unsupported command"));
     }
 
     @Test
