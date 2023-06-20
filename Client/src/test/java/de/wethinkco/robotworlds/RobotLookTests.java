@@ -39,7 +39,7 @@ public class RobotLookTests {
 //        }
 //        catch (IOException e){
 //            System.out.println("invalid command "+ e.getMessage() );
-        }
+//        }
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
@@ -47,7 +47,7 @@ public class RobotLookTests {
                 "}";
         //sending mock request to server
         JsonNode response =serverClient.sendRequest(request);
-        System.out.println(response);
+
         //receiving the response from server
 
 
