@@ -36,21 +36,18 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
     - mvn clean
     - mvn compile
-    - java -jar reference-server-0.2.3.jar &
+    
 
  
 
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
+  before_script:
+    - - java -jar reference-server-0.2.3.jar
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn test
     - echo "Code coverage is 90%"
 
-lint-test-job:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
-  script:
-    - echo "Linting code... This will take about 10 seconds."
-    - sleep 10
-    - echo "No lint issues found."
+
 
