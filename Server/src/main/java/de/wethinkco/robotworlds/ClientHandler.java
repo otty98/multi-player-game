@@ -76,9 +76,11 @@ public class ClientHandler implements Runnable {
                 jsonFromClient = bufferedReader.readLine();
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
-                if (jsonFromClient.equalsIgnoreCase("null")) {
+                if (jsonFromClient == null) {
                     System.out.println("Hello world");
                     closeEverything(socket, bufferedReader, bufferedWriter);
+                    System.out.println("username "+clientUsername);
+                    world.removeRobot(world.getRobotByName(this.clientUsername));
 //                    Map<String, Object> mapData = new HashMap<>();
 //                    mapData.put("message", "Unsupported command");
 //                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
@@ -89,8 +91,10 @@ public class ClientHandler implements Runnable {
                 }
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
+                System.out.println(clientUsername + " from " + this.socket + " disconnected" );
+                world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
-                System.out.println("client disconnected");
+                ;
                 break;
             }
             // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
@@ -188,10 +192,8 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        world.removeRobot(world.getRobotByName(this.clientUsername));
-        for(Robot robot: world.getRobots()){
-            System.out.println("still in the world "+ robot.getRobotName());
-        }
+
+
     }
 
     public void sendServerConfig(BufferedWriter bufferedWriter){

@@ -42,8 +42,8 @@ public class LaunchRequestMessage extends RequestMessage{
 
         if (target == null){
 
-            Robot newRobot = Robot.createRobot((String) this.getRobot(),
-                    (String) this.getArguments().get(0));
+            Robot newRobot = Robot.createRobot(this.getRobot(),
+                    this.getArguments().get(0).toString());
 
             if (newRobot == null){
                 mapData.put("message", "Invalid make provided");

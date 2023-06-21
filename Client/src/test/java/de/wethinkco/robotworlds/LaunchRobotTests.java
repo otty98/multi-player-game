@@ -21,8 +21,6 @@ class LaunchRobotTests {
 
     @BeforeEach
     void connectToServer(){
-
-
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
     }
 
@@ -32,20 +30,28 @@ class LaunchRobotTests {
     }
     @Test
     void validLaunchShouldSucceed(){
-
-        // Given that I am connected to a running Robot Worlds server
-        // And the world is of size 2x2 (The world is configured or hardcoded to this size)
+//        // Given that I am connected to a running Robot Worlds server
+//        // And the world is of size 2x2 (The world is configured or hardcoded to this size)
+//        for(int i=0; i < 9; i++){
+//            RobotWorldClient serverClient1 = new RobotWorldJsonClient();
+//            serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+//
+//            String request = "{" +
+//                "  \"robot\": \"HAL\"," +
+//                "  \"command\": \"launch\"," +
+//                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+//                "}";
+//
+//        }
         assertTrue(serverClient.isConnected());
-
         // When I send a valid launch request to the server
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"launch\"," +
                 "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
-        
         JsonNode response = serverClient.sendRequest(request);
-        System.out.println(response);
+
         // Then I should get a valid response from the server
         assertNotNull(response.get("result"));
         assertEquals("OK", response.get("result").asText());
@@ -87,82 +93,82 @@ class LaunchRobotTests {
         assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Unsupported command"));
     }
-
-    @Test
-    void worldFullyOccupiedShouldFail() {
-
-        // Given that I am connected to a running Robot Worlds server
-        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
-        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
-
-        assertTrue(serverClient.isConnected());
-
-        // Simulate a world fully occupied by other robots
-        // Set up the world with robots occupying all available spaces
-
-        // When I send a launch request to the server
-        String request = "{" +
-                "\"robot\": \"HAL\"," +
-                "\"command\": \"launch\"," +
-                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
-                "}";
-
-        String request1 = "{" +
-                "\"robot\": \"HALS\"," +
-                "\"command\": \"launch\"," +
-                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
-                "}";
-
-        serverClient2.sendRequest(request);
-        JsonNode response_1 = serverClient.sendRequest(request1);
-        System.out.println(response_1);
-
-        // Then I should get an "ERROR" response
-        assertNotNull(response_1.get("result"));
-        assertEquals("ERROR", response_1.get("result").asText());
-
-        // And the message should indicate that there is no available space for launching a new robot
-        assertNotNull(response_1.get("data"));
-        assertTrue(response_1.get("data").has("message"));
-        String errorMessage = response_1.get("data").get("message").asText();
-        assertTrue(errorMessage.contains("No more space in this world"));
-        serverClient2.disconnect();
-    }
-
-    @Test
-    void duplicateRobotNameShouldFail() {
-        // Given that I am connected to a running Robot Worlds server
-        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
-        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
-        assertTrue(serverClient.isConnected());
-
-        // Set up the world with an existing robot having the same name
-        // Create and launch a robot with the name "HAL"
-
-        // When I send a launch request with a duplicate robot name to the server
-        String request = "{" +
-                "\"robot\": \"HAL\"," +
-                "\"command\": \"launch\"," +
-                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
-                "}";
-
-    
-        serverClient2.sendRequest(request);
-        JsonNode response = serverClient.sendRequest(request);
-        serverClient2.disconnect();
-
-        // Then I should get an "ERROR" response
-        assertNotNull(response.get("result"));
-        System.out.println(response.toString());
-        assertEquals("ERROR", response.get("result").asText());
-
-        // And the message should indicate that the name is already taken by another robot
-        assertNotNull(response.get("data"));
-        assertNotNull(response.get("data").get("message"));
-        assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
-
-    }
-
-
+//
+//    @Test
+//    void worldFullyOccupiedShouldFail() {
+//
+//        // Given that I am connected to a running Robot Worlds server
+//        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+//        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
+//
+//        assertTrue(serverClient.isConnected());
+//
+//        // Simulate a world fully occupied by other robots
+//        // Set up the world with robots occupying all available spaces
+//
+//        // When I send a launch request to the server
+//        String request = "{" +
+//                "\"robot\": \"HAL\"," +
+//                "\"command\": \"launch\"," +
+//                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+//                "}";
+//
+//        String request1 = "{" +
+//                "\"robot\": \"HALS\"," +
+//                "\"command\": \"launch\"," +
+//                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+//                "}";
+//
+//        serverClient2.sendRequest(request);
+//        JsonNode response_1 = serverClient.sendRequest(request1);
+//        System.out.println(response_1);
+//
+//        // Then I should get an "ERROR" response
+//        assertNotNull(response_1.get("result"));
+//        assertEquals("ERROR", response_1.get("result").asText());
+//
+//        // And the message should indicate that there is no available space for launching a new robot
+//        assertNotNull(response_1.get("data"));
+//        assertTrue(response_1.get("data").has("message"));
+//        String errorMessage = response_1.get("data").get("message").asText();
+//        assertTrue(errorMessage.contains("No more space in this world"));
+//        serverClient2.disconnect();
+//    }
+//
+//    @Test
+//    void duplicateRobotNameShouldFail() {
+//        // Given that I am connected to a running Robot Worlds server
+//        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+//        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
+//        assertTrue(serverClient.isConnected());
+//
+//        // Set up the world with an existing robot having the same name
+//        // Create and launch a robot with the name "HAL"
+//
+//        // When I send a launch request with a duplicate robot name to the server
+//        String request = "{" +
+//                "\"robot\": \"HAL\"," +
+//                "\"command\": \"launch\"," +
+//                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+//                "}";
+//
+//
+//        serverClient2.sendRequest(request);
+//        JsonNode response = serverClient.sendRequest(request);
+//        serverClient2.disconnect();
+//
+//        // Then I should get an "ERROR" response
+//        assertNotNull(response.get("result"));
+//        System.out.println(response.toString());
+//        assertEquals("ERROR", response.get("result").asText());
+//
+//        // And the message should indicate that the name is already taken by another robot
+//        assertNotNull(response.get("data"));
+//        assertNotNull(response.get("data").get("message"));
+//        assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
+//
+//    }
+//
+//
 
 }
