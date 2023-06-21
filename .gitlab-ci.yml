@@ -36,7 +36,7 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
     - mvn clean
     - mvn compile
-    - java -jar reference-server-0.2.3.jar
+    - java -jar reference-server-0.2.3.jar &
 
  
 
