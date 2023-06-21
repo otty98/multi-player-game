@@ -58,6 +58,7 @@ public class ClientHandler implements Runnable {
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
+
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
@@ -89,6 +90,7 @@ public class ClientHandler implements Runnable {
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
                 closeEverything(socket, bufferedReader, bufferedWriter);
+                System.out.println("client disconnected");
                 break;
             }
             // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
@@ -100,7 +102,7 @@ public class ClientHandler implements Runnable {
         Robot robot = this.world.getRobotByName(this.clientUsername);
         if (requestMessage instanceof invalidRequestMessage){
             Map<String, Object> mapData = new HashMap<>();
-            mapData.put("message", "Unsupported Command");
+            mapData.put("message", "Unsupported command");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
         }
         else if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
@@ -123,6 +125,7 @@ public class ClientHandler implements Runnable {
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
                 this.clientUsername = (String) requestMessage.getRobot();
+                System.out.println("client username "+clientUsername);
             }
         }
 
@@ -184,6 +187,10 @@ public class ClientHandler implements Runnable {
             }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+        world.removeRobot(world.getRobotByName(this.clientUsername));
+        for(Robot robot: world.getRobots()){
+            System.out.println("still in the world "+ robot.getRobotName());
         }
     }
 

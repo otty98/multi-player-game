@@ -18,7 +18,6 @@ class RobotStateTest {
     @BeforeEach
     void connectToServer(){
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
-        stateCommandShouldSucceed();
     }
 
     @AfterEach
@@ -35,7 +34,7 @@ class RobotStateTest {
          String Launchrequest = "{" +
          "\"robot\": \"HAL\"," +
          "\"command\": \"launch\"," +
-         "\"arguments\": [\"shooter\",\"5\",\"5\"]" +
+         "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
          "}";
 
          String request = "{" +
@@ -47,6 +46,7 @@ class RobotStateTest {
         // Send the launch request to the server
         serverClient.sendRequest(Launchrequest);
         JsonNode response = serverClient.sendRequest(request);
+        System.out.println("valid state response = "+response);
 
         // Check if the launch request was successful
         assertNotNull(response.get("result"));
@@ -58,15 +58,20 @@ class RobotStateTest {
     void invalidStateRequestShouldFail() {
         // Given that I am connected to a running Robot Worlds server
         assertTrue(serverClient.isConnected());
-
+        String Launchrequest = "{" +
+                "\"robot\": \"HAL\"," +
+                "\"command\": \"launch\"," +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}";
         // When I request the state of the robot with an invalid ID or name
         String request = "{" +
                 "\"robot\": \"InvalidRobot\"," +
                 "\"command\": \"state\"," +
                 "\"arguments\": []" +
                 "}";
+        serverClient.sendRequest(Launchrequest);
         JsonNode response = serverClient.sendRequest(request);
-
+        System.out.println("invalid state response = "+response);
         // Then I should receive an "ERROR" response
         assertNotNull(response.get("result"));
         assertEquals("ERROR", response.get("result").asText());

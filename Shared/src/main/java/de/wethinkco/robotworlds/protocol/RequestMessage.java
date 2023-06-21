@@ -77,7 +77,7 @@ public abstract class RequestMessage {
             case "repair":
                 return new RepairRequestMessage(robot);
             case "launch":
-                return new LaunchRequestMessage(robot, args);
+                return new LaunchRequestMessage(splitCommands[2], args);
             case "shutdown":
             case "quit":
             case "off":

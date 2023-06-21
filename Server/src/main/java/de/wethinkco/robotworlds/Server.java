@@ -24,7 +24,7 @@ import java.util.Scanner;
  */
 public class Server implements Runnable {
 
-    private static final int PORT = 9000;
+    private static final int PORT = 5000;
     private final ServerSocket serverSocket;
     private World world;
 
@@ -37,7 +37,6 @@ public class Server implements Runnable {
     }
 
     public static void main(String[] args) throws IOException {
-        System.out.println(args);
         ServerSocket serverSocket = new ServerSocket(PORT);
         Server server = new Server(serverSocket);
         Thread serverThread = new Thread(server);

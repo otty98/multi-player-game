@@ -4,6 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.*;
+
+import javax.imageio.IIOException;
+import java.io.IOException;
+import java.lang.Runtime;
 /**
  * As a player
  * I want to launch my robot in the online robot world
@@ -17,6 +21,8 @@ class LaunchRobotTests {
 
     @BeforeEach
     void connectToServer(){
+
+
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
     }
 
@@ -26,9 +32,11 @@ class LaunchRobotTests {
     }
     @Test
     void validLaunchShouldSucceed(){
+
         // Given that I am connected to a running Robot Worlds server
-        // And the world is of size 1x1 (The world is configured or hardcoded to this size)
+        // And the world is of size 2x2 (The world is configured or hardcoded to this size)
         assertTrue(serverClient.isConnected());
+
         // When I send a valid launch request to the server
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
@@ -57,6 +65,7 @@ class LaunchRobotTests {
     }
     @Test
     void invalidLaunchShouldFail(){
+
         // Given that I am connected to a running Robot Worlds server
         assertTrue(serverClient.isConnected());
 
@@ -81,6 +90,7 @@ class LaunchRobotTests {
 
     @Test
     void worldFullyOccupiedShouldFail() {
+
         // Given that I am connected to a running Robot Worlds server
         RobotWorldClient serverClient2 = new RobotWorldJsonClient();
         serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
@@ -139,7 +149,7 @@ class LaunchRobotTests {
     
         serverClient2.sendRequest(request);
         JsonNode response = serverClient.sendRequest(request);
-    
+        serverClient2.disconnect();
 
         // Then I should get an "ERROR" response
         assertNotNull(response.get("result"));
@@ -150,7 +160,7 @@ class LaunchRobotTests {
         assertNotNull(response.get("data"));
         assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
-        serverClient2.disconnect();
+
     }
 
 
