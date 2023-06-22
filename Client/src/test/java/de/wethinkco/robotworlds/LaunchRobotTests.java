@@ -87,7 +87,7 @@ class LaunchRobotTests {
 
         // Then I should get an error response
         assertNotNull(response.get("result"));
-        assertEquals("OK", response.get("result").asText());
+        assertEquals("ERROR", response.get("result").asText());
 
         // And the message "Unsupported command"
         assertNotNull(response.get("data"));
