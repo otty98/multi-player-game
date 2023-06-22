@@ -22,6 +22,7 @@ public class Car {
     public Car(){
 
     }
+
     public void setColour(String colour){
         this.color = colour;
     }
@@ -49,11 +50,10 @@ public class Car {
     public static void main(String[] args) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
 
-        Car car = new Car("Black", "BMW");
-        car.setPrice(1000);
+        String json =  "{\"type\":\"VW\",\"price\":677,\"colour\":\"Black\"}";
+        Car car = objectMapper.readValue(json, Car.class);
 
-        String carString = objectMapper.writeValueAsString(car);
-        System.out.println(carString);
+
 
         System.out.println(car.getColour());
         System.out.println(car.getType());

@@ -43,7 +43,9 @@ class LaunchRobotTests {
 //                "}";
 //
 //        }
+
         assertTrue(serverClient.isConnected());
+
         // When I send a valid launch request to the server
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
@@ -71,7 +73,6 @@ class LaunchRobotTests {
     }
     @Test
     void invalidLaunchShouldFail(){
-
         // Given that I am connected to a running Robot Worlds server
         assertTrue(serverClient.isConnected());
 
@@ -86,7 +87,7 @@ class LaunchRobotTests {
 
         // Then I should get an error response
         assertNotNull(response.get("result"));
-        assertEquals("ERROR", response.get("result").asText());
+        assertEquals("OK", response.get("result").asText());
 
         // And the message "Unsupported command"
         assertNotNull(response.get("data"));

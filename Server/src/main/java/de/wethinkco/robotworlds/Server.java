@@ -24,7 +24,7 @@ import java.util.Scanner;
  */
 public class Server implements Runnable {
 
-    private static final int PORT = 5000;
+    private static int PORT = 5000;
     private final ServerSocket serverSocket;
     private World world;
 
@@ -37,7 +37,13 @@ public class Server implements Runnable {
     }
 
     public static void main(String[] args) throws IOException {
+        if(args.length > 0){
+            if(args[0].equalsIgnoreCase("-p")){
+                PORT = Integer.parseInt(args[1]);
+            }
+        }
         ServerSocket serverSocket = new ServerSocket(PORT);
+        System.out.println("Server running on port "+ PORT);
         Server server = new Server(serverSocket);
         Thread serverThread = new Thread(server);
         serverThread.start();
@@ -111,7 +117,9 @@ public class Server implements Runnable {
             // String projectRootPath = System.getProperty("user.dir");
             // String configFilePath = projectRootPath.concat("/Configuration.json");
             String configFilePath = Paths.get("Server","src", "Configuration.json").toString();
+
             ServerConfig serverConfig = mapper.readValue(Paths.get(configFilePath).toFile(), ServerConfig.class);
+            System.out.println(serverConfig.getGridSize()+" "+ serverConfig.getRobotVisionField());
             return serverConfig;
         } catch (Exception ex) {
             System.out.println("Failed to read from Server Config: " + ex.getMessage());
