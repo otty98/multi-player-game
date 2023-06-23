@@ -187,9 +187,7 @@ class LaunchRobotTests {
                 "}";
         serverClient.sendRequest(setupRequest);
 
-
-
-
+        // List of clients
         List<RobotWorldClient> robotWorldClients = new ArrayList<>();
 
         for (int i = 0; i < 8; i++) { // Launch 8 robots into the world
@@ -212,8 +210,8 @@ class LaunchRobotTests {
                 "}";
         JsonNode response = serverClient.sendRequest(launchRequest);
 
-        for (RobotWorldClient x :robotWorldClients){
-            x.disconnect(); // disconnect each client
+        for (RobotWorldClient eachClient :robotWorldClients){
+            eachClient.disconnect(); // disconnect each client
         }
 
         // Then I should get an "ERROR" response
