@@ -34,12 +34,12 @@ public class RobotLookTests {
 
     @Test
     public void EmptyWorldLookTest(){
-        try {
-            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
-        }
-        catch (IOException e){
-            System.out.println("invalid command "+ e.getMessage() );
-        };
+//        try {
+//            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
+//        }
+//        catch (IOException e){
+//            System.out.println("invalid command "+ e.getMessage() );
+//        };
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
@@ -66,51 +66,45 @@ public class RobotLookTests {
 //        serverClient.disconnect();
     }
 
-//    @Test
-//    public void RobotInViewTest(){
-//
-//        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
-//        try {
-//            RobotClient robot2 = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
-//
-//            String LaunchRequest = "{" +
-//                    "  \"robot\": \"Max\"," +
-//                    "  \"command\": \"launch\"," +
-//                    "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
-//                    "}";
-//            robot2.sendToServer(LaunchRequest);
-//            robot2.listenForMessage();
-//
-//            robot2.sendToServer("{" +
-//                    "  \"robot\": \"Max\"," +
-//                    "  \"command\": \"forward\"," +
-//                    "  \"arguments\": [1]" +
-//                    "}");
-//            robot2.listenForMessage();
-//        }
-//        catch (IOException e){
-//            System.out.println("run server before testing");
-//        };
-//
-//        String request = "{" +
-//                "  \"robot\": \"HAL\"," +
-//                "  \"command\": \"look\"," +
-//                "  \"arguments\": []" +
-//                "}";
-//
-//        serverClient.sendToServer(request);
-//        String response = serverClient.listenForMessage();
-//        JSONObject json = new JSONObject(response);
-//
-//        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
-//
-//        //converting element in array into json object
-//        JSONObject robotInview = objectsInView.getJSONObject(0);
-//
-//        //assertion tests
-//        assertTrue(objectsInView.length() >= 1);
-//        assertEquals(robotInview.getString("type"), "robot");
-//        assertEquals(1, robotInview.getBigInteger("distance"));
-//
-//    }
+    /**Given a world of size 2x2
+    and the world has an obstacle at coordinate [0,1]
+    and I have successfully launched a robot into the world
+    When I ask the robot to look
+    Then I should get an response back with an object of type OBSTACLE at a distance of 1 step.*/
+    @Test
+    public void SeeAnObstacle(){
+
+        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
+        try {
+
+            robot2.sendToServer("{" +
+                    "  \"robot\": \"Max\"," +
+                    "  \"command\": \"forward\"," +
+                    "  \"arguments\": [1]" +
+                    "}");
+
+
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"look\"," +
+                "  \"arguments\": []" +
+                "}";
+
+        serverClient.sendToServer(request);
+        String response = serverClient.listenForMessage();
+        JSONObject json = new JSONObject(response);
+
+        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+
+        //converting element in array into json object
+        JSONObject robotInview = objectsInView.getJSONObject(0);
+
+        //assertion tests
+        assertTrue(objectsInView.length() >= 1);
+        assertEquals(robotInview.getString("type"), "robot");
+        assertEquals(1, robotInview.getBigInteger("distance"));
+
+    }
+
+
 }
