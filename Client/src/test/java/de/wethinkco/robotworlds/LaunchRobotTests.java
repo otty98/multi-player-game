@@ -3,11 +3,15 @@ package de.wethinkco.robotworlds;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import de.wethinkco.robotworlds.protocol.robots.Robot;
 import org.junit.jupiter.api.*;
 
 import javax.imageio.IIOException;
 import java.io.IOException;
 import java.lang.Runtime;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * As a player
  * I want to launch my robot in the online robot world
@@ -170,7 +174,57 @@ class LaunchRobotTests {
         assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
 
     }
+    @Test
+    void worldWithObstacleIsFullShouldFail() {
+        // Given that I am connected to a running Robot Worlds server
+        assertTrue(serverClient.isConnected());
+
+        // Set up the world with a 2x2 size and an obstacle at coordinate [1,1]
+        String setupRequest = "{" +
+                "\"robot\": \"HAL\"," +
+                "\"command\": \"launch\"," +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}";
+        serverClient.sendRequest(setupRequest);
 
 
+
+
+        List<RobotWorldClient> robotWorldClients = new ArrayList<>();
+
+        for (int i = 0; i < 8; i++) { // Launch 8 robots into the world
+            RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+            serverClient2.connect(DEFAULT_IP, DEFAULT_PORT); //create new client in the loop
+            String launchRequest = "{" +
+                    "\"robot\": \"HAL"+i+" \"," +
+                    "\"command\": \"launch\"," +
+                    "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                    "}";
+            robotWorldClients.add(serverClient2);} // add each client to list
+
+
+
+        // When I attempt to launch one more robot
+        String launchRequest = "{" +
+                "\"robot\": \"Tom\"," +
+                "\"command\": \"launch\"," +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}";
+        JsonNode response = serverClient.sendRequest(launchRequest);
+
+        for (RobotWorldClient x :robotWorldClients){
+            x.disconnect(); // disconnect each client
+        }
+
+        // Then I should get an "ERROR" response
+        assertNotNull(response.get("result"));
+        assertEquals("ERROR", response.get("result").asText());
+
+        // And the message should indicate that there is no available space for launching a new robot
+        assertNotNull(response.get("data"));
+        assertTrue(response.get("data").has("message"));
+        String errorMessage = response.get("data").get("message").asText();
+        assertTrue(errorMessage.contains("No more space in this world"));
+    }
 
 }
