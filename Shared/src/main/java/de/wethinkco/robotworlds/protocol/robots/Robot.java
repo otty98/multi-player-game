@@ -54,7 +54,8 @@ public class Robot implements IWorldObject {
         this.position = new ArrayList<>();
         this.position.add(0);
         this.position.add(0); //Position gets randomly generated inside LaunchRequestMessage
-        generateRandomDirection(); // Randomly generated
+//        generateRandomDirection(); // Randomly generated
+        this.direction = "NORTH";
         this.shots = 0; //Based on class
         this.shields = 10; //Based on config
         this.status = RobotStatus.NORMAL;
@@ -172,6 +173,13 @@ public class Robot implements IWorldObject {
         this.position.set(0,x);
         this.position.set(1,y);
         this.robotPosition = new Position(x,y);
+    }
+
+    public void setFixedPosition(World world){
+        this.position.set(0,0);
+        this.position.set(1,0);
+        this.robotPosition = new Position(0,0);
+
     }
 
     public void generateRandomDirection(){
