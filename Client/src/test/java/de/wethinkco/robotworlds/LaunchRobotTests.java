@@ -122,6 +122,7 @@ class LaunchRobotTests {
 
         serverClient2.sendRequest(request);
         JsonNode response_1 = serverClient.sendRequest(request1);
+        serverClient2.disconnect();
         System.out.println(response_1);
 
         // Then I should get an "ERROR" response
@@ -133,7 +134,7 @@ class LaunchRobotTests {
         assertTrue(response_1.get("data").has("message"));
         String errorMessage = response_1.get("data").get("message").asText();
         assertTrue(errorMessage.contains("No more space in this world"));
-        serverClient2.disconnect();
+
     }
 
     @Test

@@ -78,9 +78,10 @@ public class ClientHandler implements Runnable {
 
                 if (jsonFromClient == null) {
                     System.out.println("Hello world");
+                    world.removeRobot(world.getRobotByName(this.clientUsername));
                     closeEverything(socket, bufferedReader, bufferedWriter);
                     System.out.println("username "+clientUsername);
-                    world.removeRobot(world.getRobotByName(this.clientUsername));
+
 //                    Map<String, Object> mapData = new HashMap<>();
 //                    mapData.put("message", "Unsupported command");
 //                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
