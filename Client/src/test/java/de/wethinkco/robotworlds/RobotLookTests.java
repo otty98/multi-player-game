@@ -39,7 +39,7 @@ public class RobotLookTests {
 //        }
 //        catch (IOException e){
 //            System.out.println("invalid command "+ e.getMessage() );
-//        }
+//        }t);
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
