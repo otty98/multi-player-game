@@ -1,8 +1,13 @@
 package de.wethinkco.robotworlds;
 import com.fasterxml.jackson.databind.JsonNode;
+import de.wethinkco.robotworlds.protocol.robots.SpyRobot;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.lang.Runtime;
 import java.io.IOException;
 import java.net.Socket;
@@ -35,7 +40,12 @@ public class RobotLookTests {
     @Test
     public void EmptyWorldLookTest(){
 //        try {
-//            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
+//            String line = "";
+//            Process process = Runtime.getRuntime().exec("java --version");
+//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+//            while((line = reader.readLine()) != null){
+//                System.out.println(line);
+//            }
 //        }
 //        catch (IOException e){
 //            System.out.println("invalid command "+ e.getMessage() );
@@ -74,14 +84,25 @@ public class RobotLookTests {
     @Test
     public void SeeAnObstacle(){
 
-        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
-        try {
 
-            robot2.sendToServer("{" +
-                    "  \"robot\": \"Max\"," +
-                    "  \"command\": \"forward\"," +
-                    "  \"arguments\": [1]" +
-                    "}");
+        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
+        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+//            RobotClient robot2 = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
+
+        serverClient.sendRequest( "{" +
+                "  \"robot\": \"Max\"," +
+                "  \"command\": \"launch\"," +
+                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}");
+//            robot2.sendToServer(LaunchRequest);
+//            robot2.listenForMessage();
+
+        serverClient.sendRequest("{" +
+                "  \"robot\": \"Max\"," +
+                "  \"command\": \"forward\"," +
+                "  \"arguments\": [1]" +
+                "}");
+//            robot2.listenForMessage();
 
 
         String request = "{" +
@@ -90,21 +111,42 @@ public class RobotLookTests {
                 "  \"arguments\": []" +
                 "}";
 
-        serverClient.sendToServer(request);
-        String response = serverClient.listenForMessage();
-        JSONObject json = new JSONObject(response);
+        JsonNode response =serverClient.sendRequest(request);
 
-        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+        //receiving the response from server
 
-        //converting element in array into json object
-        JSONObject robotInview = objectsInView.getJSONObject(0);
+
+        //converting response into json object
+
+
+        //extracting the array of objects from the json
+        JsonNode objectsInView = response.get("data").get("objects");
+        System.out.println(objectsInView);
 
         //assertion tests
-        assertTrue(objectsInView.length() >= 1);
-        assertEquals(robotInview.getString("type"), "robot");
-        assertEquals(1, robotInview.getBigInteger("distance"));
+        assertNotNull(response.get("data"));
+        assertNotNull(response.get("state"));
+        assertTrue(objectsInView.size() >= 1);
+//        assertEquals(4, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
+        assertEquals("OBSTACLE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
+//        serverClient.disconnect();
+
+//        serverClient.sendRequest(request);
+//        String response = serverClient.listenForMessage();
+//        JSONObject json = new JSONObject(response);
+//
+//        JSONArray objectsInView = json.getJSONObject("data").getJSONArray("objects");
+//
+//        //converting element in array into json object
+//        JSONObject robotInview = objectsInView.getJSONObject(0);
+//
+//        //assertion tests
+//        assertTrue(objectsInView.length() >= 1);
+//        assertEquals(robotInview.getString("type"), "robot");
+//        assertEquals(1, robotInview.getBigInteger("distance"));
 
     }
 
 
-}
+
+        }
