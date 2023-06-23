@@ -34,12 +34,12 @@ public class RobotLookTests {
 
     @Test
     public void EmptyWorldLookTest(){
-//        try {
-//            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
-//        }
-//        catch (IOException e){
-//            System.out.println("invalid command "+ e.getMessage() );
-//        }t);
+        try {
+            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
+        }
+        catch (IOException e){
+            System.out.println("invalid command "+ e.getMessage() );
+        };
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
@@ -56,13 +56,14 @@ public class RobotLookTests {
 
         //extracting the array of objects from the json
         JsonNode objectsInView = response.get("data").get("objects");
+        System.out.println(objectsInView);
 
         //assertion tests
         assertNotNull(response.get("data"));
         assertNotNull(response.get("state"));
-        assertEquals(4, objectsInView.size()); // only 4 edges should be found
-        assertEquals("EDGE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else
-        serverClient.disconnect();
+        assertEquals(4, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
+        assertEquals("EDGE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
+//        serverClient.disconnect();
     }
 
 //    @Test
