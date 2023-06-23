@@ -192,13 +192,15 @@ class LaunchRobotTests {
 
         for (int i = 0; i < 8; i++) { // Launch 8 robots into the world
             RobotWorldClient serverClient2 = new RobotWorldJsonClient();
-            serverClient2.connect(DEFAULT_IP, DEFAULT_PORT); //create new client in the loop
+            serverClient2.connect(DEFAULT_IP, DEFAULT_PORT);
             String launchRequest = "{" +
-                    "\"robot\": \"HAL"+i+" \"," +
+                    "\"robot\": \"HAL" + i + " \"," +
                     "\"command\": \"launch\"," +
                     "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                     "}";
-            robotWorldClients.add(serverClient2);} // add each client to list
+            serverClient2.sendRequest(launchRequest);
+            robotWorldClients.add(serverClient2);
+        }
 
 
 
@@ -210,8 +212,9 @@ class LaunchRobotTests {
                 "}";
         JsonNode response = serverClient.sendRequest(launchRequest);
 
-        for (RobotWorldClient eachClient :robotWorldClients){
-            eachClient.disconnect(); // disconnect each client
+        // Disconnect each client
+        for (RobotWorldClient eachClient : robotWorldClients) {
+            eachClient.disconnect();
         }
 
         // Then I should get an "ERROR" response
