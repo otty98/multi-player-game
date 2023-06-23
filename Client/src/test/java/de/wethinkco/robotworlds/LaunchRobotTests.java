@@ -175,7 +175,7 @@ class LaunchRobotTests {
 
     }
     @Test
-    void worldWithObstacleIsFullShouldFail() {
+    void worldWithoutObstacleIsFullShouldFail() {
         // Given that I am connected to a running Robot Worlds server
         assertTrue(serverClient.isConnected());
 
