@@ -4,18 +4,25 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.*;
+
+import java.util.Random;
+
 /**
  * As a player
  * I want to launch my robot in the online robot world
  * So that I can break the record for the most robot kills
  */
 class LaunchRobotTests {
+    Random random = new Random();
     private final static int DEFAULT_PORT = 5000;
     private final static String DEFAULT_IP = "localhost";
     private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
+   
+    
 
     @BeforeEach
+    
     void connectToServer(){
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
     }
@@ -55,8 +62,12 @@ class LaunchRobotTests {
         // And I should also get the state of the robot
         assertNotNull(response.get("state"));
     }
+
+    
+    
+
     @Test
-    void invalidLaunchShouldFail(){
+    public void invalidLaunchShouldFail(){
         // Given that I am connected to a running Robot Worlds server
         assertTrue(serverClient.isConnected());
 
@@ -80,15 +91,25 @@ class LaunchRobotTests {
     }
 
     @Test
-    void worldFullyOccupiedShouldFail() {
+    public void worldFullyOccupiedShouldFail() {
         // Given that I am connected to a running Robot Worlds server
         RobotWorldClient serverClient2 = new RobotWorldJsonClient();
-        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
-
+        serverClient2.connect(DEFAULT_IP, DEFAULT_PORT);
         assertTrue(serverClient.isConnected());
 
         // Simulate a world fully occupied by other robots
         // Set up the world with robots occupying all available spaces
+        for (int i = 0; i < 9; i++) {
+            RobotWorldClient client = new RobotWorldJsonClient();
+            client.connect(DEFAULT_IP, DEFAULT_PORT);
+            String request = "{" +
+                    "\"robot\": \"Robot" + i + "\"," +
+                    "\"command\": \"launch\"," +
+                    "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                    "}";
+            client.sendRequest(request);
+            // client.disconnect();
+        }
 
         // When I send a launch request to the server
         String request = "{" +
@@ -96,26 +117,19 @@ class LaunchRobotTests {
                 "\"command\": \"launch\"," +
                 "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
-
-        String request1 = "{" +
-                "\"robot\": \"HALS\"," +
-                "\"command\": \"launch\"," +
-                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
-                "}";
-
-        serverClient2.sendRequest(request);
-        JsonNode response_1 = serverClient.sendRequest(request1);
-        System.out.println(response_1);
+        JsonNode response = serverClient.sendRequest(request);
+        System.out.println(response);
 
         // Then I should get an "ERROR" response
-        assertNotNull(response_1.get("result"));
-        assertEquals("ERROR", response_1.get("result").asText());
+        assertNotNull(response.get("result"));
+        assertEquals("ERROR", response.get("result").asText());
 
         // And the message should indicate that there is no available space for launching a new robot
-        assertNotNull(response_1.get("data"));
-        assertTrue(response_1.get("data").has("message"));
-        String errorMessage = response_1.get("data").get("message").asText();
+        assertNotNull(response.get("data"));
+        assertTrue(response.get("data").has("message"));
+        String errorMessage = response.get("data").get("message").asText();
         assertTrue(errorMessage.contains("No more space in this world"));
+
         serverClient2.disconnect();
     }
 
@@ -152,7 +166,6 @@ class LaunchRobotTests {
         assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
         serverClient2.disconnect();
     }
-
 
 
 }
