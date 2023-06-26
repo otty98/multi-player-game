@@ -2,6 +2,7 @@ package de.wethinkco.robotworlds.protocol;
 
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.protocol.world.World;
+import org.codehaus.jackson.annotate.JsonIgnore;
 import org.codehaus.jackson.annotate.JsonSubTypes;
 import org.codehaus.jackson.annotate.JsonTypeInfo;
 
@@ -10,7 +11,7 @@ import java.util.List;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.PROPERTY,
+//        include = JsonTypeInfo.As.PROPERTY,
         property = "command"
 )
 @JsonSubTypes({
@@ -77,7 +78,7 @@ public abstract class RequestMessage {
             case "repair":
                 return new RepairRequestMessage(robot);
             case "launch":
-                return new LaunchRequestMessage(robot, args);
+                return new LaunchRequestMessage(splitCommands[2], args);
             case "shutdown":
             case "quit":
             case "off":
@@ -101,6 +102,7 @@ public abstract class RequestMessage {
     public void setRobot(String robot) {
         this.robot = robot;
     }
+    @JsonIgnore
     public String getCommand() {
         return command;
     }

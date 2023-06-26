@@ -42,8 +42,8 @@ public class LaunchRequestMessage extends RequestMessage{
 
         if (target == null){
 
-            Robot newRobot = Robot.createRobot((String) this.getRobot(),
-                    (String) this.getArguments().get(0));
+            Robot newRobot = Robot.createRobot(this.getRobot(),
+                    this.getArguments().get(0).toString());
 
             if (newRobot == null){
                 mapData.put("message", "Invalid make provided");
@@ -56,8 +56,12 @@ public class LaunchRequestMessage extends RequestMessage{
                 // Error message stating that the user already has a robot launched.
                 return new ErrorResponseMessage("ERROR", mapData);
             }
-
-            newRobot.generateRandomPosition(world);
+            if (world.getRobots().size() == 0){
+                newRobot.setFixedPosition(world);
+            }
+            else {
+                newRobot.generateRandomPosition(world);
+            }
 
             world.addRobot(newRobot);
             mapData = mapNewRobot(newRobot);

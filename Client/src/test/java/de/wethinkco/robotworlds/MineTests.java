@@ -1,4 +1,4 @@
-//package de.wethinkco.robotworlds;
+package de.wethinkco.robotworlds;
 //
 //import org.json.JSONObject;
 //import org.junit.jupiter.api.AfterEach;
@@ -11,7 +11,10 @@
 //import static org.junit.jupiter.api.Assertions.assertEquals;
 //import static org.junit.jupiter.api.Assertions.assertNotNull;
 //
-//public class MineTests {
+
+
+
+// public class MineTests {
 //    private final static int DEFAULT_PORT = 9000;
 //    private final static String DEFAULT_IP = "localhost";
 //    private RobotClient serverClient;

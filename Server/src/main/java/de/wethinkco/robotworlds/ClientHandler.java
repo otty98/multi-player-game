@@ -58,6 +58,7 @@ public class ClientHandler implements Runnable {
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
+
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
@@ -75,9 +76,12 @@ public class ClientHandler implements Runnable {
                 jsonFromClient = bufferedReader.readLine();
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
-                if (jsonFromClient.equalsIgnoreCase("null")) {
+                if (jsonFromClient == null) {
                     System.out.println("Hello world");
+                    world.removeRobot(world.getRobotByName(this.clientUsername));
                     closeEverything(socket, bufferedReader, bufferedWriter);
+                    System.out.println("username "+clientUsername);
+
 //                    Map<String, Object> mapData = new HashMap<>();
 //                    mapData.put("message", "Unsupported command");
 //                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
@@ -88,7 +92,10 @@ public class ClientHandler implements Runnable {
                 }
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
+                System.out.println(clientUsername + " from " + this.socket + " disconnected" );
+                world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
+                ;
                 break;
             }
             // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
@@ -100,7 +107,7 @@ public class ClientHandler implements Runnable {
         Robot robot = this.world.getRobotByName(this.clientUsername);
         if (requestMessage instanceof invalidRequestMessage){
             Map<String, Object> mapData = new HashMap<>();
-            mapData.put("message", "Unsupported Command");
+            mapData.put("message", "Unsupported command");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
         }
         else if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
@@ -123,6 +130,7 @@ public class ClientHandler implements Runnable {
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
                 this.clientUsername = (String) requestMessage.getRobot();
+                System.out.println("client username "+clientUsername);
             }
         }
 
@@ -185,6 +193,8 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+
     }
 
     public void sendServerConfig(BufferedWriter bufferedWriter){

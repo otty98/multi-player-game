@@ -42,8 +42,8 @@ public class RobotClient {
             bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
 
-            String serverConfigJson = bufferedReader.readLine();
-            ServerConfig serverConfig = jsonHelper.JsonToServerConfig(serverConfigJson);
+//            String serverConfigJson = bufferedReader.readLine();
+//            ServerConfig serverConfig = jsonHelper.JsonToServerConfig(serverConfigJson);
 
         } catch (IOException e) {
             // Gracefully close everything.
@@ -77,7 +77,7 @@ public class RobotClient {
                 commandString = scanner.nextLine();
 
                 RequestMessage requestMessage = HandleCommand(commandString);
-                System.out.println(requestMessage.toString());
+                System.out.println(requestMessage.getRobot()+" "+ requestMessage.getCommand() + " " + requestMessage.getArguments().toString());
                 //Checks if username is blank and requestMessage is a launch message
                 // Then assigns username if conditions meet
                 checkUsername(requestMessage);

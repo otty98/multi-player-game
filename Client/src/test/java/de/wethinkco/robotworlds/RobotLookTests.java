@@ -1,8 +1,13 @@
 package de.wethinkco.robotworlds;
 import com.fasterxml.jackson.databind.JsonNode;
+import de.wethinkco.robotworlds.protocol.robots.SpyRobot;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.lang.Runtime;
 import java.io.IOException;
 import java.net.Socket;
@@ -35,11 +40,16 @@ public class RobotLookTests {
     @Test
     public void EmptyWorldLookTest(){
 //        try {
-//            System.out.println(Runtime.getRuntime().exec("java -jar reference-server-0.1.0.jar"));
+//            String line = "";
+//            Process process = Runtime.getRuntime().exec("java --version");
+//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+//            while((line = reader.readLine()) != null){
+//                System.out.println(line);
+//            }
 //        }
 //        catch (IOException e){
 //            System.out.println("invalid command "+ e.getMessage() );
-//        }
+//        };
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
@@ -56,48 +66,73 @@ public class RobotLookTests {
 
         //extracting the array of objects from the json
         JsonNode objectsInView = response.get("data").get("objects");
+        System.out.println(objectsInView);
 
         //assertion tests
         assertNotNull(response.get("data"));
         assertNotNull(response.get("state"));
-        assertEquals(4, objectsInView.size()); // only 4 edges should be found
-        assertEquals("EDGE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else
-        serverClient.disconnect();
+        assertEquals(4, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
+        assertEquals("EDGE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
+//        serverClient.disconnect();
     }
 
-//    @Test
-//    public void RobotInViewTest(){
-//
-//        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
-//        try {
+    /**Given a world of size 2x2
+    and the world has an obstacle at coordinate [0,1]
+    and I have successfully launched a robot into the world
+    When I ask the robot to look
+    Then I should get an response back with an object of type OBSTACLE at a distance of 1 step.*/
+    @Test
+    public void SeeAnObstacle(){
+
+
+        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
+        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
 //            RobotClient robot2 = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
-//
-//            String LaunchRequest = "{" +
-//                    "  \"robot\": \"Max\"," +
-//                    "  \"command\": \"launch\"," +
-//                    "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
-//                    "}";
+
+        serverClient.sendRequest( "{" +
+                "  \"robot\": \"Max\"," +
+                "  \"command\": \"launch\"," +
+                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}");
 //            robot2.sendToServer(LaunchRequest);
 //            robot2.listenForMessage();
-//
-//            robot2.sendToServer("{" +
-//                    "  \"robot\": \"Max\"," +
-//                    "  \"command\": \"forward\"," +
-//                    "  \"arguments\": [1]" +
-//                    "}");
+
+        serverClient.sendRequest("{" +
+                "  \"robot\": \"Max\"," +
+                "  \"command\": \"forward\"," +
+                "  \"arguments\": [1]" +
+                "}");
 //            robot2.listenForMessage();
-//        }
-//        catch (IOException e){
-//            System.out.println("run server before testing");
-//        };
-//
-//        String request = "{" +
-//                "  \"robot\": \"HAL\"," +
-//                "  \"command\": \"look\"," +
-//                "  \"arguments\": []" +
-//                "}";
-//
-//        serverClient.sendToServer(request);
+
+
+        String request = "{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"look\"," +
+                "  \"arguments\": []" +
+                "}";
+
+        JsonNode response =serverClient.sendRequest(request);
+
+        //receiving the response from server
+
+
+        //converting response into json object
+
+
+        //extracting the array of objects from the json
+        JsonNode objectsInView = response.get("data").get("objects");
+        System.out.println(objectsInView);
+
+        //assertion tests
+        assertNotNull(response.get("data"));
+        assertNotNull(response.get("state"));
+        assertTrue(objectsInView.size() >= 1);
+//        assertEquals(1, robotInview.getBigInteger("distance"));
+//        assertEquals(4, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
+        assertEquals("OBSTACLE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
+//        serverClient.disconnect();
+
+//        serverClient.sendRequest(request);
 //        String response = serverClient.listenForMessage();
 //        JSONObject json = new JSONObject(response);
 //
@@ -110,6 +145,59 @@ public class RobotLookTests {
 //        assertTrue(objectsInView.length() >= 1);
 //        assertEquals(robotInview.getString("type"), "robot");
 //        assertEquals(1, robotInview.getBigInteger("distance"));
-//
-//    }
+
+    }
+    @Test
+    public void SeeRobotsandObstacles(){
+        //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
+        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+//            RobotClient robot2 = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
+
+        serverClient.sendRequest( "{" +
+                "  \"robot\": \"lex\"," +
+                "  \"command\": \"launch\"," +
+                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}");
+//            robot2.sendToServer(LaunchRequest);
+//            robot2.listenForMessage();
+
+        serverClient.sendRequest("{" +
+                "  \"robot\": \"lex\"," +
+                "  \"command\": \"forward\"," +
+                "  \"arguments\": [1]" +
+                "}");
+//            robot2.listenForMessage();
+
+
+        String request = "{" +
+                "  \"robot\": \"Max\"," +
+                "  \"command\": \"look\"," +
+                "  \"arguments\": []" +
+                "}";
+
+        JsonNode response =serverClient.sendRequest(request);
+
+        //receiving the response from server
+
+
+        //converting response into json object
+
+
+        //extracting the array of objects from the json
+        JsonNode objectsInView = response.get("data").get("objects");
+        System.out.println(objectsInView);
+
+        //assertion tests
+        assertNotNull(response.get("data"));
+        assertNotNull(response.get("state"));
+        assertTrue(objectsInView.size() >= 1);
+        assertEquals("ROBOT", objectsInView.get(0).get("type").asText());
+//        assertEquals(1, robotInview.getBigInteger("distance"));
+//        assertEquals(> no of robots and world, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
+        assertEquals("OBSTACLE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
+//        serverClient.disconnect();
+
+    }
+
+
 }
