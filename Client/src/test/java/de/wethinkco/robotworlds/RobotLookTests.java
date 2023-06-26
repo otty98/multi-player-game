@@ -22,14 +22,18 @@ public class RobotLookTests {
 
     @BeforeEach
     public void connecting(){
-
+        try {
+            String line = "";
+            Process process = Runtime.getRuntime().exec("java -jar reference-server-0.2.3.jar");
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            while((line = reader.readLine()) != null){
+                System.out.println(line);
+            }
+        }
+        catch (IOException e){
+            System.out.println("invalid command "+ e.getMessage() );
+        };
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
-        serverClient.sendRequest("{" +
-                "  \"robot\": \"HAL\"," +
-                "  \"command\": \"launch\"," +
-                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
-                "}");
-
     }
 
     @AfterEach
@@ -39,17 +43,13 @@ public class RobotLookTests {
 
     @Test
     public void EmptyWorldLookTest(){
-//        try {
-//            String line = "";
-//            Process process = Runtime.getRuntime().exec("java --version");
-//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-//            while((line = reader.readLine()) != null){
-//                System.out.println(line);
-//            }
-//        }
-//        catch (IOException e){
-//            System.out.println("invalid command "+ e.getMessage() );
-//        };
+//        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+        serverClient.sendRequest("{" +
+                "  \"robot\": \"HAL\"," +
+                "  \"command\": \"launch\"," +
+                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}");
+
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
