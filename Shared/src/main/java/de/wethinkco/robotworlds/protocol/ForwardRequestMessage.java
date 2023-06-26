@@ -56,8 +56,8 @@ public class ForwardRequestMessage extends RequestMessage {
             else
             {
                 target = target.getUpdatedRobot();
-                mapData.put("message", "Sorry, I cannot go outside my safe zone.");
-                return new SuccessResponseMessage("Blocked", mapData, target);
+                mapData.put("message", "At the "+target.getDirection()+" edge");
+                return new SuccessResponseMessage("OK", mapData, target);
             }
         }
         else if (getArguments().size() > 1)

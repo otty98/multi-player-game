@@ -46,17 +46,19 @@ public class MovementAcceptanceTests {
 
         // Extract relevant information from the JSON object
         JsonNode data = response.get("data");
+        JsonNode state = response.get("state");
         String message = data.get("message").asText();
 
         // Perform assertions to verify the expected behavior
         assertNotNull(data);
+        assertNotNull(state);
         //Then I should get an "OK" response
         //with the message "At the NORTH edge"
         assertEquals("At the NORTH edge", message);
         assertEquals("OK", response.get("result").asText());
         //and the position information returned should be at co-ordinates [0,0]
-        assertEquals(0, data.get("position").get(0).asInt());
-        assertEquals(0, data.get("position").get(1).asInt());
+        assertEquals(0, state.get("position").get(0).asInt());
+        assertEquals(0, state.get("position").get(1).asInt());
     }
 }
 

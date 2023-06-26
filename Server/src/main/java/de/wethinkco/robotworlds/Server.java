@@ -158,6 +158,7 @@ public class Server implements Runnable {
             setHeightAndWidth();
             getConfig();
             world = new World(list);
+            world.setMaxWorldSpace();
             getServerInputs();//method starts a thread for server command inputs
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.

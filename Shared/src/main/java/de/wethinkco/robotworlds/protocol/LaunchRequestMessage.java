@@ -41,6 +41,7 @@ public class LaunchRequestMessage extends RequestMessage{
         Map<String, Object> mapData = new HashMap<>();
 
         if (target == null){
+            System.out.println("this is world size "+ world.getMaxSpace());
 
             Robot newRobot = Robot.createRobot(this.getRobot(),
                     this.getArguments().get(0).toString());
@@ -54,6 +55,12 @@ public class LaunchRequestMessage extends RequestMessage{
                 mapData.put("message", "Too many of you in this world");
 
                 // Error message stating that the user already has a robot launched.
+                return new ErrorResponseMessage("ERROR", mapData);
+            }
+            if (world.getMaxSpace()<=0){
+
+                world.setZeroWorldSpace();
+                mapData.put("message", "No more space in this world");
                 return new ErrorResponseMessage("ERROR", mapData);
             }
             if (world.getRobots().size() == 0){
