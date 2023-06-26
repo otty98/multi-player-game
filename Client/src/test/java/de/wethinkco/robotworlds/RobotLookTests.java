@@ -31,7 +31,7 @@ public class RobotLookTests {
                 command = "java -jar reference-server-0.2.3.jar";
 
             } else {
-                command = "java -jar reference-server-0.2.3.jar -p 5000 -s 100 -o 10,5";
+                command = "java -jar reference-server-0.2.3.jar -p 5000 -s 2 -o 1,1";
             }
 
             Process process = Runtime.getRuntime().exec(command);
