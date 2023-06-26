@@ -101,7 +101,7 @@ public class RobotLookTests {
 
 
         //creating a second connection to server to simulate another robot that should be 1 step infront of the other robot
-        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+
 //            RobotClient robot2 = new RobotClient(new Socket(DEFAULT_IP, DEFAULT_PORT));
 
 //        serverClient.sendRequest( "{" +
@@ -193,7 +193,7 @@ public class RobotLookTests {
                 "}";
 
         JsonNode response =serverClient.sendRequest(request);
-
+        serverClient2.disconnect();
         //receiving the response from server
 
 
