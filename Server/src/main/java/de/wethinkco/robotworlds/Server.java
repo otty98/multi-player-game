@@ -7,6 +7,7 @@ import de.wethinkco.robotworlds.protocol.world.IObstacle;
 import de.wethinkco.robotworlds.protocol.world.ServerConfig;
 import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
 import de.wethinkco.robotworlds.protocol.world.World;
+import picocli.CommandLine;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -22,31 +23,40 @@ import java.util.Scanner;
  * Robots - How many robots are playing
  * Dump - Can see everything that's in the World.
  */
+@CommandLine.Command(
+        name = "server",
+        mixinStandardHelpOptions = true,
+        version = {"Server 1.0"},
+        description = {"Initializes the Robot Worlds Server."}
+)
 public class Server implements Runnable {
-
+//    @CommandLine.Option(
+//            names = {"-s", "--size"},
+//            description = {"sets the world size as a square"}
+//    )
+    @CommandLine.Option(
+            names = {"-p", "--port"},
+            description = {"Sets the port number"}
+    )
     private static int PORT = 5000;
-    private final ServerSocket serverSocket;
+    private ServerSocket serverSocket;
     private World world;
 
     public World getWorld(){
         return world;
     }
 
-    public Server(ServerSocket serverSocket) {
-        this.serverSocket = serverSocket;
+    public Server() {
+
     }
 
     public static void main(String[] args) throws IOException {
-        if(args.length > 0){
-            if(args[0].equalsIgnoreCase("-p")){
-                PORT = Integer.parseInt(args[1]);
-            }
-        }
-        ServerSocket serverSocket = new ServerSocket(PORT);
-        System.out.println("Server running on port "+ PORT);
-        Server server = new Server(serverSocket);
-        Thread serverThread = new Thread(server);
-        serverThread.start();
+
+
+        Server server = new Server();
+        new CommandLine(server).execute(args);
+//        Thread serverThread = new Thread(server);
+//        serverThread.start();
         Scanner in = new Scanner(System.in);
         System.out.println("Enter your command:");
         String command = "";
@@ -70,6 +80,8 @@ public class Server implements Runnable {
     public void startServer() {
         try {
             List<IObstacle> list = new ArrayList<IObstacle>();
+            this.serverSocket = new ServerSocket(PORT);
+            System.out.println("Server running on port "+ PORT);
 
             // Listen for connections (clients to connect) on port 1234.
             IObstacle obstacle = new SquareObstacle(1,1);
