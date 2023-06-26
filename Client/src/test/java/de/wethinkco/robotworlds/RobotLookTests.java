@@ -36,9 +36,9 @@ public class RobotLookTests {
 
             Process process = Runtime.getRuntime().exec(command);
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
+//            while ((line = reader.readLine()) != null) {
+//                System.out.println(line);
+//            }
         } catch (IOException e) {
             System.out.println("Invalid command: " + e.getMessage());
         }
@@ -185,7 +185,7 @@ public class RobotLookTests {
 
 
         String request = "{" +
-                "  \"robot\": \"Max\"," +
+                "  \"robot\": \"lex\"," +
                 "  \"command\": \"look\"," +
                 "  \"arguments\": []" +
                 "}";
