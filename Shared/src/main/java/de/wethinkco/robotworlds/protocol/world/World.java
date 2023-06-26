@@ -4,6 +4,7 @@ import de.wethinkco.robotworlds.protocol.NewPositionResponse;
 import de.wethinkco.robotworlds.protocol.Position;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

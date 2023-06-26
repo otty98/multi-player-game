@@ -21,16 +21,35 @@ public class RobotLookTests {
     private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
     @BeforeEach
-    public void connecting(){
+    public void connecting(TestInfo testInfo) {
+        String testCase = testInfo.getDisplayName();
+        try {
+            String line = "";
+            String command;
 
+            if (testCase.equals("EmptyWorldLookTest")) {
+                command = "java -jar reference-server-0.2.3.jar";
+
+            } else {
+                command = "java -jar reference-server-0.2.3.jar -p 5000 -s 100 -o 10,5";
+            }
+
+            Process process = Runtime.getRuntime().exec(command);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Invalid command: " + e.getMessage());
+        }
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
         serverClient.sendRequest("{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"launch\"," +
                 "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}");
-
     }
+
 
     @AfterEach
     public void disconnect(){
@@ -39,17 +58,13 @@ public class RobotLookTests {
 
     @Test
     public void EmptyWorldLookTest(){
-//        try {
-//            String line = "";
-//            Process process = Runtime.getRuntime().exec("java --version");
-//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-//            while((line = reader.readLine()) != null){
-//                System.out.println(line);
-//            }
-//        }
-//        catch (IOException e){
-//            System.out.println("invalid command "+ e.getMessage() );
-//        };
+//        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+//        serverClient.sendRequest("{" +
+//                "  \"robot\": \"HAL\"," +
+//                "  \"command\": \"launch\"," +
+//                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+//                "}");
+
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
