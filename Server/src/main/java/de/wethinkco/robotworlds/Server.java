@@ -41,6 +41,11 @@ public class Server implements Runnable {
     private static int PORT = 5000;
     private ServerSocket serverSocket;
     private World world;
+    @CommandLine.Option(
+            names = {"-o", "--obstacle"},
+            description = {"Sets the obstacle position"}
+    )
+    private String obstaclePos = "none";
 
     public World getWorld(){
         return world;
@@ -76,16 +81,33 @@ public class Server implements Runnable {
         }
         server.closeServerSocket();
     }
-
+    public List<IObstacle> SetObstacles(){
+        List<IObstacle> list = new ArrayList<IObstacle>();
+        if (obstaclePos.equalsIgnoreCase("none")){
+        }
+        else{
+            String[] obstaclePosition = obstaclePos.split(",");
+            try{
+                int obsX = Integer.parseInt(obstaclePosition[0]);
+                int obsY = Integer.parseInt(obstaclePosition[1]);
+                IObstacle obstacle = new SquareObstacle(obsX,obsY);
+                list.add(obstacle);
+                System.out.println("Obstacle set at position "+obsX+","+obsY);}
+            catch (NumberFormatException | ArrayIndexOutOfBoundsException e){
+                System.out.println("Invalid format for obstacle\nDefaulting to no obstacle.");
+            }
+        }
+        return list;
+    }
     public void startServer() {
         try {
-            List<IObstacle> list = new ArrayList<IObstacle>();
+            ;
             this.serverSocket = new ServerSocket(PORT);
             System.out.println("Server running on port "+ PORT);
 
             // Listen for connections (clients to connect) on port 1234.
-            IObstacle obstacle = new SquareObstacle(1,1);
-            list.add(obstacle);
+
+            List<IObstacle> list = SetObstacles();//checks if obstacles were passed in arguments
             getConfig();
             world = new World(list);
 
