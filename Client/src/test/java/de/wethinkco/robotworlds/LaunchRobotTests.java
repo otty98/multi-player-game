@@ -121,6 +121,132 @@ class LaunchRobotTests {
     }
 
     @Test
+    public void canLaunchAnotherRobot() {
+        // Given a world of size 2x2
+        String request1 = "{" +
+                "\"robot\": \"HAL\"," +
+                "\"command\": \"launch\"," +
+                "\"arguments\": [\"sniper\",\"2\",\"2\"]" +
+                "}";
+        JsonNode response1 = serverClient.sendRequest(request1);
+        System.out.println(response1);
+    
+        // Verify that HAL is successfully launched
+        assertNotNull(response1.get("result"));
+        assertEquals("OK", response1.get("result").asText());
+    
+        // When I launch robot "R2D2" into the world
+        String request2 = "{" +
+                "\"robot\": \"R2D2\"," +
+                "\"command\": \"launch\"" +
+                "}";
+        JsonNode response2 = serverClient.sendRequest(request2);
+        System.out.println(response2);
+    
+        // Then the launch should be successful
+        assertNotNull(response2.get("result"));
+        assertEquals("OK", response2.get("result").asText());
+    
+        // And a randomly allocated position of R2D2 should be returned
+        assertNotNull(response2.get("data"));
+        assertNotNull(response2.get("data").get("position"));
+        assertTrue(response2.get("data").get("position").isArray());
+        assertEquals(2, response2.get("data").get("position").size());
+    
+        int positionX = response2.get("data").get("position").get(0).asInt();
+        int positionY = response2.get("data").get("position").get(1).asInt();
+    
+        assertTrue(positionX >= -1 && positionX <= 1);
+        assertTrue(positionY >= -1 && positionY <= 1);
+    }  // @Test
+    // void launchRobotsWithObstacle() {
+    //     // Given a world of size 2x2
+    //     String setupRequest = "{" +
+    //             "\"robot\": \"HAL\"," +
+    //             "\"command\": \"setup\"," +
+    //             "\"arguments\": [\"2\",\"2\"]" +
+    //             "}";
+    //     serverClient.sendRequest(setupRequest);
+
+    //     // Set up the obstacle at coordinate [1,1]
+    //     String obstacleRequest = "{" +
+    //             "\"robot\": \"HAL\"," +
+    //             "\"command\": \"obstacle\"," +
+    //             "\"arguments\": [\"1\",\"1\"]" +
+    //             "}";
+    //     serverClient.sendRequest(obstacleRequest);
+
+    //     // When I launch 8 robots into the world
+    //     int numberOfRobots = 8;
+    //     for (int i = 0; i < numberOfRobots; i++) {
+    //         String launchRequest = "{" +
+    //                 "\"robot\": \"Robot" + i + "\"," +
+    //                 "\"command\": \"launch\"" +
+    //                 "}";
+    //         JsonNode response = serverClient.sendRequest(launchRequest);
+    //         System.out.println(response);
+
+    //         // Then each robot cannot be in position [1,1]
+    //         assertNotNull(response.get("result"));
+    //         assertEquals("OK", response.get("result").asText());
+
+    //         assertNotNull(response.get("data"));
+    //         assertNotNull(response.get("data").get("position"));
+    //         assertTrue(response.get("data").get("position").isArray());
+    //         assertEquals(2, response.get("data").get("position").size());
+
+    //         int positionX = response.get("data").get("position").get(0).asInt();
+    //         int positionY = response.get("data").get("position").get(1).asInt();
+
+    //         assertNotEquals(1, positionX);
+    //         assertNotEquals(1, positionY);
+    //     }
+    // }  // @Test
+    // void launchRobotsWithObstacle() {
+    //     // Given a world of size 2x2
+    //     String setupRequest = "{" +
+    //             "\"robot\": \"HAL\"," +
+    //             "\"command\": \"setup\"," +
+    //             "\"arguments\": [\"2\",\"2\"]" +
+    //             "}";
+    //     serverClient.sendRequest(setupRequest);
+
+    //     // Set up the obstacle at coordinate [1,1]
+    //     String obstacleRequest = "{" +
+    //             "\"robot\": \"HAL\"," +
+    //             "\"command\": \"obstacle\"," +
+    //             "\"arguments\": [\"1\",\"1\"]" +
+    //             "}";
+    //     serverClient.sendRequest(obstacleRequest);
+
+    //     // When I launch 8 robots into the world
+    //     int numberOfRobots = 8;
+    //     for (int i = 0; i < numberOfRobots; i++) {
+    //         String launchRequest = "{" +
+    //                 "\"robot\": \"Robot" + i + "\"," +
+    //                 "\"command\": \"launch\"" +
+    //                 "}";
+    //         JsonNode response = serverClient.sendRequest(launchRequest);
+    //         System.out.println(response);
+
+    //         // Then each robot cannot be in position [1,1]
+    //         assertNotNull(response.get("result"));
+    //         assertEquals("OK", response.get("result").asText());
+
+    //         assertNotNull(response.get("data"));
+    //         assertNotNull(response.get("data").get("position"));
+    //         assertTrue(response.get("data").get("position").isArray());
+    //         assertEquals(2, response.get("data").get("position").size());
+
+    //         int positionX = response.get("data").get("position").get(0).asInt();
+    //         int positionY = response.get("data").get("position").get(1).asInt();
+
+    //         assertNotEquals(1, positionX);
+    //         assertNotEquals(1, positionY);
+    //     }
+    // }
+
+    @Test
     public void worldFullyOccupiedShouldFail() {
         // Given that I am connected to a running Robot Worlds server
         RobotWorldClient serverClient2 = new RobotWorldJsonClient();
