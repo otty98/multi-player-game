@@ -22,13 +22,45 @@ public class RobotLookTests {
     private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
     @BeforeEach
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
     public void connecting(){
+=======
+=======
+>>>>>>> Stashed changes
+    public void connecting(TestInfo testInfo) {
+        String testCase = testInfo.getDisplayName();
+        try {
+            String line = "";
+            String command;
+
+            if (testCase.equals("EmptyWorldLookTest")) {
+                command = "java -jar reference-server-0.2.3.jar";
+
+            } else {
+                command = "java -jar reference-server-0.2.3.jar -p 5000 -s 100 -o 10,5";
+            }
+
+            Process process = Runtime.getRuntime().exec(command);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Invalid command: " + e.getMessage());
+        }
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
         serverClient.sendRequest("{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"launch\"," +
                 "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}");
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 //        try {
 //            String line = "";
 //            Process process = Runtime.getRuntime().exec("java -jar reference-server-0.2.3.jar");
@@ -41,7 +73,12 @@ public class RobotLookTests {
 //            System.out.println("invalid command "+ e.getMessage() );
 //        };
 //        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
     }
+
 
     @AfterEach
     public void disconnect(){
@@ -51,7 +88,21 @@ public class RobotLookTests {
     @Test
     public void EmptyWorldLookTest(){
 //        serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+=======
+>>>>>>> Stashed changes
+//        serverClient.sendRequest("{" +
+//                "  \"robot\": \"HAL\"," +
+//                "  \"command\": \"launch\"," +
+//                "  \"arguments\": [\"sniper\",\"5\",\"5\"]" +
+//                "}");
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
 
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
