@@ -8,6 +8,7 @@ import org.junit.jupiter.api.*;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.*;
 import java.util.Random;
 
 /**
@@ -320,7 +321,59 @@ class LaunchRobotTests {
         assertNotNull(response.get("data"));
         assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
+
         serverClient2.disconnect();
+
+
+    }
+    @Test
+    void worldWithoutObstacleIsFullShouldFail() {
+        // Given that I am connected to a running Robot Worlds server
+        assertTrue(serverClient.isConnected());
+
+        // Set up the world with a 2x2 size and an obstacle at coordinate [1,1]
+
+
+        // List of clients
+        List<RobotWorldClient> robotWorldClients = new ArrayList<>();
+
+        for (int i = 0; i < 8; i++) { // Launch 8 robots into the world
+            RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+            serverClient2.connect(DEFAULT_IP, DEFAULT_PORT);
+            String launchRequest = "{" +
+                    "\"robot\": \"HAL" + i + " \"," +
+                    "\"command\": \"launch\"," +
+                    "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                    "}";
+            serverClient2.sendRequest(launchRequest);
+            robotWorldClients.add(serverClient2);
+        }
+
+
+
+        // When I attempt to launch one more robot
+        String launchRequest = "{" +
+                "\"robot\": \"Tom\"," +
+                "\"command\": \"launch\"," +
+                "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
+                "}";
+        JsonNode response = serverClient.sendRequest(launchRequest);
+
+        // Disconnect each client
+        for (RobotWorldClient eachClient : robotWorldClients) {
+            eachClient.disconnect();
+        }
+
+        // Then I should get an "ERROR" response
+        assertNotNull(response.get("result"));
+        assertEquals("ERROR", response.get("result").asText());
+
+        // And the message should indicate that there is no available space for launching a new robot
+        assertNotNull(response.get("data"));
+        assertTrue(response.get("data").has("message"));
+        String errorMessage = response.get("data").get("message").asText();
+        assertTrue(errorMessage.contains("No more space in this world"));
+
     }
 
 }

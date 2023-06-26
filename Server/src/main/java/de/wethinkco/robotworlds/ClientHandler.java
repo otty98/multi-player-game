@@ -11,6 +11,7 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * When a client connects the server spawns a thread to handle the client.
@@ -76,7 +77,7 @@ public class ClientHandler implements Runnable {
                 jsonFromClient = bufferedReader.readLine();
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
-                if (jsonFromClient == null) {
+                if (Objects.equals(jsonFromClient, "null")) {
                     System.out.println("Hello world");
                     world.removeRobot(world.getRobotByName(this.clientUsername));
                     closeEverything(socket, bufferedReader, bufferedWriter);
@@ -92,19 +93,23 @@ public class ClientHandler implements Runnable {
                 }
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
+
                 System.out.println(clientUsername + " from " + this.socket + " disconnected" );
                 world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
+
                 ;
                 break;
             }
             // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
         }
+        world.increaseWorldSpace();
     }
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
         ResponseMessage responseMessage = null;
         Robot robot = this.world.getRobotByName(this.clientUsername);
+        System.out.println(this.clientUsername);
         if (requestMessage instanceof invalidRequestMessage){
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "Unsupported command");
@@ -132,16 +137,18 @@ public class ClientHandler implements Runnable {
                 this.clientUsername = (String) requestMessage.getRobot();
                 System.out.println("client username "+clientUsername);
             }
+
         }
 
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
-
+        System.out.println("response "+ jsonToSend);
 
         try {
             this.bufferedWriter.write(jsonToSend);
             this.bufferedWriter.newLine();
             this.bufferedWriter.flush();
         } catch (IOException e) {
+            world.increaseWorldSpace();
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
         // if quit was successful, then close off the connection and remove the clienthandler

@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Random;
 
 public class World {
-
+    private int maxSpace;
     public int getConnectedRobotsSize() {
         return connectedRobots.size();
     }
@@ -38,6 +38,34 @@ public class World {
     public World(List<IObstacle> obstacles){
         this.obstacles = obstacles;
     }
+    public void setZeroWorldSpace(){
+        this.maxSpace = 0;
+    }
+
+    public void increaseWorldSpace(){
+        int maxPoint;
+        if (width == 1){
+            maxPoint = 1;
+        }
+        else{
+            maxPoint = ((width +1) * (width +1));
+        }
+        this.maxSpace = maxPoint-obstacles.size()-connectedRobots.size();
+    }
+
+    public void setMaxWorldSpace(){
+        if(width == 1){
+            this.maxSpace = 1;
+        }
+        else{
+            this.maxSpace = (width +1) * (width +1);
+        }
+        System.out.println(maxSpace);
+    }
+
+    public int getMaxSpace() {
+        return maxSpace;
+    }
 
     public void removeRobot (Robot robot) {
         this.connectedRobots.remove(robot);
@@ -56,7 +84,7 @@ public class World {
         for (int index = 0; index < randomNum; index++) {
             int xCoordinate = random.nextInt(95 - (-width)) + (-width);
             int yCoordinate = random.nextInt(195 - (-height)) + (-height);
-
+            maxSpace -=1;
             obstacleList.add(new SquareObstacle(xCoordinate, yCoordinate));
 //                System.out.println(obstacleList);
         }
@@ -68,7 +96,7 @@ public class World {
     }
 
     public void addRobot(Robot newRobot) {
-
+        maxSpace -=1;
         connectedRobots.add(newRobot);
     }
 
