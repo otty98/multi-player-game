@@ -144,6 +144,7 @@ public class World {
                 }
             }
             for (Robot robot : connectedRobots){
+                System.out.println("Robots: " +robot.getRobotPosition().getX()+","+robot.getRobotPosition().getY());
                 if (robot.isRobotInPath(robotPosition, edgePosition.getPosition()) && robot != target) {
                     robot.setDirectionOfObject(edgePosition.getDirection());
                     list.add(robot);

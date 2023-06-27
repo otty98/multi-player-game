@@ -178,11 +178,11 @@ public class RobotLookTests {
 //            robot2.sendToServer(LaunchRequest);
 //            robot2.listenForMessage();
 
-        serverClient2.sendRequest("{" +
-                "  \"robot\": \"lex\"," +
-                "  \"command\": \"forward\"," +
-                "  \"arguments\": [1]" +
-                "}");
+//        serverClient2.sendRequest("{" +
+//                "  \"robot\": \"lex\"," +
+//                "  \"command\": \"forward\"," +
+//                "  \"arguments\": [1]" +
+//                "}");
 
 
         String request = "{" +

@@ -342,7 +342,7 @@ public class Robot implements IWorldObject {
 
     public boolean isRobotInPath(Position robotPosition, Position edgePosition) {
         if (robotPosition.getX() == edgePosition.getX() && robotPosition.getY() != edgePosition.getY()) {
-            boolean forwardMovement = edgePosition.getY() > robotPosition.getY() ? true : false;
+            boolean forwardMovement = edgePosition.getY() > robotPosition.getY();
             if (forwardMovement) {
                 for (int y = robotPosition.getY(); y <= edgePosition.getY(); y++) {
                     final Position currentPosition = new Position(edgePosition.getX(), y);
