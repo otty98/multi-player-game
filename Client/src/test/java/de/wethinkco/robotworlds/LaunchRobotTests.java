@@ -123,13 +123,15 @@ class LaunchRobotTests {
 
     @Test
     public void canLaunchAnotherRobot() {
+        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
+        serverClient2.connect(DEFAULT_IP,DEFAULT_PORT);
         // Given a world of size 2x2
         String request1 = "{" +
                 "\"robot\": \"HAL\"," +
                 "\"command\": \"launch\"," +
                 "\"arguments\": [\"sniper\",\"2\",\"2\"]" +
                 "}";
-        JsonNode response1 = serverClient.sendRequest(request1);
+        JsonNode response1 = serverClient2.sendRequest(request1);
         System.out.println(response1);
     
         // Verify that HAL is successfully launched
@@ -139,11 +141,12 @@ class LaunchRobotTests {
         // When I launch robot "R2D2" into the world
         String request2 = "{" +
                 "\"robot\": \"R2D2\"," +
-                "\"command\": \"launch\"" +
+                "\"command\": \"launch\"," +
+                "\"arguments\": [\"sniper\",\"2\",\"2\"]" +
                 "}";
         JsonNode response2 = serverClient.sendRequest(request2);
         System.out.println(response2);
-    
+        serverClient2.disconnect();
         // Then the launch should be successful
         assertNotNull(response2.get("result"));
         assertEquals("OK", response2.get("result").asText());
