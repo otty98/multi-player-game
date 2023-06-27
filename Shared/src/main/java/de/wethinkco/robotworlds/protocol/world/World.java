@@ -20,10 +20,10 @@ public class World {
     private final int height = GridSize.getHeight();
 
     private final Position CENTRE = new Position(0, 0);
-    private final int right = width;
-    private final int bottom = -height;
-    private final int top = height;
-    private final int left = -height;
+    private final int right = width/2;
+    private final int bottom = -height/2;
+    private final int top = height/2;
+    private final int left = -height/2;
 
     private final int visibility = RobotVisionField.getVisibility();
 //    private final Random random;
@@ -55,10 +55,10 @@ public class World {
 
     public void setMaxWorldSpace(){
         if(width == 1){
-            this.maxSpace = 1;
+            this.maxSpace = 1 - obstacles.size();
         }
         else{
-            this.maxSpace = (width +1) * (width +1);
+            this.maxSpace = ((width +1) * (width +1)) -obstacles.size();
         }
         System.out.println(maxSpace);
     }

@@ -250,15 +250,15 @@ class LaunchRobotTests {
     @Test
     public void worldFullyOccupiedShouldFail() {
         // Given that I am connected to a running Robot Worlds server
-        RobotWorldClient serverClient2 = new RobotWorldJsonClient();
-        serverClient2.connect(DEFAULT_IP, DEFAULT_PORT);
         assertTrue(serverClient.isConnected());
 
         // Simulate a world fully occupied by other robots
         // Set up the world with robots occupying all available spaces
+        List<RobotWorldClient> clients = new ArrayList<>();
         for (int i = 0; i < 9; i++) {
             RobotWorldClient client = new RobotWorldJsonClient();
             client.connect(DEFAULT_IP, DEFAULT_PORT);
+            clients.add(client);
             String request = "{" +
                     "\"robot\": \"Robot" + i + "\"," +
                     "\"command\": \"launch\"," +
@@ -276,7 +276,10 @@ class LaunchRobotTests {
                 "}";
         JsonNode response = serverClient.sendRequest(request);
         System.out.println(response);
-
+        //disconnect all clients
+        for(RobotWorldClient eachClient: clients ){
+            eachClient.disconnect();
+        }
         // Then I should get an "ERROR" response
         assertNotNull(response.get("result"));
         assertEquals("ERROR", response.get("result").asText());
@@ -287,7 +290,6 @@ class LaunchRobotTests {
         String errorMessage = response.get("data").get("message").asText();
         assertTrue(errorMessage.contains("No more space in this world"));
 
-        serverClient2.disconnect();
     }
 
     @Test

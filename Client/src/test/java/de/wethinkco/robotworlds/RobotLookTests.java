@@ -183,7 +183,6 @@ public class RobotLookTests {
                 "  \"command\": \"forward\"," +
                 "  \"arguments\": [1]" +
                 "}");
-//            robot2.listenForMessage();
 
 
         String request = "{" +

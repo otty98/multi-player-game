@@ -77,9 +77,11 @@ public class ClientHandler implements Runnable {
                 jsonFromClient = bufferedReader.readLine();
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
-                if (Objects.equals(jsonFromClient, "null")) {
+                if (Objects.equals(jsonFromClient, null)) {
                     System.out.println("Hello world");
+
                     world.removeRobot(world.getRobotByName(this.clientUsername));
+                    world.increaseWorldSpace();
                     closeEverything(socket, bufferedReader, bufferedWriter);
                     System.out.println("username "+clientUsername);
 
