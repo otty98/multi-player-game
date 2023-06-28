@@ -22,26 +22,32 @@ public class RobotLookTests {
 
     @BeforeEach
     public void connecting(TestInfo testInfo) {
-//        String testCase = testInfo.getDisplayName();
-//        try {
-//            String line = "";
-//            String command;
-//
-//            if (testCase.equals("EmptyWorldLookTest")) {
-//                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar ";
-//
-//            } else {
-//                command = "java -jar reference-server-0.2.3.jar -p 5000 -s 2 -o 1,1";
+        String testCase = testInfo.getDisplayName();
+        System.out.println(testCase);
+        System.out.println("begin");
+        try {
+
+            String line = "";
+            String command;
+            System.out.println("inside try");
+            if (testCase.trim().equals("EmptyWorldLookTest()")) {
+                System.out.println("inside If");
+                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
+                System.out.println(command);
+                System.out.println("got through");
+
+            } else {
+                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -p 5000 -s 2 -o 1,1";
+            }
+
+            Process process = Runtime.getRuntime().exec(command);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+//            while ((line = reader.readLine()) != null) {
+//                System.out.println(line);
 //            }
-//
-//            Process process = Runtime.getRuntime().exec(command);
-//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-////            while ((line = reader.readLine()) != null) {
-////                System.out.println(line);
-////            }
-//        } catch (IOException e) {
-//            System.out.println("Invalid command: " + e.getMessage());
-//        }
+        } catch (IOException e) {
+            System.out.println("Invalid command: " + e.getMessage());
+        }
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
         serverClient.sendRequest("{" +
                 "  \"robot\": \"HAL\"," +
@@ -178,11 +184,11 @@ public class RobotLookTests {
 //            robot2.sendToServer(LaunchRequest);
 //            robot2.listenForMessage();
 
-//        serverClient2.sendRequest("{" +
-//                "  \"robot\": \"lex\"," +
-//                "  \"command\": \"forward\"," +
-//                "  \"arguments\": [1]" +
-//                "}");
+        serverClient2.sendRequest("{" +
+                "  \"robot\": \"lex\"," +
+                "  \"command\": \"forward\"," +
+                "  \"arguments\": [1]" +
+                "}");
 
 
         String request = "{" +
