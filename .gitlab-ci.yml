@@ -28,7 +28,7 @@ stages:          # List of stages for jobs, and their order of execution
 cache:         # setting cache paths. caching speeds up processing time.
   paths:
     - .m2/repository
-    - target   
+    - target 
 
 
 build-job:       # This job runs in the build stage, which runs first.
@@ -41,10 +41,14 @@ build-job:       # This job runs in the build stage, which runs first.
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   before_script:
-    - java -jar reference-server-0.2.3.jar & # executing the reference server before runing the tests
+    - java -jar reference-server-0.2.3.jar -s 2 & # executing the reference server before runing the tests
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn test
+    - fuser -k 5000/tcp
+
+
+
 
 
 
