@@ -117,9 +117,9 @@ public class ClientHandler implements Runnable {
             mapData.put("message", "Unsupported command");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
         }
-        else if (requestMessage.getRobot().equals("") && !(requestMessage instanceof LaunchRequestMessage)){
+        else if (world.getRobotByName(requestMessage.getRobot()) == null && !(requestMessage instanceof LaunchRequestMessage)){
             Map<String, Object> mapData = new HashMap<>();
-            mapData.put("message", "No robot launched");
+            mapData.put("message", "Robot does not exist.");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
 
         } else if (!(robot == null) && robot.isDead()) {
