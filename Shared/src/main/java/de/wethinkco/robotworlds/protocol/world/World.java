@@ -144,8 +144,10 @@ public class World {
                 }
             }
             for (Robot robot : connectedRobots){
-                System.out.println("Robots: " +robot.getRobotPosition().getX()+","+robot.getRobotPosition().getY());
+                System.out.println("robot checking position" +target.getRobotPosition().getX()+","+target.getRobotPosition().getY());
+                System.out.println("robot being checked " +robot.getRobotName()+ " "+robot.getRobotPosition().getX()+","+robot.getRobotPosition().getY());
                 if (robot.isRobotInPath(robotPosition, edgePosition.getPosition()) && robot != target) {
+                    System.out.println("robot is in path");
                     robot.setDirectionOfObject(edgePosition.getDirection());
                     list.add(robot);
                 }

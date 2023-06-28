@@ -29,7 +29,7 @@ public class JsonHelper {
         RequestMessage message = null;
         try {
             message = mapper.readValue(json, RequestMessage.class);
-            System.out.println(message.getArguments() + " after mapping");
+            System.out.println(message.getArguments()+message.getCommand()+ " after mapping");
         } catch (IOException e) {
             message = new invalidRequestMessage();
 

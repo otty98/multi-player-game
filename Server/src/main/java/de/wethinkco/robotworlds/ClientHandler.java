@@ -95,7 +95,7 @@ public class ClientHandler implements Runnable {
                 }
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
-
+                e.printStackTrace();
                 System.out.println(clientUsername + " from " + this.socket + " disconnected" );
                 world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
@@ -105,13 +105,17 @@ public class ClientHandler implements Runnable {
             }
             // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
         }
+        for(Robot robot: world.getRobots()){
+            System.out.println("Robots left: "+robot.getRobotName());
+        }
         world.increaseWorldSpace();
     }
 
     private void HandleRequestMessage(RequestMessage requestMessage) {
         ResponseMessage responseMessage = null;
+
         Robot robot = this.world.getRobotByName(this.clientUsername);
-        System.out.println(this.clientUsername);
+
         if (requestMessage instanceof invalidRequestMessage){
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "Unsupported command");
@@ -133,7 +137,6 @@ public class ClientHandler implements Runnable {
                 robot.setStatus(RobotStatus.NORMAL);
             }
             responseMessage = requestMessage.execute(robot, this.world);
-
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
                 this.clientUsername = (String) requestMessage.getRobot();
