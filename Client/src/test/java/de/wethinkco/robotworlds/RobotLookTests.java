@@ -30,18 +30,30 @@ public class RobotLookTests {
             String line = "";
             String command;
             System.out.println("inside try");
-            if (testCase.trim().equals("EmptyWorldLookTest()")) {
-                System.out.println("inside If");
-                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
-                System.out.println(command);
-                System.out.println("got through");
-
-            } else {
-                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -p 5000 -s 2 -o 1,1";
-            }
-
+//            if (testCase.trim().equals("EmptyWorldLookTest()")) {
+            System.out.println("inside If");
+            command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
+            System.out.println(command);
+            System.out.println("got through");
             Process process = Runtime.getRuntime().exec(command);
+            System.out.println(process);
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            System.out.println(reader);
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+                }
+
+//            } else {
+//                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -p 5000 -s 2 -o 1,1";
+//                Process process = Runtime.getRuntime().exec(command);
+//                BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+//                while ((line = reader.readLine()) != null) {
+//                    System.out.println(line);
+//                }
+//            }
+
+//            Process process = Runtime.getRuntime().exec(command);
+//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
 //            while ((line = reader.readLine()) != null) {
 //                System.out.println(line);
 //            }
