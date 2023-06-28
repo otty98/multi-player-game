@@ -28,7 +28,7 @@ public class RobotLookTests {
 //            String command;
 //
 //            if (testCase.equals("EmptyWorldLookTest")) {
-//                command = "java -jar reference-server-0.2.3.jar";
+//                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar ";
 //
 //            } else {
 //                command = "java -jar reference-server-0.2.3.jar -p 5000 -s 2 -o 1,1";
@@ -192,7 +192,7 @@ public class RobotLookTests {
                 "}";
 
         JsonNode response =serverClient.sendRequest(request);
-        serverClient2.disconnect();
+//
         //receiving the response from server
 
 
@@ -207,12 +207,14 @@ public class RobotLookTests {
         assertNotNull(response.get("data"));
         assertNotNull(response.get("state"));
         assertTrue(objectsInView.size() >= 1);
+        System.out.println(objectsInView.findValuesAsText("type"));
 //        assertEquals("ROBOT", objectsInView.get(0).get("type").asText());
 //        assertEquals(1, robotInview.getBigInteger("distance"));
 //        assertEquals(> no of robots and world, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
         assertTrue(objectsInView.findValuesAsText("type").contains("OBSTACLE") && objectsInView.findValuesAsText("type").contains("ROBOT"));
 //        assertEquals("OBSTACLE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
 //        serverClient.disconnect();
+//        serverClient2.disconnect();
 
     }
 

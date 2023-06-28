@@ -49,7 +49,7 @@ public class Server implements Runnable {
             names = {"-s", "--size"},
             description = {"Sets the world size as a square"}
     )
-    private int worldSize = 1;
+    private int worldSize = 2;
     private ServerSocket serverSocket;
     private World world;
     private static Server server;
