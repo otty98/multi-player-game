@@ -49,7 +49,7 @@ public class Server implements Runnable {
             names = {"-s", "--size"},
             description = {"Sets the world size as a square"}
     )
-    private int worldSize = 2;
+    private int worldSize = 1;
     private ServerSocket serverSocket;
     private World world;
     private static Server server;
@@ -90,10 +90,7 @@ public class Server implements Runnable {
     }
     public static void main(String[] args) throws IOException {
 
-
         server = new Server();
-
-
         int exit=new CommandLine(server).execute(args);
 //        Thread serverThread = new Thread(server);
 //        serverThread.start();
