@@ -1,0 +1,10 @@
+-------------------------------------------------------------------------------
+Test set: de.wethinkco.robotworlds.MovementAcceptanceTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.004 s <<< FAILURE! - in de.wethinkco.robotworlds.MovementAcceptanceTests
+de.wethinkco.robotworlds.MovementAcceptanceTests.AtEdgeTest  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.MovementAcceptanceTests.connecting(MovementAcceptanceTests.java:21)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.MovementAcceptanceTests.connecting(MovementAcceptanceTests.java:21)
+

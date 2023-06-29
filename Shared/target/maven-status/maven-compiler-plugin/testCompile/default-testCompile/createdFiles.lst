@@ -1,1 +1,4 @@
-de/wethinkco/robotworlds/LaunchRobotTests.class
+de/wethinkco/robotworlds/WorldTest.class
+de/wethinkco/robotworlds/LookTest.class
+de/wethinkco/robotworlds/RobotTest.class
+de/wethinkco/robotworlds/StateTest.class
