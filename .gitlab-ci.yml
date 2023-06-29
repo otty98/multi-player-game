@@ -22,7 +22,8 @@ image: maven:3.6.3
 
 stages:          # List of stages for jobs, and their order of execution
   - build
-  - test
+  - u_test
+  - a_test
 
 
 cache:         # setting cache paths. caching speeds up processing time.
@@ -39,14 +40,14 @@ build-job:       # This job runs in the build stage, which runs first.
     
 
 unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully. # executing the reference server before runing the tests
+  stage: u_test    # It only starts when the job in the build stage completes successfully. # executing the reference server before runing the tests
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn test -DnoTest=true
 
 
 acceptance-test-job:
-  stage: test
+  stage: a_test
   before_script:
     - mvn package -DskipTests
     - java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar &
