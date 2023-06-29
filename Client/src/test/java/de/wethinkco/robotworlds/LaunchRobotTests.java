@@ -162,6 +162,8 @@ class LaunchRobotTests {
     
         assertTrue(positionX >= -1 && positionX <= 1);
         assertTrue(positionY >= -1 && positionY <= 1);
+
+
     }  // @Test
     // void launchRobotsWithObstacle() {
     //     // Given a world of size 2x2
@@ -205,6 +207,8 @@ class LaunchRobotTests {
     //         assertNotEquals(1, positionX);
     //         assertNotEquals(1, positionY);
     //     }
+
+
     // }  // @Test
     // void launchRobotsWithObstacle() {
     //     // Given a world of size 2x2
