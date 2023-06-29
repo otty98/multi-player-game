@@ -43,7 +43,7 @@ unit-test-job:   # This job runs in the test stage.
   stage: u_test    # It only starts when the job in the build stage completes successfully. # executing the reference server before runing the tests
   script:
     - echo "Running tests... This will take about 60 seconds."
-    - mvn test -DnoTest=true
+    - mvn -pl Shared test
 
 
 acceptance-test-job:
@@ -52,5 +52,5 @@ acceptance-test-job:
     - mvn package -DskipTests
     - java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar &
   script:
-    - mvn test -DnoATest=true
+    - mvn -pl Client test
     - fuser -k 5000/tcp  
