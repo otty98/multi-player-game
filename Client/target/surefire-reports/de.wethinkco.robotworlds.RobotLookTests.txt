@@ -1,0 +1,22 @@
+-------------------------------------------------------------------------------
+Test set: de.wethinkco.robotworlds.RobotLookTests
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.044 s <<< FAILURE! - in de.wethinkco.robotworlds.RobotLookTests
+de.wethinkco.robotworlds.RobotLookTests.EmptyWorldLookTest  Time elapsed: 0.01 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.RobotLookTests.connecting(RobotLookTests.java:63)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.RobotLookTests.connecting(RobotLookTests.java:63)
+
+de.wethinkco.robotworlds.RobotLookTests.SeeRobotsandObstacles  Time elapsed: 0.013 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.RobotLookTests.connecting(RobotLookTests.java:63)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.RobotLookTests.connecting(RobotLookTests.java:63)
+
+de.wethinkco.robotworlds.RobotLookTests.SeeAnObstacle  Time elapsed: 0.013 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.RobotLookTests.connecting(RobotLookTests.java:63)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.RobotLookTests.connecting(RobotLookTests.java:63)
+
