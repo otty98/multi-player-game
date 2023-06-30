@@ -5,11 +5,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.Reader;
+import java.io.*;
 import java.lang.Runtime;
-import java.io.IOException;
 import java.net.Socket;
 
 
@@ -28,38 +25,38 @@ public class RobotLookTests {
         try {
 
             String line = "";
-            String command;
+            String command = "java -jar ./Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
+
             System.out.println("inside try");
-//            if (testCase.trim().equals("EmptyWorldLookTest()")) {
-            System.out.println("inside If");
-            command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
+            if (testCase.equals("SeeRobotsandObstacles()") || testCase.equals("SeeAnObstacle()")) {
+                System.out.println("inside if");
+                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -p 5000 -s 2 -o 1,1";
+            }
             System.out.println(command);
-            System.out.println("got through");
+            System.out.println("about to process");
             Process process = Runtime.getRuntime().exec(command);
             System.out.println(process);
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            System.out.println(reader);
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-                }
 
-//            } else {
-//                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -p 5000 -s 2 -o 1,1";
-//                Process process = Runtime.getRuntime().exec(command);
-//                BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-//                while ((line = reader.readLine()) != null) {
-//                    System.out.println(line);
-//                }
-//            }
 
 //            Process process = Runtime.getRuntime().exec(command);
-//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-//            while ((line = reader.readLine()) != null) {
-//                System.out.println(line);
-//            }
+//           Thread.sleep(5000);
+            BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
+            String errorLine;
+            while ((errorLine = errorReader.readLine()) != null) {
+                System.err.println(errorLine);
+            }
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+            int exitCode = process.waitFor();
+            System.out.println("Process exited with code: " + exitCode);
         } catch (IOException e) {
             System.out.println("Invalid command: " + e.getMessage());
+        } catch (InterruptedException e) {
+            System.out.println("times up");
         }
+
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
         serverClient.sendRequest("{" +
                 "  \"robot\": \"HAL\"," +
