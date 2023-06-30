@@ -35,7 +35,7 @@ cache:         # setting cache paths. caching speeds up processing time.
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
-    - mvn clean
+    - mvn clean install -DskipTests
     - mvn compile
     
 
