@@ -25,7 +25,7 @@ public class RobotLookTests {
         try {
 
             String line = "";
-            String command = "java -jar ./Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
+            String command = "java -jar /home/leehle/Documents/jhb17_brownfields_ben_silbermann/Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
 
             System.out.println("inside try");
             if (testCase.equals("SeeRobotsandObstacles()") || testCase.equals("SeeAnObstacle()")) {
