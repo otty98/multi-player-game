@@ -54,4 +54,5 @@ acceptance-test-job:
     - cd Client/
     
   script:
+    - chmod +x accTestScripts.sh
     - ./accTestScript.sh
