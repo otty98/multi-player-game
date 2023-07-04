@@ -55,7 +55,8 @@ acceptance-test-job:
     - cd Client/
     
   script:
-    - chmod +x Makefile 
-    - ./Makefile
+    - make
+    # - chmod +x Makefile 
+    # - ./Makefile
     - echo "Complete"
     
