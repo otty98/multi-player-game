@@ -49,8 +49,8 @@ unit-test-job:   # This job runs in the test stage.
 acceptance-test-job:
   stage: a_test
   before_script:
+    - cd Client/
+    - mvn clean install -DskipTests
     - mvn package -DskipTests
-    - java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar &
   script:
-    - mvn -pl Client test
-    - fuser -k 5000/tcp  
+    - ./accTestScript.sh
