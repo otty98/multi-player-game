@@ -26,39 +26,8 @@ class LaunchRobotTests {
     
     @BeforeEach
     void connectToServer() {
-        try {
-            String command = "java -jar /home/java/Downloads/reference-server-0.2.3.jar -s 2";
-            Process process = Runtime.getRuntime().exec(command);
-            
-            // Read the output of the server process and print it to the console
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-            
-            // Wait for the process to complete and capture the exit code
-            int exitCode = process.waitFor();
-            
-            // Check if the command execution was successful
-            if (exitCode == 0) {
-                System.out.println("Server started successfully");
-            } else {
-                System.out.println("Server failed to start");
-            }
-        } catch (IOException | InterruptedException e) {
-            System.out.println("Command not executed: " + e.getMessage());
-        }
-        
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
     }
-
-
-    // @BeforeEach
-    
-    // void connectToServer(){
-    //     serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
-    // }
 
     @AfterEach
     void disconnectFromServer(){
