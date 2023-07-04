@@ -50,7 +50,8 @@ acceptance-test-job:
   stage: a_test
   before_script:
     - mvn clean install -DskipTests
-    - cd Client/
     - mvn package -DskipTests
+    - cd Client/
+    
   script:
     - ./accTestScript.sh
