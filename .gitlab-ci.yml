@@ -57,3 +57,4 @@ acceptance-test-job:
   script:
     - chmod +x accTestScript.sh
     - ./accTestScript.sh
+    - echo "Complete"
