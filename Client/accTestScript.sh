@@ -1,5 +1,5 @@
 #! /bin/sh
-java -jar Server-1.0-SNAPSHOT-jar-with-dependencies.jar &
+java -jar Server-1.0-SNAPSHOT-jar-with-dependencies.jar |&
 mvn -Dtest="LaunchRobotTests#validLaunchShouldSucceed" test
 mvn -Dtest="LaunchRobotTests#invalidLaunchShouldFail" test
 
