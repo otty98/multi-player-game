@@ -126,8 +126,6 @@ public class Server implements Runnable {
         Path path = Paths.get("Server", "src", "Configuration.json");
         try{
 
-            Reader reader = Files.newBufferedReader(path);
-            Map<String, JsonObject> map = new Gson().fromJson(reader, Map.class);
             FileWriter file = new FileWriter(path.toString());
             file.write("{\n" +
                     "  \"gridSize\": {\n" +
