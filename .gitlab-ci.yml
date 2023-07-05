@@ -18,7 +18,7 @@
 variables:
   MAVEN_OPTS: -Dmaven.repo.local=.m2/repository
 
-image: 
+image: maven:latest
 
 stages:          # List of stages for jobs, and their order of execution
   - build
