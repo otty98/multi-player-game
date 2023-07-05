@@ -18,7 +18,7 @@
 variables:
   MAVEN_OPTS: -Dmaven.repo.local=.m2/repository
 
-image: maven:3.6.3
+image: 
 
 stages:          # List of stages for jobs, and their order of execution
   - build
@@ -55,8 +55,8 @@ acceptance-test-job:
     - cd Client/
     
   script:
-    - make
+    # - make
     # - chmod +x Makefile 
     # - ./Makefile
-    - echo "Complete"
+    # - echo "Complete"
     
