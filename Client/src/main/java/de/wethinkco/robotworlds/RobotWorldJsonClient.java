@@ -16,7 +16,7 @@ public class RobotWorldJsonClient implements RobotWorldClient {
     public void connect(String ipAddress, int port) {
         try {
             socket = new Socket(ipAddress, port);
-            out = new PrintStream(socket.getOutputStream());
+            out = new PrintStream(socket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(
                     socket.getInputStream()));
         } catch (IOException e) {

@@ -101,7 +101,7 @@ public class RobotLookTests {
         //assertion tests
         assertNotNull(response.get("data"));
         assertNotNull(response.get("state"));
-        assertEquals(4, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but one
+        assertEquals(4, objectsInView.size()); // only 4 edges should be found // this is not returning 4 but 12
         assertEquals("EDGE", objectsInView.get(0).get("type").asText()); //checking type is edge and nothing else // the type is obstacle not edge
 //        serverClient.disconnect();
     }
