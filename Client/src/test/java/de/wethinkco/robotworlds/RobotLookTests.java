@@ -18,44 +18,7 @@ public class RobotLookTests {
     private final RobotWorldClient serverClient = new RobotWorldJsonClient();
 
     @BeforeEach
-    public void connecting(TestInfo testInfo) {
-        String testCase = testInfo.getDisplayName();
-        System.out.println(testCase);
-        System.out.println("begin");
-        try {
-
-            String line = "";
-            String command = "java -jar ../Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar";
-
-            System.out.println("inside try");
-            if (testCase.equals("SeeRobotsandObstacles()") || testCase.equals("SeeAnObstacle()")) {
-                System.out.println("inside if");
-                command = "java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -p 5000 -s 2 -o 1,1";
-            }
-            System.out.println(command);
-            System.out.println("about to process");
-            Process process = Runtime.getRuntime().exec(command);
-            System.out.println(process);
-
-
-//            Process process = Runtime.getRuntime().exec(command);
-//           Thread.sleep(5000);
-            BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
-            String errorLine;
-            while ((errorLine = errorReader.readLine()) != null) {
-                System.err.println(errorLine);
-            }
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-            int exitCode = process.waitFor();
-            System.out.println("Process exited with code: " + exitCode);
-        } catch (IOException e) {
-            System.out.println("Invalid command: " + e.getMessage());
-        } catch (InterruptedException e) {
-            System.out.println("times up");
-        }
+    public void connecting() {
 
         serverClient.connect(DEFAULT_IP, DEFAULT_PORT);
         serverClient.sendRequest("{" +
