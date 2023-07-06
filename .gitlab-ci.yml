@@ -52,6 +52,6 @@ acceptance-test-job:
   image: ubuntu:latest
 
   script:
-    - apt update && apt install build-essential
+    - apt update && apt install -y build-essential 
     - make
     
