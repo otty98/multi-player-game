@@ -64,8 +64,9 @@ public class Server implements Runnable {
 
     }
     public void getServerInputs(){
-        try {
+
             new Thread(() -> {
+                try {
                 Scanner in = new Scanner(System.in);
 
                 String command = "";
@@ -84,11 +85,9 @@ public class Server implements Runnable {
                     }
                 }
                 server.closeServerSocket();
+            }catch (NoSuchElementException e ){
+                    System.out.println("Tests Running. No input needed");}
             }).start();
-        }catch (NoSuchElementException e){
-            System.out.println("Tests running. No input Needed");
-        }
-
     }
     public static void main(String[] args) throws IOException {
 

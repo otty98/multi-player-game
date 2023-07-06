@@ -19,8 +19,6 @@ world_with_obstacles:
 
 bigger_world:
 	java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar -s 2 &
-	mvn test -Dtest="LaunchRobotTests#canLaunchAnotherRobot" $(client)
-	mvn test -Dtest="LaunchRobotTests#worldFullyOccupiedShouldFail" $(client)
-	mvn test -Dtest="LaunchRobotTests#duplicateRobotNameShouldFail" $(client)
+	mvn test -Dtest="LaunchRobotTests#worldFullyOccupiedShouldFail, LaunchRobotTests#duplicateRobotNameShouldFail, LaunchRobotTests#canLaunchAnotherRobot" $(client)
 	fuser -k 5000/tcp
 
