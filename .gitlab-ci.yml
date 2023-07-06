@@ -48,9 +48,7 @@ unit-test-job:   # This job runs in the test stage.
 
 acceptance-test-job:
   stage: a_test
-  
   image: ubuntu:latest
-
   script:
     - apt update && apt install -y build-essential && apt install -y maven
     - make
