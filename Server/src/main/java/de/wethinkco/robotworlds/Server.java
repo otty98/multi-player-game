@@ -20,10 +20,7 @@ import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * Server commands:
@@ -67,26 +64,31 @@ public class Server implements Runnable {
 
     }
     public void getServerInputs(){
-        new Thread(() -> {
-            Scanner in = new Scanner(System.in);
+        try {
+            new Thread(() -> {
+                Scanner in = new Scanner(System.in);
 
-            String command = "";
-            while(!command.equalsIgnoreCase("quit")){
-                System.out.println("Enter your command:");
-                command = in.nextLine();
-                //handle command here
-                if(command.equalsIgnoreCase("robots")){
-                    for (ClientHandler client :
-                            ClientHandler.clientHandlers) {
-                        System.out.println(client.toString());
+                String command = "";
+                while (!command.equalsIgnoreCase("quit")) {
+                    System.out.println("Enter your command:");
+                    command = in.nextLine();
+                    //handle command here
+                    if (command.equalsIgnoreCase("robots")) {
+                        for (ClientHandler client :
+                                ClientHandler.clientHandlers) {
+                            System.out.println(client.toString());
+                        }
+                    }
+                    if (command.equalsIgnoreCase("dump")) {
+                        System.out.println(server.getWorld().toString());
                     }
                 }
-                if(command.equalsIgnoreCase("dump")){
-                    System.out.println(server.getWorld().toString());
-                }
-            }
-            server.closeServerSocket();
-        }).start();
+                server.closeServerSocket();
+            }).start();
+        }catch (NoSuchElementException e){
+            System.out.println("Tests running. No input Needed");
+        }
+
     }
     public static void main(String[] args) throws IOException {
 
@@ -154,7 +156,9 @@ public class Server implements Runnable {
             getConfig();
             world = new World(list);
             world.setMaxWorldSpace();
-            getServerInputs();//method starts a thread for server command inputs
+
+            getServerInputs();
+            //method starts a thread for server command inputs
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.
                 Socket socket = serverSocket.accept();

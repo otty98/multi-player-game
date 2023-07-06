@@ -95,7 +95,6 @@ public class ClientHandler implements Runnable {
                 }
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
-                e.printStackTrace();
                 System.out.println(clientUsername + " from " + this.socket + " disconnected" );
                 world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
