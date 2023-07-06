@@ -1,10 +1,13 @@
 client = -pl Client
-all : normal_world_tests world_with_obstacles
+all : normal_world_tests world_with_obstacles bigger_world
 
 normal_world_tests:
 	java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar &
 	mvn test -Dtest="LaunchRobotTests#validLaunchShouldSucceed" $(client)
 	mvn test -Dtest="LaunchRobotTests#invalidLaunchShouldFail" $(client)
+	mvn test -Dtest="MovementAcceptanceTests#AtEdgeTest" $(client)
+	mvn test -Dtest="RobotStateTest#stateCommandShouldSucceed" $(client)
+	mvn test -Dtest="RobotStateTest#invalidStateRequestShouldFail" $(client)
 	fuser -k 5000/tcp
 
 
