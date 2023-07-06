@@ -85,6 +85,7 @@ public class ClientHandler implements Runnable {
                     closeEverything(socket, bufferedReader, bufferedWriter);
                     System.out.println("username "+clientUsername);
 
+
 //                    Map<String, Object> mapData = new HashMap<>();
 //                    mapData.put("message", "Unsupported command");
 //                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
@@ -190,7 +191,7 @@ public class ClientHandler implements Runnable {
         // Close the socket after closing the streams.
 
         // If the client disconnects for any reason remove them from the list so their not interacted with in world
-        removeClientHandler();
+
         try {
             if (bufferedReader != null) {
                 bufferedReader.close();
@@ -201,9 +202,14 @@ public class ClientHandler implements Runnable {
             if (socket != null) {
                 socket.close();
             }
+            Thread.sleep(3000);
         } catch (IOException e) {
             e.printStackTrace();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
+        removeClientHandler();
+
 
 
     }

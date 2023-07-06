@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: de.wethinkco.robotworlds.RobotStateTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.119 s - in de.wethinkco.robotworlds.RobotStateTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s - in de.wethinkco.robotworlds.RobotStateTest

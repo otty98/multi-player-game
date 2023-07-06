@@ -134,7 +134,7 @@ public class Server implements Runnable {
                     "    \"width\": "+worldSize +"\n" +
                     "  },\n" +
                     "  \"robotVisionField\": {\n" +
-                    "    \"visibility\": 10\n" +
+                    "    \"visibility\":"+worldSize +"\n" +
                     "  }\n" +
                     "}");
         file.close();}

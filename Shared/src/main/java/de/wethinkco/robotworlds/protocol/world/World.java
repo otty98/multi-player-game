@@ -20,10 +20,10 @@ public class World {
     private final int height = GridSize.getHeight();
 
     private final Position CENTRE = new Position(0, 0);
-    private final int right = width/2;
-    private final int bottom = -height/2;
-    private final int top = height/2;
-    private final int left = -height/2;
+    private final double right = (double) width /2;
+    private final double bottom = (double) -height /2;
+    private final double top = (double) height /2;
+    private final double left = (double) -width /2;
 
     private final int visibility = RobotVisionField.getVisibility();
 //    private final Random random;
@@ -261,25 +261,25 @@ public class World {
         Position position = edgePosition.getPosition();
         if(position.getX() >= right){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(right, position.getY()));
+            newEdge.addEdgePosition(new Position((int)right, position.getY()));
             newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
         if(position.getX() <= left){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(left, position.getY()));
+            newEdge.addEdgePosition(new Position((int)left, position.getY()));
             newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
         if(position.getY() >= top){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(position.getX(), top));
+            newEdge.addEdgePosition(new Position(position.getX(), (int) top));
             newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
         if(position.getY() <= bottom){
             Edge newEdge = new Edge();
-            newEdge.addEdgePosition(new Position(position.getX(), bottom));
+            newEdge.addEdgePosition(new Position(position.getX(),(int) bottom));
             newEdge.setDirectionOfObject(edgePosition.getDirection());
             list.add(newEdge);
         }
