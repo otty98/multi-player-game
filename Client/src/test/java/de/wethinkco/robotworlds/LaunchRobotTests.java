@@ -305,7 +305,7 @@ class LaunchRobotTests {
 
     }
     @Test
-    void worldWithoutObstacleIsFullShouldFail() {
+    void worldWithObstacleIsFullShouldFail() {
         // Given that I am connected to a running Robot Worlds server
         assertTrue(serverClient.isConnected());
 
@@ -315,7 +315,7 @@ class LaunchRobotTests {
         // List of clients
         List<RobotWorldClient> robotWorldClients = new ArrayList<>();
 
-        for (int i = 0; i < 9; i++) { // Launch 8 robots into the world
+        for (int i = 0; i < 8; i++) { // Launch 8 robots into the world
             RobotWorldClient serverClient2 = new RobotWorldJsonClient();
             serverClient2.connect(DEFAULT_IP, DEFAULT_PORT);
             String launchRequest = "{" +
