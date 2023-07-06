@@ -48,15 +48,10 @@ unit-test-job:   # This job runs in the test stage.
 
 acceptance-test-job:
   stage: a_test
-  before_script:
-    - mvn clean install -DskipTests
-    - mvn package -DskipTests
-    - mv Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar Client/
-    - cd Client/
-    
+  
+  image: ubuntu:latest
+
   script:
+    - apt update && apt install build-essential
     - make
-    - chmod +x Makefile 
-    - ./Makefile
-    - echo "Complete"
     
