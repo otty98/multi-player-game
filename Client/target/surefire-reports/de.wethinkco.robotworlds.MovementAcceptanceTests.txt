@@ -1,8 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: de.wethinkco.robotworlds.MovementAcceptanceTests
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.063 s <<< FAILURE! - in de.wethinkco.robotworlds.MovementAcceptanceTests
-de.wethinkco.robotworlds.MovementAcceptanceTests.AtEdgeTest  Time elapsed: 0.057 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <At the NORTH edge> but was: <There is an obstacle in the way.>
-	at de.wethinkco.robotworlds.MovementAcceptanceTests.AtEdgeTest(MovementAcceptanceTests.java:57)
-
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.09 s - in de.wethinkco.robotworlds.MovementAcceptanceTests

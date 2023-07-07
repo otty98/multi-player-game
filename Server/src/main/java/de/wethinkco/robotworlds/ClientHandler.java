@@ -78,12 +78,11 @@ public class ClientHandler implements Runnable {
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
                 if (Objects.equals(jsonFromClient, null)) {
-                    System.out.println("Hello world");
 
                     world.removeRobot(world.getRobotByName(this.clientUsername));
                     world.increaseWorldSpace();
                     closeEverything(socket, bufferedReader, bufferedWriter);
-                    System.out.println("username "+clientUsername);
+                    break;
 
 
 //                    Map<String, Object> mapData = new HashMap<>();
@@ -99,14 +98,10 @@ public class ClientHandler implements Runnable {
                 System.out.println(clientUsername + " from " + this.socket + " disconnected" );
                 world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
-
-                ;
                 break;
             }
             // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
-        }
-        for(Robot robot: world.getRobots()){
-            System.out.println("Robots left: "+robot.getRobotName());
+
         }
         world.increaseWorldSpace();
     }

@@ -28,10 +28,10 @@ public class LookRequestMessage extends RequestMessage{
         List<IWorldObject>obstacles = world.obstaclesInAllDirection(robotPosition, target);
         List<ObstacleResponse> responseData = new ArrayList<>();
 
-        lookAtObstacles(target, robotPosition, obstacles, responseData);
+//        lookAtObstacles(target, robotPosition, obstacles, responseData);
         for(IWorldObject objects: world.obstaclesInAllDirection(robotPosition, target)){
             System.out.println(objects.getTypeOfObject());
-        };
+        }
 
         Map<String, Object> mapData = new HashMap<>();
         mapData.put("objects", responseData);

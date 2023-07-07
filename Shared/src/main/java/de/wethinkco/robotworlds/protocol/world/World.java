@@ -72,11 +72,16 @@ public class World {
     }
 
     public boolean isNewPositionAllowed(Position position) {
+        System.out.println("Checking position: "+position.getX()+","+position.getY());
+        connectedRobots.forEach(robot -> System.out.println("Name: "+robot.getRobotName()+" "+ robot.getRobotPosition().getX()+","+robot.getRobotPosition().getY()));
         return obstacles
                 .stream()
-                .anyMatch(obstacle-> obstacle.isPositionBlocked(position));
+                .anyMatch(obstacle-> obstacle.isPositionBlocked(position)) || connectedRobots.stream().anyMatch(robot ->
+                checkRobotPosition(robot.getRobotPosition(), position));
     }
-
+    public boolean checkRobotPosition(Position position, Position position2){
+        return position.getX()==position2.getX() && position.getY() == position2.getY();
+    }
     public List<IObstacle> getObstacles() {
         Random random = new Random();
         List<IObstacle> obstacleList = new ArrayList<>();
