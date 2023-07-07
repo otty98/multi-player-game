@@ -3,21 +3,16 @@ package de.wethinkco.robotworlds;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import de.wethinkco.robotworlds.protocol.world.IObstacle;
 import de.wethinkco.robotworlds.protocol.world.ServerConfig;
 import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
 import de.wethinkco.robotworlds.protocol.world.World;
 import picocli.CommandLine;
 
-import java.io.BufferedReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.Reader;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
@@ -85,6 +80,7 @@ public class Server implements Runnable {
                         }
                     }
                     server.closeServerSocket();
+
                 }catch (NoSuchElementException e ){
                     System.out.println("Tests Running. No input needed");}
             }).start();
@@ -93,9 +89,6 @@ public class Server implements Runnable {
 
         server = new Server();
         int exit = new CommandLine(server).execute(args);
-//        Thread serverThread = new Thread(server);
-//        serverThread.start();
-
         System.exit(exit);
     }
 
@@ -120,11 +113,7 @@ public class Server implements Runnable {
     }
 
     public void setHeightAndWidth(){
-        //Parse JSON from string
-//        jsonObject.addProperty("gridSize", "{" +
-//                "    \"height\": "+worldSize +","+
-//                "    \"width\": "+worldSize +
-//                "  }");
+        //Writing config file
         Path path = Paths.get("Server", "src", "Configuration.json");
         try{
 
@@ -174,13 +163,16 @@ public class Server implements Runnable {
                 // The operating system schedules the threads.
                 thread.start();
             }
+            world.resetEverything();
         } catch (IOException e) {
+
             closeServerSocket();
         }
     }
 
     // Close the server socket gracefully.
     public void closeServerSocket() {
+        world.resetEverything();
         try {
             if (serverSocket != null) {
                 serverSocket.close();
@@ -201,9 +193,9 @@ public class Server implements Runnable {
         try {
             ObjectMapper mapper = new ObjectMapper();
             mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
-//            String projectRootPath = Paths.get("").toAbsolutePath().toString();
-            // String projectRootPath = System.getProperty("user.dir");
-            // String configFilePath = projectRootPath.concat("/Configuration.json");
+
+
+
             String configFilePath = Paths.get("Server","src", "Configuration.json").toString();
 
             ServerConfig serverConfig = mapper.readValue(Paths.get(configFilePath).toFile(), ServerConfig.class);

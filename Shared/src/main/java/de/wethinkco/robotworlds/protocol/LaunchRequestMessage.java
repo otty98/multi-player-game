@@ -41,7 +41,6 @@ public class LaunchRequestMessage extends RequestMessage{
         Map<String, Object> mapData = new HashMap<>();
 
         if (target == null){
-            System.out.println("this is world size "+ world.getMaxSpace());
 
             Robot newRobot = Robot.createRobot(this.getRobot(),
                     this.getArguments().get(0).toString());

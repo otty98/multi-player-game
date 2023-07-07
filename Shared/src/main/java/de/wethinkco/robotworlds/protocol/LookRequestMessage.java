@@ -29,9 +29,7 @@ public class LookRequestMessage extends RequestMessage{
         List<ObstacleResponse> responseData = new ArrayList<>();
 
         lookAtObstacles(target, robotPosition, obstacles, responseData);
-        for(IWorldObject objects: world.obstaclesInAllDirection(robotPosition, target)){
-            System.out.println(objects.getTypeOfObject());
-        }
+
 
         Map<String, Object> mapData = new HashMap<>();
         mapData.put("objects", responseData);
@@ -43,8 +41,6 @@ public class LookRequestMessage extends RequestMessage{
         int differenceInSteps = 0;
         Position p;
         for (IWorldObject obstacle: obstacles) {
-            System.out.println("from look");
-            obstacle.getObstacles().forEach(position -> System.out.println(position.getX()+position.getY()));
             switch (obstacle.directionOfObject()){
                 case "NORTH":
                 case "SOUTH": p = obstacle.getObstacles().stream().filter(x->x.getX() == robotPosition.getX()).findFirst().orElse(null);
@@ -52,7 +48,6 @@ public class LookRequestMessage extends RequestMessage{
                         differenceInSteps = Math.abs(p.getY() - robotPosition.getY());
                         responseData.add(new ObstacleResponse(obstacle.directionOfObject(),
                                 obstacle.getTypeOfObject(), differenceInSteps));
-
                     }
                     break;
                 case "EAST":

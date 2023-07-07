@@ -336,7 +336,7 @@ class LaunchRobotTests {
                 "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
         JsonNode response = serverClient.sendRequest(launchRequest);
-
+        System.out.println(response);
         // Disconnect each client
         for (RobotWorldClient eachClient : robotWorldClients) {
             eachClient.disconnect();

@@ -1,13 +1,10 @@
 package de.wethinkco.robotworlds;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import org.json.JSONObject;
 import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.IOException;
-import java.net.Socket;
 
 
 
@@ -41,8 +38,6 @@ public class MovementAcceptanceTests {
         // Send mock request to the server
         //When I send a command for "HAL" to move forward by 5 steps
         JsonNode response = serverClient.sendRequest(request);
-        System.out.println(response);
-
 
         // Extract relevant information from the JSON object
         JsonNode data = response.get("data");

@@ -15,7 +15,7 @@ public class World {
         return connectedRobots.size();
     }
 
-    private final List<Robot> connectedRobots = new ArrayList<>();
+    private List<Robot> connectedRobots = new ArrayList<>();
     private final int width = GridSize.getWidth();
     private final int height = GridSize.getHeight();
 
@@ -28,7 +28,7 @@ public class World {
     private final int visibility = RobotVisionField.getVisibility();
 //    private final Random random;
 
-    private final List<IObstacle> obstacles;
+    private List<IObstacle> obstacles;
 
     public World() {
         this.obstacles = getObstacles();
@@ -60,11 +60,15 @@ public class World {
         else{
             this.maxSpace = ((width +1) * (width +1)) -obstacles.size();
         }
-        System.out.println(maxSpace);
+        System.out.println("Maximum positions: "+maxSpace);
     }
 
     public int getMaxSpace() {
         return maxSpace;
+    }
+    public void resetEverything(){
+        this.connectedRobots = new ArrayList<>();
+        this.obstacles = new ArrayList<>();
     }
 
     public void removeRobot (Robot robot) {
@@ -89,7 +93,6 @@ public class World {
             int yCoordinate = random.nextInt(195 - (-height)) + (-height);
             maxSpace -=1;
             obstacleList.add(new SquareObstacle(xCoordinate, yCoordinate));
-//                System.out.println(obstacleList);
         }
         return obstacleList;
     }
@@ -147,19 +150,12 @@ public class World {
                 }
             }
             for (Robot robot : connectedRobots){
-                System.out.println("robot checking position" +target.getRobotPosition().getX()+","+target.getRobotPosition().getY());
-                System.out.println("robot being checked " +robot.getRobotName()+ " "+robot.getRobotPosition().getX()+","+robot.getRobotPosition().getY());
                 if (robot.isRobotInPath(robotPosition, edgePosition.getPosition()) && robot != target) {
-                    System.out.println("robot is in path");
                     robot.setDirectionOfObject(edgePosition.getDirection());
                     list.add(robot);
                 }
             }
             checkEdges(list, edgePosition);
-        }
-        for(IWorldObject objects: list){
-            System.out.println("From List:");
-            System.out.println(objects.getTypeOfObject());
         }
         return list;
     }

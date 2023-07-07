@@ -45,17 +45,6 @@ public class ClientHandler implements Runnable {
             this.socket = socket;
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter= new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
-
-            // sendServerConfig(bufferedWriter);
-
-//            sendServerConfig(bufferedWriter);
-
-            // When a client connects their username is sent.
-//            String[] splitInitInput = bufferedReader.readLine().split(" ");
-//            this.clientUsername = splitInitInput[0];
-//            this.clientMake = splitInitInput[1];
-            // Add the new robot client to the array so they can can interact on server with other robots.
-//            this.world.addRobot(new Robot(this.clientUsername)); // Should make a createRobot method.
             clientHandlers.add(this);
         } catch (IOException e) {
             // Close everything more gracefully.
@@ -84,11 +73,6 @@ public class ClientHandler implements Runnable {
                     closeEverything(socket, bufferedReader, bufferedWriter);
                     break;
 
-
-//                    Map<String, Object> mapData = new HashMap<>();
-//                    mapData.put("message", "Unsupported command");
-//                    ResponseMessage responseMessage = new ErrorResponseMessage("ERROR", mapData);
-//                    HandleUnsupportedCommand(responseMessage);
                 } else{
                     RequestMessage requestMessage = jsonHelper.JsonToRequestMessage(jsonFromClient);
                     HandleRequestMessage(requestMessage);
@@ -100,7 +84,6 @@ public class ClientHandler implements Runnable {
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
             }
-            // The client disconnected or an error occurred so remove them from the list so no message is broadcasted.
 
         }
         world.increaseWorldSpace();
