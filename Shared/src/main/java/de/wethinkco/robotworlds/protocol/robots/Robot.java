@@ -174,7 +174,11 @@ public class Robot implements IWorldObject {
         this.position.set(1,y);
         this.robotPosition = new Position(x,y);
     }
-
+    public void setFixedPosition2(World world){
+        this.position.set(0,0);
+        this.position.set(1,-1);
+        this.robotPosition = new Position(0,-1);
+    }
     public void setFixedPosition(World world){
         this.position.set(0,0);
         this.position.set(1,0);
@@ -345,14 +349,14 @@ public class Robot implements IWorldObject {
             boolean forwardMovement = edgePosition.getY() > robotPosition.getY();
             if (forwardMovement) {
                 for (int y = robotPosition.getY(); y <= edgePosition.getY(); y++) {
-                    final Position currentPosition = new Position(edgePosition.getX(), y);
+                    Position currentPosition = new Position(edgePosition.getX(), y);
                     if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()) {
                         return true;
                     }
                 }
             } else {
                 for (int y = edgePosition.getY(); y >= edgePosition.getY(); y--) {
-                    final Position currentPosition = new Position(edgePosition.getX(), y);
+                    Position currentPosition = new Position(edgePosition.getX(), y);
                     if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()) {
                         return true;
                     }
@@ -361,7 +365,7 @@ public class Robot implements IWorldObject {
             return false;
         } else if (robotPosition.getY() == edgePosition.getY() && robotPosition.getX() != edgePosition.getX()) {
             // handle change in X
-            boolean forwardMovement = edgePosition.getX() > robotPosition.getX() ? true : false;
+            boolean forwardMovement = edgePosition.getX() > robotPosition.getX();
             if (forwardMovement) {
                 for (int x = robotPosition.getX(); x <= edgePosition.getX(); x++) {
                     final Position currentPosition = new Position(x, robotPosition.getY());

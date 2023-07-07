@@ -72,9 +72,7 @@ public class World {
     }
 
     public boolean isNewPositionAllowed(Position position) {
-        System.out.println("Checking position: "+position.getX()+","+position.getY());
-        connectedRobots.forEach(robot -> System.out.println("Name: "+robot.getRobotName()+" "+ robot.getRobotPosition().getX()+","+robot.getRobotPosition().getY()));
-        return obstacles
+         return obstacles
                 .stream()
                 .anyMatch(obstacle-> obstacle.isPositionBlocked(position)) || connectedRobots.stream().anyMatch(robot ->
                 checkRobotPosition(robot.getRobotPosition(), position));

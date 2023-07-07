@@ -66,6 +66,9 @@ public class LaunchRequestMessage extends RequestMessage{
             if (world.getRobots().size() == 0){
                 newRobot.setFixedPosition(world);
             }
+            else if (world.getRobots().size() == 1){
+                newRobot.setFixedPosition2(world);
+            }
             else {
                 newRobot.generateRandomPosition(world);
             }
