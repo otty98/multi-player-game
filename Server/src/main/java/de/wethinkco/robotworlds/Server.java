@@ -114,10 +114,9 @@ public class Server implements Runnable {
 
     public void setHeightAndWidth(){
         //Writing config file
-        Path path = Paths.get("Server", "src", "Configuration.json");
         try{
 
-            FileWriter file = new FileWriter(path.toString());
+            FileWriter file = new FileWriter("Configuration.json");
             file.write("{\n" +
                     "  \"gridSize\": {\n" +
                     "    \"height\": "+worldSize +",\n" +
@@ -194,11 +193,7 @@ public class Server implements Runnable {
             ObjectMapper mapper = new ObjectMapper();
             mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
 
-
-
-            String configFilePath = Paths.get("Server","src", "Configuration.json").toString();
-
-            ServerConfig serverConfig = mapper.readValue(Paths.get(configFilePath).toFile(), ServerConfig.class);
+            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
             System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
             return serverConfig;
         } catch (Exception ex) {
