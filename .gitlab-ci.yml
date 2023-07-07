@@ -51,7 +51,7 @@ acceptance-test-job:
   stage: a_test
   image: ubuntu:latest
   script:
-    - apt update && apt install -y build-essential && apt install -y maven && apt-get install psmisc
+    - apt update && apt install -y make && apt install -y maven && apt-get install psmisc
     - make
     
 deploy-job:
