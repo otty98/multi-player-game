@@ -36,7 +36,7 @@ public class MovementAcceptanceTests {
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"forward\"," +
-                "  \"arguments\": [\"5\"]" +
+                "  \"arguments\": [\"2\"]" +
                 "}";
         // Send mock request to the server
         //When I send a command for "HAL" to move forward by 5 steps
