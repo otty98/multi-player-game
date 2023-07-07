@@ -157,6 +157,10 @@ public class World {
             }
             checkEdges(list, edgePosition);
         }
+        for(IWorldObject objects: list){
+            System.out.println("From List:");
+            System.out.println(objects.getTypeOfObject());
+        }
         return list;
     }
 

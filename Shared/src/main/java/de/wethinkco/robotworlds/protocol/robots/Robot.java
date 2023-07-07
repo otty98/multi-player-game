@@ -355,7 +355,7 @@ public class Robot implements IWorldObject {
                     }
                 }
             } else {
-                for (int y = edgePosition.getY(); y >= edgePosition.getY(); y--) {
+                for (int y = robotPosition.getY(); y >= edgePosition.getY(); y--) {
                     Position currentPosition = new Position(edgePosition.getX(), y);
                     if (currentPosition.getY() == this.robotPosition.getY() && currentPosition.getX() == this.getRobotPosition().getX()) {
                         return true;
