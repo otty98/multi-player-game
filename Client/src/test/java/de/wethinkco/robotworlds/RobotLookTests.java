@@ -132,7 +132,10 @@ public class RobotLookTests {
                 "  \"arguments\": []" +
                 "}";
 
-        JsonNode response =serverClient.sendRequest(request2);
+
+        JsonNode response =serverClient.sendRequest(request);
+        serverClient2.disconnect();
+
 
         //extracting the array of objects from the json
         JsonNode objectsInView = response.get("data").get("objects");

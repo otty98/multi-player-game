@@ -208,7 +208,7 @@ public class Robot implements IWorldObject {
     public List<Position> getObstacles() {
         List<Position> obstacles = new ArrayList<>();
         obstacles.add(this.robotPosition);
-        return null;
+        return obstacles;
     }
 
     @Override

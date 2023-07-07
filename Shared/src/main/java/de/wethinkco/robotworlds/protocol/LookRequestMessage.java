@@ -43,6 +43,8 @@ public class LookRequestMessage extends RequestMessage{
         int differenceInSteps = 0;
         Position p;
         for (IWorldObject obstacle: obstacles) {
+            System.out.println("from look");
+            obstacle.getObstacles().forEach(position -> System.out.println(position.getX()+position.getY()));
             switch (obstacle.directionOfObject()){
                 case "NORTH":
                 case "SOUTH": p = obstacle.getObstacles().stream().filter(x->x.getX() == robotPosition.getX()).findFirst().orElse(null);
