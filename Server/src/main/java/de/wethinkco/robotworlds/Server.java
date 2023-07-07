@@ -102,6 +102,7 @@ public class Server implements Runnable {
     public List<IObstacle> SetObstacles(){
         List<IObstacle> list = new ArrayList<IObstacle>();
         if (obstaclePos.equalsIgnoreCase("none")){
+            System.out.println("No Obstacles");
         }
         else{
             String[] obstaclePosition = obstaclePos.split(",");

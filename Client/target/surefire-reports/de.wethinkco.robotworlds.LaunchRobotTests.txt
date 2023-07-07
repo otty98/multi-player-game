@@ -1,8 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: de.wethinkco.robotworlds.LaunchRobotTests
 -------------------------------------------------------------------------------
-<<<<<<< Updated upstream
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s - in de.wethinkco.robotworlds.LaunchRobotTests
-=======
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.162 s - in de.wethinkco.robotworlds.LaunchRobotTests
->>>>>>> Stashed changes
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.04 s - in de.wethinkco.robotworlds.LaunchRobotTests
