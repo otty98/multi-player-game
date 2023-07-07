@@ -1,9 +1,6 @@
 client = -pl Client
-all : clean_and_package world_with_obstacles bigger_world
+all : world_with_obstacles bigger_world
 
-clean_and_package:
-	mvn clean
-	mvn package -DskipTests
 
 normal_world_tests:
 	java -jar Server/target/Server-1.0-SNAPSHOT-jar-with-dependencies.jar &
