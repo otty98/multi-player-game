@@ -24,6 +24,7 @@ stages:          # List of stages for jobs, and their order of execution
   - build
   - u_test
   - a_test
+  - deploy
 
 
 cache:         # setting cache paths. caching speeds up processing time.
@@ -52,4 +53,9 @@ acceptance-test-job:
   script:
     - apt update && apt install -y build-essential && apt install -y maven && apt-get install psmisc
     - make
+    
+deploy-job:
+  stage: deploy
+  script:
+    - docker build -t team17server:0.1-snapshot .
     
