@@ -120,13 +120,19 @@ public class RobotLookTests {
                 "}");
 
 
+        String request2 = "{" +
+                "  \"robot\": \"lex\"," +
+                "  \"command\": \"look\"," +
+                "  \"arguments\": []" +
+                "}";
+
         String request = "{" +
                 "  \"robot\": \"HAL\"," +
                 "  \"command\": \"look\"," +
                 "  \"arguments\": []" +
                 "}";
 
-        JsonNode response =serverClient.sendRequest(request);
+        JsonNode response =serverClient.sendRequest(request2);
 
         //extracting the array of objects from the json
         JsonNode objectsInView = response.get("data").get("objects");

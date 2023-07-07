@@ -1,8 +1,12 @@
 -------------------------------------------------------------------------------
 Test set: de.wethinkco.robotworlds.RobotLookTests
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.281 s <<< FAILURE! - in de.wethinkco.robotworlds.RobotLookTests
-de.wethinkco.robotworlds.RobotLookTests.EmptyWorldLookTest  Time elapsed: 0.119 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <4> but was: <0>
-	at de.wethinkco.robotworlds.RobotLookTests.EmptyWorldLookTest(RobotLookTests.java:72)
+Tests run: 2, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.529 s <<< FAILURE! - in de.wethinkco.robotworlds.RobotLookTests
+de.wethinkco.robotworlds.RobotLookTests.SeeRobotsandObstacles  Time elapsed: 0.292 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at de.wethinkco.robotworlds.RobotLookTests.SeeRobotsandObstacles(RobotLookTests.java:146)
+
+de.wethinkco.robotworlds.RobotLookTests.SeeAnObstacle  Time elapsed: 0.071 s  <<< ERROR!
+java.lang.IllegalArgumentException: argument "content" is null
+	at de.wethinkco.robotworlds.RobotLookTests.SeeAnObstacle(RobotLookTests.java:97)
 
