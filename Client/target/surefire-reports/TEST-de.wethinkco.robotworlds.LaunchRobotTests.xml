@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="de.wethinkco.robotworlds.LaunchRobotTests" time="0.04" tests="2" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="de.wethinkco.robotworlds.LaunchRobotTests" time="0.798" tests="3" errors="0" skipped="0" failures="0">
   <properties>
     <property name="sun.desktop" value="gnome"/>
     <property name="awt.toolkit" value="sun.awt.X11.XToolkit"/>
@@ -16,9 +16,9 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="ZA"/>
     <property name="sun.boot.library.path" value="/home/hughes/.sdkman/candidates/java/11.0.16-amzn/lib"/>
-    <property name="sun.java.command" value="/home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter10662412713176428468.jar /home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/surefire 2023-07-07T11-47-56_038-jvmRun1 surefire3152302484337351810tmp surefire_014107518229723189536tmp"/>
+    <property name="sun.java.command" value="/home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter5539282223801270477.jar /home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/surefire 2023-07-07T11-50-22_380-jvmRun1 surefire3452363746591366565tmp surefire_017060893635873050119tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="test" value="LaunchRobotTests#validLaunchShouldSucceed, RobotStateTest#invalidStateRequestShouldFail, RobotStateTest#stateCommandShouldSucceed, MovementAcceptanceTests#AtEdgeTest, LaunchRobotTests#invalidLaunchShouldFail, RobotLookTests#EmptyWorldLookTest"/>
+    <property name="test" value="LaunchRobotTests#worldFullyOccupiedShouldFail, LaunchRobotTests#duplicateRobotNameShouldFail, LaunchRobotTests#canLaunchAnotherRobot"/>
     <property name="surefire.test.class.path" value="/home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/test-classes:/home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/classes:/home/hughes/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.13/jackson-core-asl-1.9.13.jar:/home/hughes/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.13.2/jackson-databind-2.13.2.jar:/home/hughes/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.13.2/jackson-annotations-2.13.2.jar:/home/hughes/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.13.2/jackson-core-2.13.2.jar:/home/hughes/.m2/repository/de/wethinkco/robotworlds/Shared/1.0-SNAPSHOT/Shared-1.0-SNAPSHOT.jar:/home/hughes/.m2/repository/com/google/code/gson/gson/2.9.0/gson-2.9.0.jar:/home/hughes/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/hughes/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/hughes/.m2/repository/org/json/json/20180130/json-20180130.jar:/home/hughes/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.0-RC1/junit-jupiter-5.10.0-RC1.jar:/home/hughes/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0-RC1/junit-jupiter-api-5.10.0-RC1.jar:/home/hughes/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/hughes/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0-RC1/junit-platform-commons-1.10.0-RC1.jar:/home/hughes/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/hughes/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0-RC1/junit-jupiter-params-5.10.0-RC1.jar:/home/hughes/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0-RC1/junit-jupiter-engine-5.10.0-RC1.jar:/home/hughes/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0-RC1/junit-platform-engine-1.10.0-RC1.jar:/home/hughes/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.13/jackson-mapper-asl-1.9.13.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="/home/hughes"/>
@@ -33,7 +33,7 @@
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.awt.graphicsenv" value="sun.awt.X11GraphicsEnvironment"/>
-    <property name="surefire.real.class.path" value="/home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter10662412713176428468.jar"/>
+    <property name="surefire.real.class.path" value="/home/hughes/Documents/School Work/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter5539282223801270477.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="11.0.16+8-LTS"/>
     <property name="user.name" value="hughes"/>
@@ -59,12 +59,17 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="55.0"/>
   </properties>
-  <testcase name="validLaunchShouldSucceed" classname="de.wethinkco.robotworlds.LaunchRobotTests" time="0.022">
-    <system-out><![CDATA[{"type":"success","result":"OK","data":{"shield":10,"visibility":1,"position":[0,0],"shots":1,"direction":"NORTH","status":"NORMAL"},"state":{"type":"sniper","robotName":"HAL","position":[0,0],"direction":"NORTH","shields":10,"shots":1,"status":"NORMAL","max_SHOTS":1,"obstacles":[{"x":0,"y":0}]}}
+  <testcase name="canLaunchAnotherRobot" classname="de.wethinkco.robotworlds.LaunchRobotTests" time="0.377">
+    <system-out><![CDATA[{"type":"success","result":"OK","data":{"shield":10,"visibility":2,"position":[0,0],"shots":1,"direction":"NORTH","status":"NORMAL"},"state":{"type":"sniper","robotName":"HAL","position":[0,0],"direction":"NORTH","shields":10,"shots":1,"status":"NORMAL","max_SHOTS":1,"obstacles":[{"x":0,"y":0}]}}
+{"type":"success","result":"OK","data":{"shield":10,"visibility":2,"position":[0,-1],"shots":1,"direction":"NORTH","status":"NORMAL"},"state":{"type":"sniper","robotName":"R2D2","position":[0,-1],"direction":"NORTH","shields":10,"shots":1,"status":"NORMAL","max_SHOTS":1,"obstacles":[{"x":0,"y":-1}]}}
 ]]></system-out>
   </testcase>
-  <testcase name="invalidLaunchShouldFail" classname="de.wethinkco.robotworlds.LaunchRobotTests" time="0.013">
-    <system-out><![CDATA[{"type":"error","result":"ERROR","data":{"message":"Unsupported command"}}
+  <testcase name="duplicateRobotNameShouldFail" classname="de.wethinkco.robotworlds.LaunchRobotTests" time="0.036">
+    <system-out><![CDATA[{"type":"error","result":"ERROR","data":{"message":"Too many of you in this world"}}
+]]></system-out>
+  </testcase>
+  <testcase name="worldFullyOccupiedShouldFail" classname="de.wethinkco.robotworlds.LaunchRobotTests" time="0.197">
+    <system-out><![CDATA[{"type":"error","result":"ERROR","data":{"message":"No more space in this world"}}
 ]]></system-out>
   </testcase>
 </testsuite>

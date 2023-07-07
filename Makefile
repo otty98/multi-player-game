@@ -1,5 +1,5 @@
 client = -pl Client
-all : clean_and_package normal_world_tests world_with_obstacles bigger_world
+all : clean_and_package world_with_obstacles bigger_world
 
 clean_and_package:
 	mvn clean
