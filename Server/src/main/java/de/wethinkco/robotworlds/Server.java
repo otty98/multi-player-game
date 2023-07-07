@@ -46,7 +46,7 @@ public class Server implements Runnable {
             names = {"-s", "--size"},
             description = {"Sets the world size as a square"}
     )
-    private int worldSize = 1;
+    private int worldSize = 1; // world size 1x1
     private ServerSocket serverSocket;
     private World world;
     private static Server server;
@@ -67,25 +67,25 @@ public class Server implements Runnable {
 
             new Thread(() -> {
                 try {
-                Scanner in = new Scanner(System.in);
+                    Scanner in = new Scanner(System.in);
 
-                String command = "";
-                while (!command.equalsIgnoreCase("quit")) {
-                    System.out.println("Enter your command:");
-                    command = in.nextLine();
-                    //handle command here
-                    if (command.equalsIgnoreCase("robots")) {
-                        for (ClientHandler client :
-                                ClientHandler.clientHandlers) {
-                            System.out.println(client.toString());
+                    String command = "";
+                    while (!command.equalsIgnoreCase("quit")) {
+                        System.out.println("Enter your command:");
+                        command = in.nextLine();
+                        //handle command here
+                        if (command.equalsIgnoreCase("robots")) {
+                            for (ClientHandler client :
+                                    ClientHandler.clientHandlers) {
+                                System.out.println(client.toString());
+                            }
+                        }
+                        if (command.equalsIgnoreCase("dump")) {
+                            System.out.println(server.getWorld().toString());
                         }
                     }
-                    if (command.equalsIgnoreCase("dump")) {
-                        System.out.println(server.getWorld().toString());
-                    }
-                }
-                server.closeServerSocket();
-            }catch (NoSuchElementException e ){
+                    server.closeServerSocket();
+                }catch (NoSuchElementException e ){
                     System.out.println("Tests Running. No input needed");}
             }).start();
     }
@@ -156,7 +156,11 @@ public class Server implements Runnable {
             world = new World(list);
             world.setMaxWorldSpace();
 
-            getServerInputs();
+            try {
+                getServerInputs();
+            } catch (Exception e) {
+                System.out.println("something here");
+            }
             //method starts a thread for server command inputs
             while (!serverSocket.isClosed()) {
                 // Will be closed in the RobotClient Handler.
