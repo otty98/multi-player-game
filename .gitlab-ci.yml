@@ -56,6 +56,9 @@ acceptance-test-job:
     
 deploy-job:
   stage: deploy
+  image: docker:latest
+  services:
+    - docker:dind
   script:
     - docker build -t team17server:0.1-snapshot .
     
