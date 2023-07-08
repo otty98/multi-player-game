@@ -49,7 +49,7 @@ unit-test-job:   # This job runs in the test stage.
 
 acceptance-test-job:
   stage: a_test
-  image: ubuntu:latest
+  image: debian:buster-slim
   script:
     - apt update && apt install -y make && apt install -y maven && apt-get install psmisc
     - make
