@@ -152,13 +152,13 @@ public class Server implements Runnable {
             }
             //method starts a thread for server command inputs
             while (!serverSocket.isClosed()) {
-                // Will be closed in the RobotClient Handler.
+                // accepts connection from client
                 Socket socket = serverSocket.accept();
                 System.out.println("A new client has connected!");
                 ClientHandler clientHandler = new ClientHandler(socket, world);
                 Thread thread = new Thread(clientHandler);
                 // The start method begins the execution of a thread.
-                // When you call start() the run method is called.
+                // When you call start() the run method is called from ClientHandler.
                 // The operating system schedules the threads.
                 thread.start();
             }

@@ -114,6 +114,7 @@ public class ClientHandler implements Runnable {
             if (!(robot == null) && robot.isReloading()){
                 robot.setStatus(RobotStatus.NORMAL);
             }
+            //
             responseMessage = requestMessage.execute(robot, this.world);
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
