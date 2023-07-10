@@ -114,7 +114,7 @@ public class ClientHandler implements Runnable {
             if (!(robot == null) && robot.isReloading()){
                 robot.setStatus(RobotStatus.NORMAL);
             }
-            //
+
             responseMessage = requestMessage.execute(robot, this.world);
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
@@ -123,7 +123,19 @@ public class ClientHandler implements Runnable {
             }
 
         }
+        SendResponse(responseMessage);
 
+
+        // if quit was successful, then close off the connection and remove the clienthandler
+        // only close off after response written to client
+        if (requestMessage instanceof ShutdownQuitOffRequestMessage
+                && responseMessage instanceof SuccessResponseMessage){
+            world.increaseWorldSpace();
+            closeEverything(socket,bufferedReader,bufferedWriter);
+        }
+    }
+
+    private void SendResponse(ResponseMessage responseMessage){
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
         System.out.println("response "+ jsonToSend);
 
@@ -133,24 +145,6 @@ public class ClientHandler implements Runnable {
             this.bufferedWriter.flush();
         } catch (IOException e) {
             world.increaseWorldSpace();
-            closeEverything(socket, bufferedReader, bufferedWriter);
-        }
-        // if quit was successful, then close off the connection and remove the clienthandler
-        // only close off after response written to client
-        if (requestMessage instanceof ShutdownQuitOffRequestMessage
-                && responseMessage instanceof SuccessResponseMessage){
-            closeEverything(socket,bufferedReader,bufferedWriter);
-        }
-    }
-
-    private void HandleUnsupportedCommand(ResponseMessage errorResponse){
-        String jsonToSend = jsonHelper.ResponseMessageToJson(errorResponse);
-
-        try{
-            this.bufferedWriter.write(jsonToSend);
-            this.bufferedWriter.newLine();
-            this.bufferedWriter.flush();
-        } catch (IOException e){
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
