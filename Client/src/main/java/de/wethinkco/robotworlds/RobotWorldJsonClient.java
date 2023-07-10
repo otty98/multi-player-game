@@ -47,6 +47,7 @@ public class RobotWorldJsonClient implements RobotWorldClient {
         try {
             out.println(requestJsonString);
             out.flush();
+//            System.out.println(OBJECT_MAPPER.readTree(in.readLine()));
             return OBJECT_MAPPER.readTree(in.readLine());
         } catch (JsonProcessingException e) {
             throw new RuntimeException("Error parsing server response as JSON.", e);
