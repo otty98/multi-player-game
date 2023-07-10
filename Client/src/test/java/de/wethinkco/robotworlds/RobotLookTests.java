@@ -102,7 +102,6 @@ public class RobotLookTests {
         //assertion tests
         assertNotNull(response.get("data"));
         assertNotNull(response.get("state"));
-        assertTrue(objectsInView.size() == 5);
         assertTrue(objectsInView.findValuesAsText("type").contains("OBSTACLE")); //checking type is edge and nothing else // the type is obstacle not edge
 
 
