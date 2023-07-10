@@ -48,17 +48,13 @@ class LaunchRobotTests {
         JsonNode response = serverClient.sendRequest(request);
         System.out.println(response);
         // Then I should get a valid response from the server
-        assertNotNull(response.get("result"));
         assertEquals("OK", response.get("result").asText());
 
         // And the position should be (x:0, y:0)
-        assertNotNull(response.get("data"));
+
         // assertEquals("OK",response.get("data"));
-        assertNotNull(response.get("data").get("position"));
-        assertTrue(response.get("data").get("position").get(0).asInt() >= -2);
-        assertTrue(response.get("data").get("position").get(0).asInt() <= 2);
-        assertTrue(response.get("data").get("position").get(1).asInt() >= -2);
-        assertTrue(response.get("data").get("position").get(1).asInt() <= 2);
+        assertEquals(0, response.get("data").get("position").get(0).asInt());
+        assertEquals(0, response.get("data").get("position").get(1).asInt());
 
 
         // And I should lsalso get the state of the robot
@@ -81,12 +77,9 @@ class LaunchRobotTests {
         System.out.println(response);
 
         // Then I should get an error response
-        assertNotNull(response.get("result"));
         assertEquals("ERROR", response.get("result").asText());
 
         // And the message "Unsupported command"
-        assertNotNull(response.get("data"));
-        assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Unsupported command"));
     }
 
@@ -104,7 +97,6 @@ class LaunchRobotTests {
         System.out.println(response1);
     
         // Verify that HAL is successfully launched
-        assertNotNull(response1.get("result"));
         assertEquals("OK", response1.get("result").asText());
     
         // When I launch robot "R2D2" into the world
@@ -117,18 +109,11 @@ class LaunchRobotTests {
         System.out.println(response2);
         serverClient2.disconnect();
         // Then the launch should be successful
-        assertNotNull(response2.get("result"));
         assertEquals("OK", response2.get("result").asText());
-    
         // And a randomly allocated position of R2D2 should be returned
-        assertNotNull(response2.get("data"));
-        assertNotNull(response2.get("data").get("position"));
-        assertTrue(response2.get("data").get("position").isArray());
         assertEquals(2, response2.get("data").get("position").size());
-    
         int positionX = response2.get("data").get("position").get(0).asInt();
         int positionY = response2.get("data").get("position").get(1).asInt();
-    
         assertTrue(positionX >= -1 && positionX <= 1);
         assertTrue(positionY >= -1 && positionY <= 1);
 
@@ -257,11 +242,9 @@ class LaunchRobotTests {
             eachClient.disconnect();
         }
         // Then I should get an "ERROR" response
-        assertNotNull(response.get("result"));
         assertEquals("ERROR", response.get("result").asText());
 
         // And the message should indicate that there is no available space for launching a new robot
-        assertNotNull(response.get("data"));
         assertTrue(response.get("data").has("message"));
         String errorMessage = response.get("data").get("message").asText();
         assertTrue(errorMessage.contains("No more space in this world"));
@@ -288,16 +271,10 @@ class LaunchRobotTests {
     
         serverClient2.sendRequest(request);
         JsonNode response = serverClient.sendRequest(request);
-    
 
         // Then I should get an "ERROR" response
-        assertNotNull(response.get("result"));
-        System.out.println(response.toString());
         assertEquals("ERROR", response.get("result").asText());
-
         // And the message should indicate that the name is already taken by another robot
-        assertNotNull(response.get("data"));
-        assertNotNull(response.get("data").get("message"));
         assertTrue(response.get("data").get("message").asText().contains("Too many of you in this world"));
 
         serverClient2.disconnect();
@@ -336,18 +313,16 @@ class LaunchRobotTests {
                 "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                 "}";
         JsonNode response = serverClient.sendRequest(launchRequest);
-        System.out.println(response);
+
         // Disconnect each client
         for (RobotWorldClient eachClient : robotWorldClients) {
             eachClient.disconnect();
         }
 
         // Then I should get an "ERROR" response
-        assertNotNull(response.get("result"));
         assertEquals("ERROR", response.get("result").asText());
 
         // And the message should indicate that there is no available space for launching a new robot
-        assertNotNull(response.get("data"));
         assertTrue(response.get("data").has("message"));
         String errorMessage = response.get("data").get("message").asText();
         assertTrue(errorMessage.contains("No more space in this world"));
