@@ -88,18 +88,9 @@ public class ClientHandler implements Runnable {
         }
         world.increaseWorldSpace();
     }
-
-    private void HandleRequestMessage(RequestMessage requestMessage) {
+    private ResponseMessage isRobotValid(Robot robot, RequestMessage requestMessage){
         ResponseMessage responseMessage = null;
-
-        Robot robot = this.world.getRobotByName(this.clientUsername);
-
-        if (requestMessage instanceof invalidRequestMessage){
-            Map<String, Object> mapData = new HashMap<>();
-            mapData.put("message", "Unsupported command");
-            responseMessage = new ErrorResponseMessage("ERROR", mapData);
-        }
-        else if (world.getRobotByName(requestMessage.getRobot()) == null && !(requestMessage instanceof LaunchRequestMessage)){
+        if (world.getRobotByName(requestMessage.getRobot()) == null && !(requestMessage instanceof LaunchRequestMessage)){
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "Robot does not exist.");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
@@ -110,18 +101,31 @@ public class ClientHandler implements Runnable {
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
-        else {
-            if (!(robot == null) && robot.isReloading()){
-                robot.setStatus(RobotStatus.NORMAL);
-            }
+        else if (!(robot == null) && robot.isReloading()){
+            robot.setStatus(RobotStatus.NORMAL);
+        }
+        return responseMessage;
+    }
 
+    private void HandleRequestMessage(RequestMessage requestMessage) {
+        ResponseMessage responseMessage = null;
+
+        Robot robot = this.world.getRobotByName(this.clientUsername);
+        responseMessage = isRobotValid(robot,requestMessage);
+        if(responseMessage instanceof ErrorResponseMessage && !(requestMessage instanceof invalidRequestMessage)){
+        }
+        else if (requestMessage instanceof invalidRequestMessage){
+            Map<String, Object> mapData = new HashMap<>();
+            mapData.put("message", "Unsupported command");
+            responseMessage = new ErrorResponseMessage("ERROR", mapData);
+        }
+        else {
             responseMessage = requestMessage.execute(robot, this.world);
             if (requestMessage instanceof LaunchRequestMessage
                     && responseMessage instanceof SuccessResponseMessage){
                 this.clientUsername = (String) requestMessage.getRobot();
                 System.out.println("client username "+clientUsername);
             }
-
         }
         SendResponse(responseMessage);
 
