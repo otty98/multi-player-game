@@ -164,7 +164,7 @@ public class ClientHandler implements Runnable {
         // Close the socket after closing the streams.
 
         // If the client disconnects for any reason remove them from the list so their not interacted with in world
-
+        removeClientHandler();
         try {
             if (bufferedReader != null) {
                 bufferedReader.close();
@@ -181,7 +181,7 @@ public class ClientHandler implements Runnable {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        removeClientHandler();
+
 
 
 
