@@ -291,7 +291,7 @@ class LaunchRobotTests {
 
         // List of clients
         List<RobotWorldClient> robotWorldClients = new ArrayList<>();
-
+        int[] obstacle ={0,1};
         for (int i = 0; i < 8; i++) { // Launch 8 robots into the world
             RobotWorldClient serverClient2 = new RobotWorldJsonClient();
             serverClient2.connect(DEFAULT_IP, DEFAULT_PORT);
@@ -300,7 +300,12 @@ class LaunchRobotTests {
                     "\"command\": \"launch\"," +
                     "\"arguments\": [\"sniper\",\"5\",\"5\"]" +
                     "}";
-            serverClient2.sendRequest(launchRequest);
+
+            JsonNode response2 =serverClient2.sendRequest(launchRequest);
+            int x = response2.get("data").get("position").get(0).asInt();
+            int y = response2.get("data").get("position").get(1).asInt();
+            int[] position = {x,y};
+            assertNotEquals(obstacle,position);
             robotWorldClients.add(serverClient2);
         }
 
