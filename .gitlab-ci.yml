@@ -58,7 +58,7 @@ deploy-job:
   stage: deploy
   image: docker:latest
   before_script:
-    - apt update && apt install -y maven
+    - apk update && apk add maven
   services:
     - docker:dind
   script:
