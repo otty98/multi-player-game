@@ -89,7 +89,7 @@ public class Server implements Runnable {
 
         server = new Server();
         int exit = new CommandLine(server).execute(args);
-        System.exit(exit);
+
     }
 
     public List<IObstacle> SetObstacles(){

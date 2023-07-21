@@ -33,7 +33,7 @@ public class ClientHandler implements Runnable {
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String clientUsername;
-    private String clientMake;
+
     // a helper class that serializes and deserializes json to objects
     private final JsonHelper jsonHelper = new JsonHelper();
 
@@ -58,7 +58,7 @@ public class ClientHandler implements Runnable {
     // A blocking operation means the caller waits for the callee to finish its operation.
     @Override
     public void run() {
-        String jsonFromClient;
+        String jsonFromClient = "";
         // Continue to listen for messages while a connection with the client is still established.
         while (socket.isConnected()) {
             try {
@@ -67,9 +67,6 @@ public class ClientHandler implements Runnable {
                 System.out.println("Request from " + this.socket + ": " + jsonFromClient);
 
                 if (Objects.equals(jsonFromClient, null)) {
-
-                    world.removeRobot(world.getRobotByName(this.clientUsername));
-                    world.increaseWorldSpace();
                     closeEverything(socket, bufferedReader, bufferedWriter);
                     break;
 
@@ -80,13 +77,14 @@ public class ClientHandler implements Runnable {
             } catch (IOException | NullPointerException e) {
                 // Close everything gracefully.
                 System.out.println(clientUsername + " from " + this.socket + " disconnected" );
-                world.removeRobot(world.getRobotByName(this.clientUsername));
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
             }
 
         }
-        world.increaseWorldSpace();
+
+        closeEverything(socket, bufferedReader, bufferedWriter);
+
     }
     private ResponseMessage isRobotValid(Robot robot, RequestMessage requestMessage){
         ResponseMessage responseMessage = null;
@@ -168,7 +166,9 @@ public class ClientHandler implements Runnable {
         // Close the socket after closing the streams.
 
         // If the client disconnects for any reason remove them from the list so their not interacted with in world
+        world.removeRobot(world.getRobotByName(this.clientUsername));
         removeClientHandler();
+        world.increaseWorldSpace();
         try {
             if (bufferedReader != null) {
                 bufferedReader.close();
@@ -179,16 +179,10 @@ public class ClientHandler implements Runnable {
             if (socket != null) {
                 socket.close();
             }
-            Thread.sleep(3000);
+
         } catch (IOException e) {
             e.printStackTrace();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
         }
-
-
-
-
     }
 
     public void sendServerConfig(BufferedWriter bufferedWriter){
