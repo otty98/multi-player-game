@@ -132,7 +132,6 @@ public class ClientHandler implements Runnable {
         // only close off after response written to client
         if (requestMessage instanceof ShutdownQuitOffRequestMessage
                 && responseMessage instanceof SuccessResponseMessage){
-            world.increaseWorldSpace();
             closeEverything(socket,bufferedReader,bufferedWriter);
         }
     }
@@ -146,7 +145,6 @@ public class ClientHandler implements Runnable {
             this.bufferedWriter.newLine();
             this.bufferedWriter.flush();
         } catch (IOException e) {
-            world.increaseWorldSpace();
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }

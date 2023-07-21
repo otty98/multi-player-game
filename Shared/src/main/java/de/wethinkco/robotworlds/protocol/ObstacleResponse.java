@@ -4,6 +4,9 @@ import de.wethinkco.robotworlds.protocol.world.Type;
 
 public class ObstacleResponse
 {
+    private String direction;
+    private Type type;
+    private int steps;
     public void setDirection(String direction) {
         this.direction = direction;
     }
@@ -16,9 +19,7 @@ public class ObstacleResponse
         this.steps = steps;
     }
 
-    private String direction;
-    private Type type;
-    private int steps;
+
 
     public ObstacleResponse(){}
 
