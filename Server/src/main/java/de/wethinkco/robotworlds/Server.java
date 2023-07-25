@@ -78,11 +78,21 @@ public class Server implements Runnable {
                         if (command.equalsIgnoreCase("dump")) {
                             System.out.println(server.getWorld().toString());
                         }
+                        if (command.toUpperCase().contains("SAVE")){
+                            String[] saveCommand = command.split(" ");
+                            if(saveCommand.length > 1){
+                                String world_name = saveCommand[1];
+                                DatabaseHandler data = new DatabaseHandler(world_name);
+                            }
+                            else{
+                                System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
+                            }
+                        }
                     }
                     server.closeServerSocket();
 
                 }catch (NoSuchElementException e ){
-                    System.out.println("Tests Running. No input needed");}
+                    System.out.println("Inputs blocked");}
             }).start();
     }
     public static void main(String[] args) throws IOException {
