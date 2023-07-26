@@ -6,6 +6,7 @@ import java.sql.Connection;
 
 public class DatabaseHandler implements IDatabase{
     String worldName;
+
     Connection connection;
     DatabaseHandler(String worldName){
         this.worldName = worldName;
@@ -14,6 +15,15 @@ public class DatabaseHandler implements IDatabase{
 
     // tutorialspoint.com/sqlite/sqlite_java.htm
     public void connect() {
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+=======
+>>>>>>> Stashed changes
+        WorldDBConnect worldDBConnect = new WorldDBConnect();
+        Connection connection = worldDBConnect.getConnection();
+
+>>>>>>> Stashed changes
     }
 
     @Override

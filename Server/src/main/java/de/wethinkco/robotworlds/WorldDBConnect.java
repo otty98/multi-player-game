@@ -7,6 +7,7 @@ import java.sql.SQLException;
 public class WorldDBConnect {
     public static final String IN_MEMORY_DB_URL = "jdbc:sqlite::memory:";
     public static final String DISK_DB_URL = "jdbc:sqlite";
+    private Connection connection;
 
     private String dbUrl = null;
 
@@ -14,12 +15,18 @@ public class WorldDBConnect {
         processCmdLineArgs(args);
 
         // using try with resources
-        try(final Connection connection = DriverManager.getConnection(dbUrl)){
+        try(final Connection conn = DriverManager.getConnection(dbUrl)){
+            connection = conn;
             System.out.println(" Connected to database");
         }catch (SQLException e){
             System.err.println(e.getMessage());
         }
 
+    }
+
+    // create a getter to store the database connection
+    public Connection getConnection(){
+        return connection;
     }
 
     private void processCmdLineArgs(String[] args){
