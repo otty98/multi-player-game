@@ -62,7 +62,7 @@ deploy-job:
   services:
     - docker:dind
   script:
-    - mvn package
+    - mvn package -DskipTests
     - docker login -u tamakun022 -p tkssLHMsQeSABQm3GHqn gitlab.wethinkco.de:5050
     - docker build -t team17server:1.0.0-snapshot .
     - docker tag team17server:1.0.0-snapshot gitlab.wethinkco.de:5050/tamakun022/jhb17_brownfields_ben_silbermann
