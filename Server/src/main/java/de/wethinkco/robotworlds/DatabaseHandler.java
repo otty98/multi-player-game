@@ -11,7 +11,16 @@ public class DatabaseHandler implements IDatabase{
         this.worldName = worldName;
     }
     @Override
+
+    // tutorialspoint.com/sqlite/sqlite_java.htm
     public void connect() {
+        // Leehle copy paste connect method
+
+        //try( Connection connection = DriverManager.getConnection( dbUrl )){ // <1>Other ways to get a Connection
+        //            useTheDb( connection );
+        //        }catch( SQLException e ){
+        //            throw new RuntimeException( e );
+        //        }
     }
 
     @Override
@@ -21,7 +30,11 @@ public class DatabaseHandler implements IDatabase{
 
     @Override
     public void createData() {
-
+        // tatiana
+        //save data into table [save + arg]
+        //if arg exits in table then it should ask the person to enter a valid arg (name that's not taken )
+        // serializer takes java code and makes a database
+        // deserialize so that SQL can be interpreter by java to retrieve and save the world.
     }
 
     @Override
