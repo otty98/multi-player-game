@@ -9,21 +9,16 @@ public class DatabaseHandler implements IDatabase{
 
     Connection connection;
     DatabaseHandler(String worldName){
+        // uses WorldDBConnect to connect to the database and perform database operations
         this.worldName = worldName;
     }
     @Override
 
     // tutorialspoint.com/sqlite/sqlite_java.htm
     public void connect() {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
         WorldDBConnect worldDBConnect = new WorldDBConnect();
         Connection connection = worldDBConnect.getConnection();
 
->>>>>>> Stashed changes
     }
 
     @Override

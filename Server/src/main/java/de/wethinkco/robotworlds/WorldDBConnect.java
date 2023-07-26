@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class WorldDBConnect {
+    // responsible for handling the database connection
     public static final String IN_MEMORY_DB_URL = "jdbc:sqlite::memory:";
     public static final String DISK_DB_URL = "jdbc:sqlite";
     private Connection connection;
