@@ -174,7 +174,7 @@ public class Server implements Runnable {
             }
             world.resetEverything();
         } catch (IOException e) {
-
+            world.resetEverything();
             closeServerSocket();
         }
     }
