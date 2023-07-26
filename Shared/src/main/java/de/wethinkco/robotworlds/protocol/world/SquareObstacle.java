@@ -75,7 +75,6 @@ public class SquareObstacle implements IObstacle{
 
     @Override
     public boolean isPositionBlocked(Position newPosition) {
-        System.out.println("obstacle "+this.x +","+this.y);
         return (newPosition.getX() == this.x) &&
                 (newPosition.getY() == this.y);
     }
@@ -101,7 +100,7 @@ public class SquareObstacle implements IObstacle{
     }
 
     private int getSize() {
-        return 5;
+        return 1;
     }
 
     @Override
