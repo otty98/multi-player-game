@@ -27,7 +27,7 @@ import java.util.*;
         description = {"Initializes the Robot Worlds Server."}
 )
 public class Server implements Runnable {
-
+    DatabaseHandler data;
     @CommandLine.Option(
             names = {"-p", "--port"},
             description = {"Sets the port number"}
@@ -95,7 +95,10 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
+
                                 DatabaseHandler data = new DatabaseHandler(world_name, world);
+
+
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
@@ -159,25 +162,7 @@ public class Server implements Runnable {
         return list;
     }
 
-    public void setHeightAndWidth(){
-        //Writing config file
-        try{
 
-            FileWriter file = new FileWriter("Configuration.json");
-            file.write("{\n" +
-                    "  \"gridSize\": {\n" +
-                    "    \"height\": "+worldSize +",\n" +
-                    "    \"width\": "+worldSize +"\n" +
-                    "  },\n" +
-                    "  \"robotVisionField\": {\n" +
-                    "    \"visibility\":"+worldSize +"\n" +
-                    "  }\n" +
-                    "}");
-        file.close();}
-        catch (IOException e){
-            System.out.println("Invalid format for height");
-        }
-    }
     public void startServer() {
         try {
             ;
@@ -187,9 +172,11 @@ public class Server implements Runnable {
             // Listen for connections (clients to connect) on port 1234.
 
             List<IObstacle> list = SetObstacles();//checks if obstacles were passed in arguments
-            setHeightAndWidth();
-            getConfig();
+
+
             world = new World(list);
+            world.setHeightAndWidth(worldSize);
+            World.getConfig();
             world.setMaxWorldSpace();
             getServerInputs();
 
@@ -230,17 +217,5 @@ public class Server implements Runnable {
 
 
 
-    public static ServerConfig getConfig() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
 
-            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
-            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
-            return serverConfig;
-        } catch (Exception ex) {
-            System.out.println("Failed to read from Server Config: " + ex.getMessage());
-            throw new RuntimeException(ex);
-        }
-    }
 }

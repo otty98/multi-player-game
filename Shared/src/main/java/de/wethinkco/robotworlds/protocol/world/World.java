@@ -1,10 +1,16 @@
 package de.wethinkco.robotworlds.protocol.world;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.NewPositionResponse;
 import de.wethinkco.robotworlds.protocol.Position;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
 import java.awt.*;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -35,13 +41,36 @@ public class World {
 //        this.random = new Random();
     }
 
+
     public World(List<IObstacle> obstacles){
         this.obstacles = obstacles;
     }
     public void setZeroWorldSpace(){
         this.maxSpace = 0;
     }
+    public void setObstacles(List<IObstacle> obstacles){
 
+        this.obstacles = obstacles;
+        int i = 1;
+        System.out.println("Obstacles loaded at the following positions:");
+        for(IObstacle eachObstacle: obstacles){
+            System.out.println(i+". ("+ eachObstacle.getBottomLeftY()+","+ eachObstacle.getBottomLeftX());
+        }
+    }
+
+    public static ServerConfig getConfig() {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
+
+            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
+            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
+            return serverConfig;
+        } catch (Exception ex) {
+            System.out.println("Failed to read from Server Config: " + ex.getMessage());
+            throw new RuntimeException(ex);
+        }
+    }
     public void increaseWorldSpace(){
         int maxPoint;
         if (width == 1){
@@ -58,9 +87,28 @@ public class World {
             this.maxSpace = 1 - obstacles.size();
         }
         else{
-            this.maxSpace = ((width +1) * (width +1)) -obstacles.size();
+            this.maxSpace = ((width +1) * (width +1)) -obstacles.size() - connectedRobots.size();
         }
         System.out.println("Maximum positions: "+maxSpace);
+    }
+    public void setHeightAndWidth(int worldSize){
+        //Writing config file
+        try{
+
+            FileWriter file = new FileWriter("Configuration.json");
+            file.write("{\n" +
+                    "  \"gridSize\": {\n" +
+                    "    \"height\": "+worldSize +",\n" +
+                    "    \"width\": "+worldSize +"\n" +
+                    "  },\n" +
+                    "  \"robotVisionField\": {\n" +
+                    "    \"visibility\":"+worldSize +"\n" +
+                    "  }\n" +
+                    "}");
+            file.close();}
+        catch (IOException e){
+            System.out.println("Invalid format for height");
+        }
     }
 
     public int getMaxSpace() {

@@ -1,9 +1,18 @@
 package de.wethinkco.robotworlds;
 
+import de.wethinkco.robotworlds.protocol.world.PitObstacle;
 import de.wethinkco.robotworlds.protocol.world.World;
+
+import de.wethinkco.robotworlds.protocol.world.IObstacle;
+import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
+import org.json.JSONArray;
+
 import org.json.JSONObject;
 
 import java.sql.Connection;
+import java.sql.SQLOutput;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseHandler implements IDatabase{
     String worldName;
@@ -44,8 +53,37 @@ public class DatabaseHandler implements IDatabase{
         // serializer takes java code and makes a database
         // deserialize so that SQL can be interpreter by java to retrieve and save the world.
     }
-
+    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
+        world.setHeightAndWidth(worldSize);
+        world.setObstacles(obstacles);
+        world.setMaxWorldSpace();
+        World.getConfig();
+        System.out.println(worldName + " successfully loaded");
+    }
     @Override
     public void handleData(JSONObject data) {
+
+        int worldSize = data.getInt("size");
+        JSONArray obstacles = data.getJSONArray("obstacles");
+        List<IObstacle> obstacleList = new ArrayList<>();
+        IObstacle obstacle;
+        for (Object eachObstacle: obstacles){
+            JSONObject oneObstacle = (JSONObject) eachObstacle;
+            switch (oneObstacle.getString("type").toLowerCase()){
+                case "mine":
+                    break;
+                case "obstacle":
+                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y") );
+                    obstacleList.add(obstacle);
+                    break;
+                case "pit":
+                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y") );
+                    obstacleList.add(obstacle);
+                    break;
+            }
+            updateWorldSpecs(worldSize, obstacleList);
+        }
+
+
     }
 }
