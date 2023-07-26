@@ -16,11 +16,7 @@ public class DatabaseHandler implements IDatabase{
     public void connect() {
         // Leehle copy paste connect method
 
-        //try( Connection connection = DriverManager.getConnection( dbUrl )){ // <1>Other ways to get a Connection
-        //            useTheDb( connection );
-        //        }catch( SQLException e ){
-        //            throw new RuntimeException( e );
-        //        }
+
     }
 
     @Override
