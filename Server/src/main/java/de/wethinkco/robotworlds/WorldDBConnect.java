@@ -7,16 +7,14 @@ import java.sql.SQLException;
 public class WorldDBConnect {
     // responsible for handling the database connection
     public static final String IN_MEMORY_DB_URL = "jdbc:sqlite::memory:";
-    public static final String DISK_DB_URL = "jdbc:sqlite";
+    public static final String DISK_DB_URL = "jdbc:sqlite:worlddb.db";
     private Connection connection;
 
     private String dbUrl = null;
 
-    private WorldDBConnect( String[] args){
-        processCmdLineArgs(args);
-
+    WorldDBConnect(){
         // using try with resources
-        try(final Connection conn = DriverManager.getConnection(dbUrl)){
+        try(final Connection conn = DriverManager.getConnection(DISK_DB_URL)){
             connection = conn;
             System.out.println(" Connected to database");
         }catch (SQLException e){
@@ -30,13 +28,4 @@ public class WorldDBConnect {
         return connection;
     }
 
-    private void processCmdLineArgs(String[] args){
-        if(args.length == 2 && args[0].equals("-f")){
-            dbUrl = DISK_DB_URL + args[-1];
-        } else if (args.length == 0) {
-            dbUrl = IN_MEMORY_DB_URL;
-        }else{
-            throw new RuntimeException("Illegal command-line arguments.");
-        }
-    }
 }

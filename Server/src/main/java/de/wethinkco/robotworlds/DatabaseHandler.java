@@ -17,8 +17,14 @@ public class DatabaseHandler implements IDatabase{
     // tutorialspoint.com/sqlite/sqlite_java.htm
     public void connect() {
         WorldDBConnect worldDBConnect = new WorldDBConnect();
-        Connection connection = worldDBConnect.getConnection();
 
+        this.connection = worldDBConnect.getConnection();
+
+    }
+
+    public static void main(String[] args) {
+        DatabaseHandler b = new DatabaseHandler("hughes");
+        b.connect();
     }
 
     @Override
