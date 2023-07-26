@@ -14,9 +14,6 @@ public class DatabaseHandler implements IDatabase{
 
     // tutorialspoint.com/sqlite/sqlite_java.htm
     public void connect() {
-        // Leehle copy paste connect method
-
-
     }
 
     @Override
