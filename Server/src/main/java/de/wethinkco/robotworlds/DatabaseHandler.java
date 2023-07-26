@@ -1,14 +1,17 @@
 package de.wethinkco.robotworlds;
 
+import de.wethinkco.robotworlds.protocol.world.World;
 import org.json.JSONObject;
 
 import java.sql.Connection;
 
 public class DatabaseHandler implements IDatabase{
     String worldName;
+    World world;
 
     Connection connection;
-    DatabaseHandler(String worldName){
+    DatabaseHandler(String worldName, World world){
+        this.world = world;
         // uses WorldDBConnect to connect to the database and perform database operations
         this.worldName = worldName;
     }
@@ -23,12 +26,13 @@ public class DatabaseHandler implements IDatabase{
     }
 
     public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("hughes");
+        DatabaseHandler b = new DatabaseHandler("hughes", new World());
         b.connect();
     }
 
     @Override
     public JSONObject readData() {
+
         return null;
     }
 
@@ -43,6 +47,5 @@ public class DatabaseHandler implements IDatabase{
 
     @Override
     public void handleData(JSONObject data) {
-
     }
 }

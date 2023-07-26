@@ -60,6 +60,17 @@ public class Server implements Runnable {
     public Server() {
 
     }
+    /**
+     * The getServerInputs function is a thread that allows the user to input commands into the server.
+     * The function takes no parameters and returns nothing.
+     * It has two main functions: 1) it allows the user to quit out of the server, and 2) it prints out information about all robots connected to this server, as well as information about each robot's current state (position, orientation).
+
+     *
+     *
+     * @return A thread that runs in the background and listens for commands from the server
+     *
+     * @docauthor Trelent
+     */
     public void getServerInputs(){
 
             new Thread(() -> {
@@ -84,7 +95,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name);
+                                DatabaseHandler data = new DatabaseHandler(world_name, world);
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
@@ -103,6 +114,16 @@ public class Server implements Runnable {
         int exit = new CommandLine(server).execute(args);
 
     }
+
+
+
+
+    /**
+     * The SetPits function creates a list of pits and places them randomly in the world.
+
+     * @return A list of iobstacle objects
+
+     */
     public List<IObstacle> SetPits(){
         List<IObstacle> list = new ArrayList<IObstacle>();
         Random random = new Random();
