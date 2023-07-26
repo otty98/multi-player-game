@@ -52,6 +52,7 @@ acceptance-test-job:
   image: debian:buster-slim
   script:
     - apt update && apt install -y make && apt install -y maven && apt-get install psmisc
+    - mvn package -DskipTests
     - make
     
 deploy-job:
