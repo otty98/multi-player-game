@@ -233,14 +233,19 @@ public class Robot implements IWorldObject {
         int newY = this.robotPosition.getY();
         //boolean is_blocked = false;
 
-        if (this.getDirection().equals("NORTH")){
-            newY = newY + nrSteps;
-        } else if (this.getDirection().equals("EAST")){
-            newX = newX + nrSteps;
-        } else if (this.getDirection().equals("SOUTH")){
-            newY = newY - nrSteps;
-        } else if (this.getDirection().equals("WEST")) {
-            newX = newX - nrSteps;
+        switch (this.getDirection()) {
+            case "NORTH":
+                newY = newY + nrSteps;
+                break;
+            case "EAST":
+                newX = newX + nrSteps;
+                break;
+            case "SOUTH":
+                newY = newY - nrSteps;
+                break;
+            case "WEST":
+                newX = newX - nrSteps;
+                break;
         }
 
         Position newPosition = new Position(newX, newY);

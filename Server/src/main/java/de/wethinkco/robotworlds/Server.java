@@ -3,10 +3,7 @@ package de.wethinkco.robotworlds;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.wethinkco.robotworlds.protocol.world.IObstacle;
-import de.wethinkco.robotworlds.protocol.world.ServerConfig;
-import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
-import de.wethinkco.robotworlds.protocol.world.World;
+import de.wethinkco.robotworlds.protocol.world.*;
 import picocli.CommandLine;
 
 import java.io.FileWriter;
@@ -44,6 +41,11 @@ public class Server implements Runnable {
     private int worldSize = 1; // world size 1x1
     private ServerSocket serverSocket;
     private World world;
+    @CommandLine.Option(
+            names = {"--pits-on"},
+            description = {"Activates world pits 'false' by default"}
+    )
+    private boolean pitsOn = false;
     private static Server server;
     @CommandLine.Option(
             names = {"-o", "--obstacle"},
@@ -96,14 +98,28 @@ public class Server implements Runnable {
             }).start();
     }
     public static void main(String[] args) throws IOException {
-
+//        System.setProperty("picocli.trace", "DEBUG");
         server = new Server();
         int exit = new CommandLine(server).execute(args);
 
     }
-
-    public List<IObstacle> SetObstacles(){
+    public List<IObstacle> SetPits(){
         List<IObstacle> list = new ArrayList<IObstacle>();
+        Random random = new Random();
+        int NoOfPits = random.nextInt(worldSize*worldSize)+1;
+        System.out.println(NoOfPits+" pits placed at the following positions:");
+        for(int i = 1; i <= NoOfPits; i++){
+            int x = random.nextInt(worldSize)-(worldSize/2);
+            int y = random.nextInt(worldSize)-(worldSize/2);
+            System.out.println(i+". ("+x+","+y+")");
+            list.add(new PitObstacle(x,y));
+        }
+        return list;
+    }
+    public List<IObstacle> SetObstacles(){
+        List<IObstacle> list = new ArrayList<>();
+        if (pitsOn){
+        list = SetPits();}
         if (obstaclePos.equalsIgnoreCase("none")){
             System.out.println("No Obstacles");
         }
@@ -154,12 +170,8 @@ public class Server implements Runnable {
             getConfig();
             world = new World(list);
             world.setMaxWorldSpace();
+            getServerInputs();
 
-            try {
-                getServerInputs();
-            } catch (Exception e) {
-                System.out.println("something here");
-            }
             //method starts a thread for server command inputs
             while (!serverSocket.isClosed()) {
                 // accepts connection from client
@@ -174,7 +186,6 @@ public class Server implements Runnable {
             }
             world.resetEverything();
         } catch (IOException e) {
-            world.resetEverything();
             closeServerSocket();
         }
     }

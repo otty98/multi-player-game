@@ -166,7 +166,9 @@ public class World {
             try {
                 if (obstacle.isPathBlocked(robotPosition, newPosition)) {
                     updatePositionAfterObstacleBlocked(target, obstacle);
-                    return NewPositionResponse.OBSTACLE_BLOCKED;
+                    if(obstacle instanceof SquareObstacle){
+                    return NewPositionResponse.OBSTACLE_BLOCKED;}
+                    else return NewPositionResponse.PIT;
                 }
             } catch (RuntimeException e){
                 return NewPositionResponse.INVALID_MOVEMENT;

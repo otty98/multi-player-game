@@ -97,6 +97,7 @@ public class ClientHandler implements Runnable {
             Map<String, Object> mapData = new HashMap<>();
             mapData.put("message", "Your robot is dead.");
             responseMessage = new ErrorResponseMessage("ERROR", mapData);
+            SendResponse(responseMessage);
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
         else if (!(robot == null) && robot.isReloading()){

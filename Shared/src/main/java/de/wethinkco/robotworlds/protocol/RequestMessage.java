@@ -87,9 +87,8 @@ public abstract class RequestMessage {
                 return new StateRequestMessage(robot);
             default:
                 System.out.println("Invalid command.");
+                return new invalidRequestMessage();
         }
-
-        return null;
     }
 
     private String robot;

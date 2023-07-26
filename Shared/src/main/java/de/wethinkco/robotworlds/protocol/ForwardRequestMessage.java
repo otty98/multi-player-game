@@ -53,6 +53,11 @@ public class ForwardRequestMessage extends RequestMessage {
                 mapData.put("message", "There is a robot in the way.");
                 return new SuccessResponseMessage("Blocked", mapData, target);
             }
+            else if (newPositionResponse == NewPositionResponse.PIT){
+                target.setStatus(RobotStatus.DEAD);
+                mapData.put("message", "Your robot has fallen in a pit and is dead.");
+                return new ErrorResponseMessage("ERROR", mapData);
+            }
             else
             {
                 target = target.getUpdatedRobot();

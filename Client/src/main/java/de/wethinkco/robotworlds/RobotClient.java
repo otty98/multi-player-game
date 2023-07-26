@@ -186,11 +186,12 @@ public class RobotClient {
                 case "Turned right":
                     System.out.println("\nTurned right\n");
                     break;
+                case "Your robot has fallen in a pit and is dead.":
                 case "Your robot is dead.":
-                    System.out.println("\\033[H\\033[2J");
-                    System.out.println("\\u001B[1m You died!");
+                    System.out.println("You died!");
                     System.out.println("Thank you for playing Robot Worlds!");
                     System.out.println("If you'd like to play again, relaunch the program :)");
+                    System.exit(0);
                     break;
                 case "0 steps":
                     System.out.println("No movement done, 0 steps provided.");
