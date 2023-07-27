@@ -36,10 +36,10 @@ public class DatabaseHandler implements IDatabase{
 
     }
 
-    public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("hughes", new World());
-        b.connect();
-    }
+//    public static void main(String[] args) {
+//        DatabaseHandler b = new DatabaseHandler("hughes", new World());
+//        b.connect();
+//    }
 
     @Override
     public JSONObject readData() {

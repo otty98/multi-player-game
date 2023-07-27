@@ -10,7 +10,7 @@ public interface IDatabase {
 
     JSONObject readData();
 
-    void createData();
+    void createData(Connection connection);
 
     void handleData(JSONObject data);
 }

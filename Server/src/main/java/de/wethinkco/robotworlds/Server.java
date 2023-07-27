@@ -12,6 +12,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Connection;
 import java.util.*;
 
 /**
@@ -56,6 +57,7 @@ public class Server implements Runnable {
     public World getWorld(){
         return world;
     }
+    public WorldDBConnect worldDBConnect;
 
     public Server() {
 
@@ -97,7 +99,7 @@ public class Server implements Runnable {
                                 String world_name = saveCommand[1];
                                 DatabaseHandler data = new DatabaseHandler(world_name, world);
                                 data.connect();
-                                data.createData();
+                                data.createData(worldDBConnect.getConnection());
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
