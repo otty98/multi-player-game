@@ -87,11 +87,12 @@ public class DatabaseHandler implements IDatabase{
           //INTERPHASES CONFUSE ME
             for (IObstacle obstacle : world.getObstacles()) {
                 // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
-                insertObstacleStmt.setInt(1, obstacle.getX());
-                insertObstacleStmt.setInt(2, obstacle.getY());
+                insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
+                insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
 
-                insertObstacleStmt.setInt(3, getTypeIdFromType(obstacle.getType()));
-                insertObstacleStmt.setInt(4, worldId);
+
+                insertObstacleStmt.setInt(3, worldId);
+                insertObstacleStmt.setInt(4, getTypeIdFromType(obstacle.getType()));
                 insertObstacleStmt.executeUpdate();
             }
 
