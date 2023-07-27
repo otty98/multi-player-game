@@ -51,40 +51,44 @@ public class DatabaseHandler implements IDatabase {
 
     @Override
     public JSONObject readData(Connection connection) {
-        System.out.println("The world has been restored:  ");
         JSONObject worldData = new JSONObject();
         try {
-            Statement statement = connection.createStatement();
-            //Getting size from the worlds tables
-            String query = "SELECT " + "size" + " FROM " + "worlds";
-            ResultSet rs = statement.executeQuery(query);
-            worldData = new JSONObject();
-            int worldSize = rs.getInt("size");
-            worldData.put("size", worldSize);
+            // Prepare the statement for getting world size
+            String getSizeQuery = "SELECT size FROM worlds";
+            PreparedStatement getSizeStatement = connection.prepareStatement(getSizeQuery);
+            ResultSet rsSize = getSizeStatement.executeQuery();
 
-
-            //getting obstacles of that world.
-            String ObstacleQuery = "SELECT pos_x, pos_y, type_id FROM obstacles where world_id = '%s'";
-            ObstacleQuery=String.format(ObstacleQuery, worldName);
-            ResultSet rs2 = statement.executeQuery(ObstacleQuery);
-            List<JSONObject> row = new ArrayList<>();
-
-            while (rs2.next()) {
-                JSONObject eachObstacle = new JSONObject();
-                eachObstacle.put("pos_x" , rs2.getInt("pos_x"));
-                eachObstacle.put("pos_y" , rs2.getInt("pos_y"));
-                eachObstacle.put("type" , rs2.getString("type_id"));
-                row.add(eachObstacle);
-
-                worldData.put("obstacles", row);
+            if (rsSize.next()) {
+                int worldSize = rsSize.getInt("size");
+                worldData.put("size", worldSize);
             }
-            statement.close();
+
+            // Prepare the statement for getting obstacles
+            String getObstaclesQuery = "SELECT pos_x, pos_y, type_id FROM obstacles WHERE world_id = ?";
+            PreparedStatement getObstaclesStatement = connection.prepareStatement(getObstaclesQuery);
+            getObstaclesStatement.setString(1, worldName);
+            ResultSet rsObstacles = getObstaclesStatement.executeQuery();
+
+            List<JSONObject> obstacleList = new ArrayList<>();
+            while (rsObstacles.next()) {
+                JSONObject eachObstacle = new JSONObject();
+                eachObstacle.put("pos_x", rsObstacles.getInt("pos_x"));
+                eachObstacle.put("pos_y", rsObstacles.getInt("pos_y"));
+                eachObstacle.put("type", rsObstacles.getString("type_id"));
+                obstacleList.add(eachObstacle);
+            }
+            worldData.put("obstacles", obstacleList);
+
+            // Close the statements
+            getSizeStatement.close();
+            getObstaclesStatement.close();
         } catch (SQLException e) {
             e.printStackTrace();
         }
         System.out.println(worldData);
         return worldData;
     }
+
 
 
 
