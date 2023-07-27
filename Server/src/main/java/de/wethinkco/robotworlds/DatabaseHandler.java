@@ -192,5 +192,12 @@ public class DatabaseHandler implements IDatabase {
         }
             updateWorldSpecs(worldSize, obstacleList);
         }
+    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
+        world.setHeightAndWidth(worldSize);
+        world.setObstacles(obstacles);
+        world.setMaxWorldSpace();
+        World.getConfig();
+        System.out.println(worldName + " successfully loaded");
+    }
 
 }
