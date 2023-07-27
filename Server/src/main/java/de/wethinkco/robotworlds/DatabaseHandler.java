@@ -55,7 +55,9 @@ public class DatabaseHandler implements IDatabase{
         // serializer takes java code and makes a database
         // deserialize so that SQL can be interpreter by java to retrieve and save the world.
         try(final Statement stmt = connection.createStatement()){
-
+            boolean didResultSet = stmt.execute(
+                    "INSERT INTO worlds(name, size)"
+            )
         }catch (SQLException e){
             System.err.println(e.getMessage());
         }
