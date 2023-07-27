@@ -37,7 +37,7 @@ public class World {
     private List<IObstacle> obstacles;
 
     public World() {
-        this.obstacles = getObstacles();
+        this.obstacles = createObstacles();
 //        this.random = new Random();
     }
 
@@ -137,7 +137,11 @@ public class World {
     public boolean checkRobotPosition(Position position, Position position2){
         return position.getX()==position2.getX() && position.getY() == position2.getY();
     }
-    public List<IObstacle> getObstacles() {
+
+    public List<IObstacle> getObstacles(){
+        return this.obstacles;
+    }
+    public List<IObstacle> createObstacles() {
         Random random = new Random();
         List<IObstacle> obstacleList = new ArrayList<>();
         int randomNum = random.nextInt(20) + 1;

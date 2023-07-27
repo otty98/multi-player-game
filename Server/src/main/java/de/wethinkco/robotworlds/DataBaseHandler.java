@@ -105,14 +105,16 @@ public class DataBaseHandler implements IDatabase {
     @Override
     public void createData(final Connection connection) throws SQLException {
         try {
-            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES ("+worldName+","+GridSize.getHeight()+")";
-            Statement insertWorldStmt = connection.createStatement();
+            String insertWorldQuery = "INSERT INTO worlds (name, size) VALUES (?, ?)";
+            PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
+            insertWorldStmt.setString(1,worldName);
+            insertWorldStmt.setInt(2,GridSize.getHeight());
 
 
             // Execute the insert statement to add the world name to the "worlds" table
-            boolean gotAResultSet = insertWorldStmt.execute(insertWorldQuery); // ?
+            int gotAResultSet = insertWorldStmt.executeUpdate(); // ?
 
-            if (gotAResultSet) {
+            if (gotAResultSet == 0) {
                 throw new RuntimeException("Unexpectedly got a SQL result set.");
             } else {
                 final int updateCount = insertWorldStmt.getUpdateCount();
