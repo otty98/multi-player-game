@@ -122,15 +122,16 @@ public class DataBaseHandler implements IDatabase {
                     throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
                 }
                 // Retrieve the generated ID of the inserted row (world) in the "worlds" table
-                int worldId;
-                try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
-                    if (generatedKeys.next()) {
-                        worldId = generatedKeys.getInt(1);
-                    } else {
-                        throw new SQLException("Creating world failed, no ID obtained.");
-                    }
-                }
+//                int worldId;
+//                try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+//                    if (generatedKeys.next()) {
+//                        worldId = generatedKeys.getInt(1);
+//                    } else {
+//                        throw new SQLException("Creating world failed, no ID obtained.");
+//                    }
+//                }
 
+                //below there are 4 parameters represented by '?'. Set them by index 1 to 4 from left to right
                 String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
                 PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
 
@@ -139,7 +140,17 @@ public class DataBaseHandler implements IDatabase {
                     // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
                     insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
                     insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
-
+                    insertObstacleStmt.setString(3, worldName);
+                    if (obstacle instanceof PitObstacle){
+                    insertObstacleStmt.setString(4, "pit");
+                    }
+                    else if (obstacle instanceof SquareObstacle) {
+                        insertObstacleStmt.setString(4, "obstacle");
+                    }
+                    //need to create a MineObstacle class for below
+//                    else if (obstacle instanceof MineObstacle){
+//                    insertObstacleStmt.setString(4, "mine");
+//                    }
 
 
 //                            insertObstacleStmt.setInt(3, );
