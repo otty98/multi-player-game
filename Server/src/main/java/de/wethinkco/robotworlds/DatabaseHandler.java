@@ -1,10 +1,7 @@
 package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.protocol.world.PitObstacle;
-import de.wethinkco.robotworlds.protocol.world.World;
+import de.wethinkco.robotworlds.protocol.world.*;
 
-import de.wethinkco.robotworlds.protocol.world.IObstacle;
-import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
 import org.json.JSONArray;
 
 import org.json.JSONObject;
@@ -18,6 +15,7 @@ import java.util.List;
 
 public class DatabaseHandler implements IDatabase{
     String worldName;
+    GridSize gridSize;
     World world;
 
     Connection connection;
@@ -54,10 +52,10 @@ public class DatabaseHandler implements IDatabase{
 
     public void createData(final Connection connection) throws SQLException {
         try {
-            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUE (?, ?)";
+            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES (?, ?)";
             PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
             insertWorldStmt.setString(1, worldName);
-            insertWorldStmt.setString(2, world.);
+            insertWorldStmt.setInt(2, GridSize.getHeight());
 
             // Execute the insert statement to add the world name to the "worlds" table
             boolean gotAResultSet = insertWorldStmt.execute(); // ?
@@ -83,7 +81,7 @@ public class DatabaseHandler implements IDatabase{
                 }
             }
 
-            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)"; //HELP!
+            String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
             PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
 
           //INTERPHASES CONFUSE ME
