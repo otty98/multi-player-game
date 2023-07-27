@@ -42,7 +42,7 @@ public class DatabaseHandler implements IDatabase{
 //    }
 
     @Override
-    public JSONObject readData() {
+    public JSONObject readData(final Connection connection) {
 
         return null;
     }

@@ -8,7 +8,7 @@ public interface IDatabase {
 
     void connect();
 
-    JSONObject readData();
+    JSONObject readData(Connection connection);
 
     void createData(Connection connection);
 

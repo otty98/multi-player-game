@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.world.*;
+import org.json.JSONObject;
 import picocli.CommandLine;
 
 import java.io.FileWriter;
@@ -98,11 +99,23 @@ public class Server implements Runnable {
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
                                 DatabaseHandler data = new DatabaseHandler(world_name, world);
-                                data.connect();
                                 data.createData(worldDBConnect.getConnection());
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
+                            }
+                        }
+                        if (command.toUpperCase().contains("RESTORE")){
+                            String[] saveCommand = command.split(" ");
+                            if(saveCommand.length > 1){
+                                String world_name = saveCommand[1];
+                                DatabaseHandler data = new DatabaseHandler(world_name, world);
+                                JSONObject Read = data.readData(worldDBConnect.getConnection());
+                                data.handleData(Read);
+
+                            }
+                            else{
+                                System.out.println("Please enter a name to save the world. eg 'RESTORE'");
                             }
                         }
                     }
