@@ -97,13 +97,12 @@ public class DatabaseHandler implements IDatabase {
     @Override
     public void createData(final Connection connection) throws SQLException {
         try {
-            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES (?, ?)";
-            PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
-            insertWorldStmt.setString(1, worldName);
-            insertWorldStmt.setInt(2, GridSize.getHeight());
+            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES ("+worldName+","+GridSize.getHeight()+")";
+            Statement insertWorldStmt = connection.createStatement();
+
 
             // Execute the insert statement to add the world name to the "worlds" table
-            boolean gotAResultSet = insertWorldStmt.execute(); // ?
+            boolean gotAResultSet = insertWorldStmt.execute(insertWorldQuery); // ?
 
             if (gotAResultSet) {
                 throw new RuntimeException("Unexpectedly got a SQL result set.");
@@ -113,46 +112,34 @@ public class DatabaseHandler implements IDatabase {
                     System.out.println("World name inserted successfully!");
                 } else {
                     throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
-
-
-            // Retrieve the generated ID of the inserted row (world) in the "worlds" table
-//            int worldId;
-//            try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
-//                if (generatedKeys.next()) {
-//                    worldId = generatedKeys.getInt(1);
-//                } else {
-//                    throw new SQLException("Creating world failed, no ID obtained.");
-//                }
-
-
-                        }
+                }
                 // Retrieve the generated ID of the inserted row (world) in the "worlds" table
-                        int worldId;
-                        try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
-                            if (generatedKeys.next()) {
-                                worldId = generatedKeys.getInt(1);
-                            } else {
-                                throw new SQLException("Creating world failed, no ID obtained.");
-                            }
-                        }
+                int worldId;
+                try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        worldId = generatedKeys.getInt(1);
+                    } else {
+                        throw new SQLException("Creating world failed, no ID obtained.");
+                    }
+                }
 
-                        String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
-                        PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
+                String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
+                PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
 
-                        //INTERPHASES CONFUSE ME
-                        for (IObstacle obstacle : world.getObstacles()) {
-                            // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
-                            insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
-                            insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
+                //INTERPHASES CONFUSE ME
+                for (IObstacle obstacle : world.getObstacles()) {
+                    // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
+                    insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
+                    insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
 
 
 
 //                            insertObstacleStmt.setInt(3, );
 //                            insertObstacleStmt.setInt(4, ));
-                            insertObstacleStmt.executeUpdate();
-                        }
+                    insertObstacleStmt.executeUpdate();
+                }
 
-                        System.out.println("Data created successfully!");
+                System.out.println("Data created successfully!");
 
                 }
             }
@@ -162,8 +149,12 @@ public class DatabaseHandler implements IDatabase {
     }
 
 
-    private int getWorldIdByName(){
-        
+    private int getWorldIdByName(String name){
+
+    }
+
+    private int getTypeIdByTypeName(String typeName){
+
     }
 
 
