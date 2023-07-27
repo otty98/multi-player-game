@@ -99,6 +99,11 @@ public class PitObstacle implements IObstacle{
         return this.y + getSize() - 1;
     }
 
+    @Override
+    public String getType() {
+        return null;
+    }
+
     private int getSize() {
         return 5;
     }

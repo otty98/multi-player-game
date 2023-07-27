@@ -46,11 +46,12 @@ public class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("world1", new World(), "Save");
+        DatabaseHandler b = new DatabaseHandler("world1", new World(), "restore");
     }
 
     @Override
     public JSONObject readData(Connection connection) {
+        System.out.println("The world has been restored:  ");
         JSONObject worldData = new JSONObject();
         try {
             Statement statement = connection.createStatement();
@@ -67,11 +68,12 @@ public class DatabaseHandler implements IDatabase {
             ObstacleQuery=String.format(ObstacleQuery, worldName);
             ResultSet rs2 = statement.executeQuery(ObstacleQuery);
             List<JSONObject> row = new ArrayList<>();
+
             while (rs2.next()) {
                 JSONObject eachObstacle = new JSONObject();
-                eachObstacle.put("pos_x", rs2.getInt("pos_x"));
-                eachObstacle.put("pos_y", rs2.getInt("pos_y"));
-                eachObstacle.put("type", rs2.getString("type_id"));
+                eachObstacle.put("pos_x" , rs2.getInt("pos_x"));
+                eachObstacle.put("pos_y" , rs2.getInt("pos_y"));
+                eachObstacle.put("type" , rs2.getString("type_id"));
                 row.add(eachObstacle);
 
                 worldData.put("obstacles", row);
@@ -149,6 +151,7 @@ public class DatabaseHandler implements IDatabase {
     }
 
 
+
     private int getWorldIdByName(String name){
 
     }
@@ -157,6 +160,10 @@ public class DatabaseHandler implements IDatabase {
 
     }
 
+//    private int getWorldIdByName(){
+//        return ;
+//
+//    }
 
 
     @Override
