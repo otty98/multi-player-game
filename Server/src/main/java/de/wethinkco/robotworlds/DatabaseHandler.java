@@ -58,7 +58,6 @@ public class DatabaseHandler implements IDatabase{
     @Override
     public void createData(final Connection connection) throws SQLException {
         try {
-            // Prepare the SQL statement to insert the world name into the "worlds" table
             String insertWorldQuery = "INSERT INTO worlds(name, size)";
             PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
             insertWorldStmt.setString(1, worldName);
