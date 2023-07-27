@@ -52,9 +52,9 @@ public class World {
 
         this.obstacles = obstacles;
         int i = 1;
-        System.out.println("Obstacles loaded at the following positions:");
+        System.out.println("Obstacles loaded at the following positions: ");
         for(IObstacle eachObstacle: obstacles){
-            System.out.println(i+". ("+ eachObstacle.getBottomLeftY()+","+ eachObstacle.getBottomLeftX());
+            System.out.println(i+". "+ (eachObstacle.getBottomLeftY()+","+ eachObstacle.getBottomLeftX()));
         }
     }
 

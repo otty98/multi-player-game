@@ -152,13 +152,13 @@ public class DatabaseHandler implements IDatabase {
 
 
 
-    private int getWorldIdByName(String name){
-
-    }
-
-    private int getTypeIdByTypeName(String typeName){
-
-    }
+//    private int getWorldIdByName(String name){
+//
+//    }
+//
+//    private int getTypeIdByTypeName(String typeName){
+//
+//    }
 
 //    private int getWorldIdByName(){
 //        return ;
