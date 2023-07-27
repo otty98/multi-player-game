@@ -51,7 +51,7 @@ public class DatabaseHandler implements IDatabase{
      * in. The function also converts obstacle types from their string representation to an integer ID.
      */
     @Override
-<<<<<<< Updated upstream
+
     public void createData(final Connection connection) throws SQLException {
         try {
             String insertWorldQuery = "INSERT INTO worlds(name, size)";
@@ -71,21 +71,9 @@ public class DatabaseHandler implements IDatabase{
                     throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
                 }
             }
-=======
-    public void createData(final Connection connection) {
-        // tatiana
-        //save data into table [save + arg]
-        //if arg exits in table then it should ask the person to enter a valid arg (name that's not taken )
-        // serializer takes java code and makes a database
-        // deserialize so that SQL can be interpreter by java to retrieve and save the world.
-        try(final Statement stmt = connection.createStatement()){
-            boolean didResultSet = stmt.execute(
-                    "INSERT INTO worlds(name, size) VALUES ("
-            )
-        }catch (SQLException e){
-            System.err.println(e.getMessage());
-        }
->>>>>>> Stashed changes
+
+
+
 
             // Retrieve the generated ID of the inserted row (world) in the "worlds" table
             int worldId;
