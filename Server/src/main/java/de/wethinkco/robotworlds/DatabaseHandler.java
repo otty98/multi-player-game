@@ -51,6 +51,7 @@ public class DatabaseHandler implements IDatabase {
 
     @Override
     public JSONObject readData(Connection connection) {
+        System.out.println("The followingb world(s) are saved: ");
         JSONObject worldData = new JSONObject();
         try {
             // Prepare the statement for getting world size
