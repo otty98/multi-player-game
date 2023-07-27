@@ -49,11 +49,6 @@ public class DatabaseHandler implements IDatabase{
 
     @Override
     public void createData(final Connection connection) {
-        // tatiana
-        //save data into table [save + arg]
-        //if arg exits in table then it should ask the person to enter a valid arg (name that's not taken )
-        // serializer takes java code and makes a database
-        // deserialize so that SQL can be interpreter by java to retrieve and save the world.
         try(final Statement stmt = connection.createStatement()){
             boolean didResultSet = stmt.execute(
                     "INSERT INTO worlds(name, size)"
