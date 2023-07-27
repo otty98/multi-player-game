@@ -10,7 +10,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.sql.SQLOutput;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,12 +48,18 @@ public class DatabaseHandler implements IDatabase{
     }
 
     @Override
-    public void createData() {
+    public void createData(final Connection connection) {
         // tatiana
         //save data into table [save + arg]
         //if arg exits in table then it should ask the person to enter a valid arg (name that's not taken )
         // serializer takes java code and makes a database
         // deserialize so that SQL can be interpreter by java to retrieve and save the world.
+        try(final Statement stmt = connection.createStatement()){
+
+        }catch (SQLException e){
+            System.err.println(e.getMessage());
+        }
+
     }
     private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
         world.setHeightAndWidth(worldSize);
