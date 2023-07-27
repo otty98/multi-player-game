@@ -47,17 +47,54 @@ public class DatabaseHandler implements IDatabase{
         return null;
     }
 
-    @Override
-    public void createData(final Connection connection) {
-        try(final Statement stmt = connection.createStatement()){
-            boolean didResultSet = stmt.execute(
-                    "INSERT INTO worlds(name, size)"
-            )
-        }catch (SQLException e){
-            System.err.println(e.getMessage());
-        }
 
+
+    @Override
+    public void createData(final Connection connection) throws SQLException {
+        try {
+            // Prepare the SQL statement to insert the world name into the "worlds" table
+            String insertWorldQuery = "INSERT INTO worlds (name) VALUES (?)";
+            PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
+            insertWorldStmt.setString(1, worldName);
+
+            // Execute the insert statement to add the world name to the "worlds" table
+            int rowsInserted = insertWorldStmt.executeUpdate();
+
+            if (rowsInserted > 0) {
+                System.out.println("World name inserted successfully!");
+            } else {
+                System.out.println("Failed to insert world name.");
+            }
+
+            // Prepare the SQL statement to insert obstacles into the "obstacles" table
+            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)";
+            PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
+
+            // Retrieve the generated ID of the inserted row (world) in the "worlds" table
+            int worldId;
+            try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    worldId = generatedKeys.getInt(1);
+                } else {
+                    throw new SQLException("Creating world failed, no ID obtained.");
+                }
+            }
+
+            // Iterate through the list of obstacles and insert each one into the "obstacles" table
+            for (IObstacle obstacle : world.getObstacles()) {
+                insertObstacleStmt.setInt(1, worldId);
+                insertObstacleStmt.setString(2, obstacle.getType());
+                insertObstacleStmt.setInt(3, obstacle.getSize());
+                insertObstacleStmt.executeUpdate();
+            }
+
+            System.out.println("Data created successfully!");
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
+
     private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
         world.setHeightAndWidth(worldSize);
         world.setObstacles(obstacles);
