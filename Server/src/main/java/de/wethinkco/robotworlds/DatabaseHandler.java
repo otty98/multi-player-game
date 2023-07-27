@@ -95,7 +95,6 @@ public class DatabaseHandler implements IDatabase {
      * in. The function also converts obstacle types from their string representation to an integer ID.
      */
     @Override
-
     public void createData(final Connection connection) throws SQLException {
         try {
             String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES (?, ?)";
@@ -114,6 +113,16 @@ public class DatabaseHandler implements IDatabase {
                     System.out.println("World name inserted successfully!");
                 } else {
                     throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
+
+
+            // Retrieve the generated ID of the inserted row (world) in the "worlds" table
+//            int worldId;
+//            try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+//                if (generatedKeys.next()) {
+//                    worldId = generatedKeys.getInt(1);
+//                } else {
+//                    throw new SQLException("Creating world failed, no ID obtained.");
+//                }
 
 
                         }
@@ -137,8 +146,9 @@ public class DatabaseHandler implements IDatabase {
                             insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
 
 
-                            insertObstacleStmt.setInt(3, worldId);
-//                            insertObstacleStmt.setInt(4, getTypeIdFromType(obstacle.getType()));
+
+//                            insertObstacleStmt.setInt(3, );
+//                            insertObstacleStmt.setInt(4, ));
                             insertObstacleStmt.executeUpdate();
                         }
 
@@ -150,6 +160,13 @@ public class DatabaseHandler implements IDatabase {
             e.printStackTrace();
         }
     }
+
+
+    private int getWorldIdByName(){
+        
+    }
+
+
 
     @Override
     public void handleData(JSONObject data) {
