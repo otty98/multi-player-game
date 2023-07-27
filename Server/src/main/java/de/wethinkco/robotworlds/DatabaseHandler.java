@@ -7,6 +7,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.sql.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,10 +34,89 @@ public class DatabaseHandler implements IDatabase {
 
     }
 
-    public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("hughes", new World());
-        b.connect();
-        b.readData(b.connection);
+    /**
+     * The createData function creates a new world in the database.
+     * It first inserts the name of the world into the table, and then retrieves its ID.
+     * Then it iterates through all obstacles in that world, inserting each one into its own row in
+     * the table with a foreign key to link it to its parent (the newly created) row
+     * in. The function also converts obstacle types from their string representation to an integer ID.
+     */
+    @Override
+    public void createData(final Connection connection) throws SQLException {
+        try {
+            String insertWorldQuery = "INSERT INTO worlds(name, size)";
+            PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
+            insertWorldStmt.setString(1, worldName);
+
+            // Execute the insert statement to add the world name to the "worlds" table
+            boolean gotAResultSet = insertWorldStmt.execute();
+
+            if (gotAResultSet) {
+                throw new RuntimeException("Unexpectedly got a SQL result set.");
+            } else {
+                final int updateCount = insertWorldStmt.getUpdateCount();
+                if (updateCount == 1) {
+                    System.out.println("World name inserted successfully!");
+                } else {
+                    throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
+                }
+            }
+
+            // Retrieve the generated ID of the inserted row (world) in the "worlds" table
+            int worldId;
+            try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    worldId = generatedKeys.getInt(1);
+                } else {
+                    throw new SQLException("Creating world failed, no ID obtained.");
+                }
+            }
+
+            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)"; //HELP!
+            PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
+
+            //INTERPHASES CONFUSE ME
+            for (IObstacle obstacle : world.getObstacles()) {
+                // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
+                insertObstacleStmt.setInt(1, obstacle.getX());
+                insertObstacleStmt.setInt(2, obstacle.getY());
+
+                insertObstacleStmt.setInt(3, getTypeIdFromType(obstacle.getType()));
+                insertObstacleStmt.setInt(4, worldId);
+                insertObstacleStmt.executeUpdate();
+            }
+
+            System.out.println("Data created successfully!");
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @Override
+    public void handleData(JSONObject data) {
+
+        int worldSize = data.getInt("size");
+        JSONArray obstacles = data.getJSONArray("obstacles");
+        List<IObstacle> obstacleList = new ArrayList<>();
+        IObstacle obstacle;
+        for (Object eachObstacle: obstacles){
+            JSONObject oneObstacle = (JSONObject) eachObstacle;
+            switch (oneObstacle.getString("type").toLowerCase()){
+                case "mine":
+                    break;
+                case "obstacle":
+                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y") );
+                    obstacleList.add(obstacle);
+                    break;
+                case "pit":
+                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y") );
+                    obstacleList.add(obstacle);
+                    break;
+            }
+            updateWorldSpecs(worldSize, obstacleList);
+        }
     }
 
 
@@ -123,5 +203,8 @@ public class DatabaseHandler implements IDatabase {
                 }
             }
         }
+
+        return new JSONObject(database);
+
     }
 }
