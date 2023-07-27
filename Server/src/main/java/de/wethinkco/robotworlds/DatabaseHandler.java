@@ -50,10 +50,6 @@ public class DatabaseHandler implements IDatabase{
      * Then it iterates through all obstacles in that world, inserting each one into its own row in
      * the table with a foreign key to link it to its parent (the newly created) row
      * in. The function also converts obstacle types from their string representation to an integer ID.
-
-     *
-     * @param final Connection connection Pass the connection to the database
-
      */
     @Override
     public void createData(final Connection connection) throws SQLException {
