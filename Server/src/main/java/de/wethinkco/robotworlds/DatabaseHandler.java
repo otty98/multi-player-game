@@ -54,12 +54,13 @@ public class DatabaseHandler implements IDatabase{
 
     public void createData(final Connection connection) throws SQLException {
         try {
-            String insertWorldQuery = "INSERT INTO worlds(name, size)";
+            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUE (?, ?)";
             PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
             insertWorldStmt.setString(1, worldName);
+            insertWorldStmt.setString(2, world.);
 
             // Execute the insert statement to add the world name to the "worlds" table
-            boolean gotAResultSet = insertWorldStmt.execute();
+            boolean gotAResultSet = insertWorldStmt.execute(); // ?
 
             if (gotAResultSet) {
                 throw new RuntimeException("Unexpectedly got a SQL result set.");
@@ -71,9 +72,6 @@ public class DatabaseHandler implements IDatabase{
                     throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
                 }
             }
-
-
-
 
             // Retrieve the generated ID of the inserted row (world) in the "worlds" table
             int worldId;
