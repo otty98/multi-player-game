@@ -99,8 +99,8 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world);
-                                data.createData(worldDBConnect.getConnection());
+                                DatabaseHandler data = new DatabaseHandler(world_name, world, "save");
+
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
@@ -110,7 +110,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world);
+                                DatabaseHandler data = new DatabaseHandler(world_name, world, "restore");
                                 JSONObject Read = data.readData(worldDBConnect.getConnection());
                                 data.handleData(Read);
 
