@@ -8,11 +8,12 @@ import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
 import org.json.JSONArray;
 
 import org.json.JSONObject;
+import java.sql.PreparedStatement;
+
 
 import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.SQLOutput;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,10 +37,6 @@ public class DatabaseHandler implements IDatabase{
 
     }
 
-//    public static void main(String[] args) {
-//        DatabaseHandler b = new DatabaseHandler("hughes", new World());
-//        b.connect();
-//    }
 
     @Override
     public JSONObject readData(final Connection connection) {
@@ -59,7 +56,7 @@ public class DatabaseHandler implements IDatabase{
             boolean gotAResultSet = insertWorldStmt.execute();
 
             if (gotAResultSet) {
-                throw new RuntimeException("Unexpectedly got a SQL resultset.");
+                throw new RuntimeException("Unexpectedly got a SQL result set.");
             } else {
                 final int updateCount = insertWorldStmt.getUpdateCount();
                 if (updateCount == 1) {
