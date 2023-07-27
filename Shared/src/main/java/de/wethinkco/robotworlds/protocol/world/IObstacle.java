@@ -13,4 +13,5 @@ public interface IObstacle extends IWorldObject{
     int getBottomRightX();
     int getTopLeftY();
 
+    String getType();
 }

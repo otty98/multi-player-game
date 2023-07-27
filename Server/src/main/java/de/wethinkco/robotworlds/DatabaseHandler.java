@@ -44,11 +44,22 @@ public class DatabaseHandler implements IDatabase{
         return null;
     }
 
+    /**
+     * The createData function creates a new world in the database.
+     * It first inserts the name of the world into the table, and then retrieves its ID.
+     * Then it iterates through all obstacles in that world, inserting each one into its own row in
+     * the table with a foreign key to link it to its parent (the newly created) row
+     * in. The function also converts obstacle types from their string representation to an integer ID.
+
+     *
+     * @param final Connection connection Pass the connection to the database
+
+     */
     @Override
     public void createData(final Connection connection) throws SQLException {
         try {
             // Prepare the SQL statement to insert the world name into the "worlds" table
-            String insertWorldQuery = "INSERT INTO worlds (name) VALUES (?)";
+            String insertWorldQuery = "INSERT INTO worlds(name, size)";
             PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
             insertWorldStmt.setString(1, worldName);
 
@@ -76,15 +87,17 @@ public class DatabaseHandler implements IDatabase{
                 }
             }
 
-            // Prepare the SQL statement to insert obstacles into the "obstacles" table
-            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)";
+            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)"; //HELP!
             PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
 
-            // Iterate through the list of obstacles and insert each one into the "obstacles" table
+          //INTERPHASES CONFUSE ME
             for (IObstacle obstacle : world.getObstacles()) {
-                insertObstacleStmt.setInt(1, worldId);
-                insertObstacleStmt.setString(2, obstacle.getType());
-                insertObstacleStmt.setInt(3, obstacle.getSize());
+                // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
+                insertObstacleStmt.setInt(1, obstacle.getX());
+                insertObstacleStmt.setInt(2, obstacle.getY());
+
+                insertObstacleStmt.setInt(3, getTypeIdFromType(obstacle.getType()));
+                insertObstacleStmt.setInt(4, worldId);
                 insertObstacleStmt.executeUpdate();
             }
 
