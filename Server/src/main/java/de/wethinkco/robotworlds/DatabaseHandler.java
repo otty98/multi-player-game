@@ -48,6 +48,9 @@ public class DatabaseHandler implements IDatabase{
     }
 
 
+    import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
     @Override
     public void createData(final Connection connection) throws SQLException {
@@ -58,12 +61,17 @@ public class DatabaseHandler implements IDatabase{
             insertWorldStmt.setString(1, worldName);
 
             // Execute the insert statement to add the world name to the "worlds" table
-            int rowsInserted = insertWorldStmt.executeUpdate();
+            boolean gotAResultSet = insertWorldStmt.execute();
 
-            if (rowsInserted > 0) {
-                System.out.println("World name inserted successfully!");
+            if (gotAResultSet) {
+                throw new RuntimeException("Unexpectedly got a SQL resultset.");
             } else {
-                System.out.println("Failed to insert world name.");
+                final int updateCount = insertWorldStmt.getUpdateCount();
+                if (updateCount == 1) {
+                    System.out.println("World name inserted successfully!");
+                } else {
+                    throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
+                }
             }
 
             // Prepare the SQL statement to insert obstacles into the "obstacles" table
@@ -95,13 +103,6 @@ public class DatabaseHandler implements IDatabase{
         }
     }
 
-    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
-        world.setHeightAndWidth(worldSize);
-        world.setObstacles(obstacles);
-        world.setMaxWorldSpace();
-        World.getConfig();
-        System.out.println(worldName + " successfully loaded");
-    }
     @Override
     public void handleData(JSONObject data) {
 
