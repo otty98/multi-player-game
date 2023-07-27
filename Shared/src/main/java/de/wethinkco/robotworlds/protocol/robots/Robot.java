@@ -47,6 +47,17 @@ public class Robot implements IWorldObject {
     @JsonIgnore
     private String directionOfObject;
 
+    /**
+     * The Robot function is a constructor for the Robot class.
+     * It takes in a String as an argument and sets the robotName to that string.
+     * The position of the robot is set to (0,0) by default, but can be changed later on.
+
+     *
+     * @param String robotName Set the name of the robot
+     *
+     * @return A robot object with a name, position, direction and status
+     *
+     */
     public Robot(String robotName)
     {
         this.robotPosition = new Position(0,0);
@@ -62,6 +73,23 @@ public class Robot implements IWorldObject {
     }
 
     // for unit test
+    /**
+     * The Robot function is a constructor for the Robot class.
+     * It initializes all of the variables that are used in this class.
+
+     *
+     *
+     * @return A new robot object
+     *
+     * @docauthor Trelent
+     */
+    /**
+     * The Robot function is a constructor for the Robot class.
+     * It initializes all of the variables that are used in this class.
+
+     *
+     *
+     */
     public Robot() {
         this.robotPosition = new Position(1,0);
         this.position = new ArrayList<>();
@@ -227,6 +255,19 @@ public class Robot implements IWorldObject {
         return this.directionOfObject;
     }
 
+    /**
+     * The updatePosition function updates the position of the robot.
+     * It takes in a number of steps and a world object as parameters.
+     * The function then checks if there is an obstacle in front of it, or if it's going to go outside the world boundaries.
+     * If there is no obstacle, and it's not going to go outside the world boundaries, then its position will be updated accordingly.
+
+     *
+     * @param int nrSteps Determine how many steps the robot should take
+     * @param World world Check if the path is blocked
+     *
+     * @return A newpositionresponse
+     *
+     */
     public NewPositionResponse updatePosition(int nrSteps, World world)
     {
         int newX = this.robotPosition.getX();
@@ -284,6 +325,13 @@ public class Robot implements IWorldObject {
         return NewPositionResponse.OUTSIDE_WORLD;
     }
 
+    /**
+     * The updateDirection function takes in a string as an argument and updates the direction of the robot.
+     *
+     *
+     * @param String directionSignal Determine which direction the rover should turn
+     *
+     */
     public boolean updateDirection(String directionSignal){
 
         if (directionSignal.equalsIgnoreCase("right")) {
@@ -320,6 +368,10 @@ public class Robot implements IWorldObject {
         return false;
     }
 
+    /**
+     * The toString function is used to print out the Robot's position, direction, shields, shots and status.
+     * @return A string containing the position, direction, shields and shots of the robot
+     */
     @Override
     public String toString() {
         return "Robot{" +
@@ -331,6 +383,15 @@ public class Robot implements IWorldObject {
                 '}';
     }
 
+    /**
+     * The createRobot function takes in a robot name and a robot make, and returns
+     * an instance of the corresponding Robot subclass. If the user inputs an empty
+     * string or whitespace for their robot's name, then createRobot will return null.
+     * @param String robotName Set the name of the robot
+     * @param String robotMake Determine what type of robot to create
+     *
+
+     */
     public static Robot createRobot(String robotName, String robotMake){
         if (!(robotName.equals("") || robotName.equals(" "))) {
             switch (robotMake) {
@@ -349,6 +410,13 @@ public class Robot implements IWorldObject {
         return null;
     }
 
+    /**
+     * The isRobotInPath function checks if the robot is in the path of a given edge.
+     * @param Position robotPosition Determine the position of the robot
+     * @param Position edgePosition Determine the direction of movement
+     * @return True if the robot is in the path of a given edge
+
+     */
     public boolean isRobotInPath(Position robotPosition, Position edgePosition) {
         if (robotPosition.getX() == edgePosition.getX() && robotPosition.getY() != edgePosition.getY()) {
             boolean forwardMovement = edgePosition.getY() > robotPosition.getY();
@@ -420,11 +488,31 @@ public class Robot implements IWorldObject {
         return this;
     }
 
+    /**
+     * The setPosition function sets the position of the object to a new x and y value.
+     *
+     *
+     * @param int x Set the x position of the object
+     * @param int y Set the y position of the object
+     *
+     * @return The position of the player
+     *
+     *
+     */
     public void setPosition(int x, int y){
         this.position.set(0, x);
         this.position.set(1, y);
     }
 
+    /**
+     * The minusShots function decreases the number of shots by 1.
+
+     *
+     *
+     * @return The number of shots the player has left
+     *
+     * @docauthor Trelent
+     */
     public void minusShots(){
         this.shots -= 1;
     }

@@ -103,8 +103,6 @@ public class Server implements Runnable {
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
                                 DataBaseHandler data = new DataBaseHandler(world_name, world, "restore");
-                                JSONObject Read = data.readData(worldDBConnect.getConnection());
-                                data.handleData(Read);
 
                             }
                             else{

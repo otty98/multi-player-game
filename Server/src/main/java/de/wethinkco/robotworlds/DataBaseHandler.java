@@ -44,7 +44,8 @@ public class DataBaseHandler implements IDatabase {
     public void connect() {
 
     }
-
+    // {"size":2,
+    // "obstacles":[{"pos_y":1,"pos_x":0,"type":"obstacle"},{"pos_y":1,"pos_x":1,"type":"pit"},{"pos_y":2,"pos_x":1,"type":"mine"}]}
     public static void main(String[] args) {
         DataBaseHandler b = new DataBaseHandler("world1", new World(), "restore");
     }
@@ -193,13 +194,14 @@ public class DataBaseHandler implements IDatabase {
                     break;
             }
         }
+
             updateWorldSpecs(worldSize, obstacleList);
         }
     private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
         world.setHeightAndWidth(worldSize);
         world.setObstacles(obstacles);
-        world.setMaxWorldSpace();
         World.getConfig();
+        world.setMaxWorldSpace();
         System.out.println(worldName + " successfully loaded");
     }
 

@@ -22,8 +22,8 @@ public class World {
     }
 
     private List<Robot> connectedRobots = new ArrayList<>();
-    private final int width = GridSize.getWidth();
-    private final int height = GridSize.getHeight();
+    private int width = GridSize.getWidth();
+    private int height = GridSize.getHeight();
 
     private final Position CENTRE = new Position(0, 0);
     private final double right = (double) width /2;
@@ -55,6 +55,7 @@ public class World {
         System.out.println("Obstacles loaded at the following positions: ");
         for(IObstacle eachObstacle: obstacles){
             System.out.println(i+". "+ (eachObstacle.getBottomLeftY()+","+ eachObstacle.getBottomLeftX()));
+            i++;
         }
     }
 
@@ -86,13 +87,17 @@ public class World {
         if(width == 1){
             this.maxSpace = 1 - obstacles.size();
         }
+
         else{
             this.maxSpace = ((width +1) * (width +1)) -obstacles.size() - connectedRobots.size();
         }
+
         System.out.println("Maximum positions: "+maxSpace);
     }
     public void setHeightAndWidth(int worldSize){
         //Writing config file
+        width = worldSize;
+        height = worldSize;
         try{
 
             FileWriter file = new FileWriter("Configuration.json");
