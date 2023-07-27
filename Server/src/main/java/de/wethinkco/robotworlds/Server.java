@@ -122,7 +122,7 @@ public class Server implements Runnable {
                     }
                     server.closeServerSocket();
 
-                }catch (NoSuchElementException | SQLException e ){
+                }catch (NoSuchElementException e){
                     System.out.println("Inputs blocked");}
             }).start();
     }

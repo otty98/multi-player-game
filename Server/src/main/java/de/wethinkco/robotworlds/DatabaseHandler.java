@@ -5,25 +5,24 @@ import de.wethinkco.robotworlds.protocol.world.*;
 import org.json.JSONArray;
 
 import org.json.JSONObject;
-import java.sql.PreparedStatement;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DatabaseHandler implements IDatabase{
+public class DatabaseHandler implements IDatabase {
     String worldName;
     GridSize gridSize;
     World world;
 
     Connection connection;
-    DatabaseHandler(String worldName, World world){
+
+    DatabaseHandler(String worldName, World world) {
         this.world = world;
         // uses WorldDBConnect to connect to the database and perform database operations
         this.worldName = worldName;
     }
+
     @Override
 
     // tutorialspoint.com/sqlite/sqlite_java.htm
@@ -34,12 +33,12 @@ public class DatabaseHandler implements IDatabase{
 
     }
 
-
-    @Override
-    public JSONObject readData(final Connection connection) {
-
-        return null;
+    public static void main(String[] args) {
+        DatabaseHandler b = new DatabaseHandler("hughes", new World());
+        b.connect();
+        b.readData(b.connection);
     }
+
 
     /**
      * The createData function creates a new world in the database.
@@ -68,64 +67,61 @@ public class DatabaseHandler implements IDatabase{
                     System.out.println("World name inserted successfully!");
                 } else {
                     throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
+
+                    List<Object[]> database = new ArrayList<>();
+                    try {
+                        Statement statement = connection.createStatement();
+
+                        String columnNames[] = new String[]{"id", "name", "size"};
+                        String columns = String.join(", ", columnNames);
+                        String query = "SELECT " + columns + " FROM " + "worlds";
+                        ResultSet rs = statement.executeQuery(query);
+                        while (rs.next()) {
+                            List<Object> row = new ArrayList<>();
+                            for (String columnName : columnNames) {
+                                Object value = rs.getObject(columnName);
+
+                            }
+                            database.add(row.toArray());
+                        }
+
+
+                        // Retrieve the generated ID of the inserted row (world) in the "worlds" table
+                        int worldId;
+                        try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+                            if (generatedKeys.next()) {
+                                worldId = generatedKeys.getInt(1);
+                            } else {
+                                throw new SQLException("Creating world failed, no ID obtained.");
+                            }
+                        }
+
+                        String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
+                        PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
+
+                        //INTERPHASES CONFUSE ME
+                        for (IObstacle obstacle : world.getObstacles()) {
+                            // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
+                            insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
+                            insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
+
+
+                            insertObstacleStmt.setInt(3, worldId);
+                            insertObstacleStmt.setInt(4, getTypeIdFromType(obstacle.getType()));
+                            insertObstacleStmt.executeUpdate();
+                        }
+
+                        System.out.println("Data created successfully!");
+
+
+                        statement.close();
+
+                    } catch (SQLException e) {
+                        System.err.println("Error viewing data: " + e.getMessage());
+                    }
+
                 }
             }
-
-            // Retrieve the generated ID of the inserted row (world) in the "worlds" table
-            int worldId;
-            try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    worldId = generatedKeys.getInt(1);
-                } else {
-                    throw new SQLException("Creating world failed, no ID obtained.");
-                }
-            }
-
-            String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
-            PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
-
-          //INTERPHASES CONFUSE ME
-            for (IObstacle obstacle : world.getObstacles()) {
-                // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
-                insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
-                insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
-
-
-                insertObstacleStmt.setInt(3, worldId);
-                insertObstacleStmt.setInt(4, getTypeIdFromType(obstacle.getType()));
-                insertObstacleStmt.executeUpdate();
-            }
-
-            System.out.println("Data created successfully!");
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-
-    @Override
-    public void handleData(JSONObject data) {
-
-        int worldSize = data.getInt("size");
-        JSONArray obstacles = data.getJSONArray("obstacles");
-        List<IObstacle> obstacleList = new ArrayList<>();
-        IObstacle obstacle;
-        for (Object eachObstacle: obstacles){
-            JSONObject oneObstacle = (JSONObject) eachObstacle;
-            switch (oneObstacle.getString("type").toLowerCase()){
-                case "mine":
-                    break;
-                case "obstacle":
-                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y") );
-                    obstacleList.add(obstacle);
-                    break;
-                case "pit":
-                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y") );
-                    obstacleList.add(obstacle);
-                    break;
-            }
-            updateWorldSpecs(worldSize, obstacleList);
         }
     }
 }
