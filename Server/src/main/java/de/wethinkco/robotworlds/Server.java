@@ -1,20 +1,12 @@
 package de.wethinkco.robotworlds;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.world.*;
 import org.json.JSONObject;
 import picocli.CommandLine;
 
-import java.io.FileWriter;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.*;
 
 /**
@@ -30,7 +22,7 @@ import java.util.*;
         description = {"Initializes the Robot Worlds Server."}
 )
 public class Server implements Runnable {
-    DatabaseHandler data;
+    DataBaseHandler data;
     @CommandLine.Option(
             names = {"-p", "--port"},
             description = {"Sets the port number"}
@@ -99,7 +91,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world, "save");
+                                DataBaseHandler data = new DataBaseHandler(world_name, world, "save");
 
                             }
                             else{
@@ -110,7 +102,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world, "restore");
+                                DataBaseHandler data = new DataBaseHandler(world_name, world, "restore");
                                 JSONObject Read = data.readData(worldDBConnect.getConnection());
                                 data.handleData(Read);
 

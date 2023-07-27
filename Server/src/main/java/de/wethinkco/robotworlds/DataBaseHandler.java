@@ -11,7 +11,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DatabaseHandler implements IDatabase {
+public class DataBaseHandler implements IDatabase {
     String worldName;
     GridSize gridSize;
     World world;
@@ -20,7 +20,7 @@ public class DatabaseHandler implements IDatabase {
 
 
 
-    DatabaseHandler(String worldName, World world, String Command){
+    DataBaseHandler(String worldName, World world, String Command){
         this.world = world;
         // uses WorldDBConnect to connect to the database and perform database operations
         this.worldName = worldName;
@@ -46,7 +46,7 @@ public class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("world1", new World(), "restore");
+        DataBaseHandler b = new DataBaseHandler("world1", new World(), "restore");
     }
 
     @Override
