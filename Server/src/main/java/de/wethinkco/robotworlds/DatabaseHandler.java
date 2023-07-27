@@ -47,11 +47,6 @@ public class DatabaseHandler implements IDatabase{
         return null;
     }
 
-
-    import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-
     @Override
     public void createData(final Connection connection) throws SQLException {
         try {
@@ -74,10 +69,6 @@ import java.sql.SQLException;
                 }
             }
 
-            // Prepare the SQL statement to insert obstacles into the "obstacles" table
-            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)";
-            PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
-
             // Retrieve the generated ID of the inserted row (world) in the "worlds" table
             int worldId;
             try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
@@ -87,6 +78,10 @@ import java.sql.SQLException;
                     throw new SQLException("Creating world failed, no ID obtained.");
                 }
             }
+
+            // Prepare the SQL statement to insert obstacles into the "obstacles" table
+            String insertObstacleQuery = "INSERT INTO obstacles (world_id, type, size) VALUES (?, ?, ?)";
+            PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
 
             // Iterate through the list of obstacles and insert each one into the "obstacles" table
             for (IObstacle obstacle : world.getObstacles()) {

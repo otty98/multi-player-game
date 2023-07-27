@@ -14,6 +14,7 @@ import java.net.Socket;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.*;
 
 /**
@@ -121,7 +122,7 @@ public class Server implements Runnable {
                     }
                     server.closeServerSocket();
 
-                }catch (NoSuchElementException e ){
+                }catch (NoSuchElementException | SQLException e ){
                     System.out.println("Inputs blocked");}
             }).start();
     }
