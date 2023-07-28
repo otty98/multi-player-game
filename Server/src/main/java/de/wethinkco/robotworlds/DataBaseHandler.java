@@ -22,18 +22,11 @@ class DatabaseHandler implements IDatabase {
 
     /**
      * The DatabaseHandler function is used to save and load data from the database.
-     *
-     *
      * @param worldName Identify the world that is being saved or loaded
      * @param world Get the world's name
         private void createdata(connection) throws sqlexception {
             jsonobject data = new jsonobject();
-
-
      * @param Command Determine whether to save or load data from the database
-     *
-     * @return A jsonobject
-     *
      */
     DatabaseHandler(String worldName, World world, String Command){
         this.world = world;
@@ -61,7 +54,7 @@ class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("world1", new World(), "restore");
+        DatabaseHandler b = new DatabaseHandler("world1", new World(), "save");
     }
 
     @Override
@@ -111,13 +104,7 @@ class DatabaseHandler implements IDatabase {
     /**
      * The createData function creates a new world in the database.
      * It does this by inserting the name of the world into the worlds table, and then inserting all obstacles associated with that world into their own table.
-     *
-     *
      * @param connection Pass the connection to the database
-
-     *
-     * @return A boolean value
-     *
      */
     @Override
     public void createData(final Connection connection) throws SQLException {
@@ -189,14 +176,12 @@ class DatabaseHandler implements IDatabase {
 
     /**
      * The handleData function is called when the server sends a message to the client.
-     * The data parameter contains all of the information that was sent by the server.
+     * The data parameter contains all the information that was sent by the server.
      * In this case, it will be a JSONObject containing two keys: &quot;size&quot; and &quot;obstacles&quot;.
      * The value for each key will be an integer or JSONArray respectively.  You can use these values to update your world model accordingly.
-
      *
      * @param data Get the world size and obstacles from the server
      *
-     * @return The world size and the obstacles in a jsonobject
      *
      */
     @Override

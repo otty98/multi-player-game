@@ -51,12 +51,8 @@ public class Robot implements IWorldObject {
      * The Robot function is a constructor for the Robot class.
      * It takes in a String as an argument and sets the robotName to that string.
      * The position of the robot is set to (0,0) by default, but can be changed later on.
-
-     *
      * @param String robotName Set the name of the robot
-     *
      * @return A robot object with a name, position, direction and status
-     *
      */
     public Robot(String robotName)
     {
@@ -82,13 +78,6 @@ public class Robot implements IWorldObject {
      * @return A new robot object
      *
      * @docauthor Trelent
-     */
-    /**
-     * The Robot function is a constructor for the Robot class.
-     * It initializes all of the variables that are used in this class.
-
-     *
-     *
      */
     public Robot() {
         this.robotPosition = new Position(1,0);
@@ -260,13 +249,9 @@ public class Robot implements IWorldObject {
      * It takes in a number of steps and a world object as parameters.
      * The function then checks if there is an obstacle in front of it, or if it's going to go outside the world boundaries.
      * If there is no obstacle, and it's not going to go outside the world boundaries, then its position will be updated accordingly.
-
-     *
      * @param int nrSteps Determine how many steps the robot should take
      * @param World world Check if the path is blocked
-     *
      * @return A newpositionresponse
-     *
      */
     public NewPositionResponse updatePosition(int nrSteps, World world)
     {

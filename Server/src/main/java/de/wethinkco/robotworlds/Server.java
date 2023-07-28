@@ -58,7 +58,7 @@ public class Server implements Runnable {
     public World getWorld(){
         return world;
     }
-    public WorldDBConnect worldDBConnect;
+//    public WorldDBConnect worldDBConnect;
 
     public Server() {
 
