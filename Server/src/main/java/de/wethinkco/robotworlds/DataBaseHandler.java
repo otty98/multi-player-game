@@ -61,17 +61,20 @@ class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("world1", new World(), "Save");
+        DatabaseHandler b = new DatabaseHandler("world1", new World(), "restore");
     }
 
     @Override
     public JSONObject readData(Connection connection) {
         JSONObject worldData = new JSONObject();
         try {
-            Statement statement = connection.createStatement();
             //Getting size from the worlds tables
-            String query = "SELECT " + "size" + " FROM " + "worlds";
-            ResultSet rs = statement.executeQuery(query);
+            Statement statement = connection.createStatement();
+            String query = "SELECT size FROM worlds WHERE name = ?";
+            PreparedStatement queryStm = connection.prepareStatement(query);
+            queryStm.setString(1, worldName);
+            queryStm.execute();
+            ResultSet rs = queryStm.getResultSet();
             worldData = new JSONObject();
             int worldSize = rs.getInt("size");
             worldData.put("size", worldSize);
@@ -88,10 +91,10 @@ class DatabaseHandler implements IDatabase {
                 eachObstacle.put("pos_y", rs2.getInt("pos_y"));
                 eachObstacle.put("type", rs2.getString("type_id"));
                 row.add(eachObstacle);
-
+                worldData.put("obstacles", row);
 
             }
-            worldData.put("obstacles", row);
+
             statement.close();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -221,10 +224,11 @@ class DatabaseHandler implements IDatabase {
             updateWorldSpecs(worldSize, obstacleList);
         }
     private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
-        world.setHeightAndWidth(worldSize);
+        Server.setHeightAndWidth(worldSize);
+        Server.getConfig();
         world.setObstacles(obstacles);
         world.setMaxWorldSpace();
-        World.getConfig();
+
         System.out.println(worldName + " successfully loaded");
     }
 

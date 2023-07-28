@@ -412,8 +412,8 @@ public class Robot implements IWorldObject {
 
     /**
      * The isRobotInPath function checks if the robot is in the path of a given edge.
-     * @param Position robotPosition Determine the position of the robot
-     * @param Position edgePosition Determine the direction of movement
+     * @param robotPosition Determine the position of the robot
+     * @param edgePosition Determine the direction of movement
      * @return True if the robot is in the path of a given edge
 
      */
@@ -456,7 +456,8 @@ public class Robot implements IWorldObject {
             }
             return false;
         } else {
-            throw new RuntimeException("Invalid path");
+//            throw new RuntimeException("Invalid path");
+            return false;
         }
     }
     @JsonIgnore

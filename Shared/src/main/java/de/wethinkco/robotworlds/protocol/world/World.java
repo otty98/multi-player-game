@@ -59,19 +59,19 @@ public class World {
         }
     }
 
-    public static ServerConfig getConfig() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
-
-            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
-            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
-            return serverConfig;
-        } catch (Exception ex) {
-            System.out.println("Failed to read from Server Config: " + ex.getMessage());
-            throw new RuntimeException(ex);
-        }
-    }
+//    public static ServerConfig getConfig() {
+//        try {
+//            ObjectMapper mapper = new ObjectMapper();
+//            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
+//
+//            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
+//            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
+//            return serverConfig;
+//        } catch (Exception ex) {
+//            System.out.println("Failed to read from Server Config: " + ex.getMessage());
+//            throw new RuntimeException(ex);
+//        }
+//    }
     public void increaseWorldSpace(){
         int maxPoint;
         if (width == 1){
@@ -84,6 +84,8 @@ public class World {
     }
 
     public void setMaxWorldSpace(){
+        System.out.println("width:"+width );
+        System.out.println("obstacles: "+obstacles.size());
         if(width == 1){
             this.maxSpace = 1 - obstacles.size();
         }
@@ -94,27 +96,35 @@ public class World {
 
         System.out.println("Maximum positions: "+maxSpace);
     }
-    public void setHeightAndWidth(int worldSize){
-        //Writing config file
-        width = worldSize;
-        height = worldSize;
-        try{
-
-            FileWriter file = new FileWriter("Configuration.json");
-            file.write("{\n" +
-                    "  \"gridSize\": {\n" +
-                    "    \"height\": "+worldSize +",\n" +
-                    "    \"width\": "+worldSize +"\n" +
-                    "  },\n" +
-                    "  \"robotVisionField\": {\n" +
-                    "    \"visibility\":"+worldSize +"\n" +
-                    "  }\n" +
-                    "}");
-            file.close();}
-        catch (IOException e){
-            System.out.println("Invalid format for height");
-        }
-    }
+//    public void setHeightAndWidth(int worldSize){
+//        //Writing config file
+//        width = worldSize;
+//        height = worldSize;
+//        int visibility;
+//        if (worldSize == 1){
+//            visibility = 1;
+//        }else {
+//            visibility = worldSize/2;
+//        }
+//        RobotVisionField robotVisionField = new RobotVisionField(visibility);
+//        GridSize gridSize = new GridSize(worldSize,worldSize);
+//        try{
+//
+//            FileWriter file = new FileWriter("Configuration.json");
+//            file.write("{\n" +
+//                    "  \"gridSize\": {\n" +
+//                    "    \"height\": "+worldSize +",\n" +
+//                    "    \"width\": "+worldSize +"\n" +
+//                    "  },\n" +
+//                    "  \"robotVisionField\": {\n" +
+//                    "    \"visibility\":"+worldSize +"\n" +
+//                    "  }\n" +
+//                    "}");
+//            file.close();}
+//        catch (IOException e){
+//            System.out.println("Invalid format for height");
+//        }
+//    }
 
     public int getMaxSpace() {
         return maxSpace;
@@ -333,6 +343,7 @@ public class World {
 
     private void checkEdges(List<IWorldObject> list, PositionAndDirection edgePosition) {
         Position position = edgePosition.getPosition();
+        System.out.println("visibility: "+visibility);
         if(position.getX() >= right){
             Edge newEdge = new Edge();
             newEdge.addEdgePosition(new Position((int)right, position.getY()));

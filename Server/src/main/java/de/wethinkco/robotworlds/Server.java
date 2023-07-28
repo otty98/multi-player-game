@@ -1,13 +1,18 @@
 package de.wethinkco.robotworlds;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.world.*;
 import de.wethinkco.robotworlds.DatabaseHandler;
 import org.json.JSONObject;
 import picocli.CommandLine;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.file.Paths;
 import java.util.*;
 
 
@@ -35,7 +40,7 @@ public class Server implements Runnable {
             names = {"-s", "--size"},
             description = {"Sets the world size as a square"}
     )
-    private int worldSize = 1; // world size 1x1
+    private static int worldSize = 1; // world size 1x1
     private ServerSocket serverSocket;
     private World world;
     @CommandLine.Option(
@@ -179,6 +184,27 @@ public class Server implements Runnable {
     }
 
 
+
+    public static void setHeightAndWidth(int worldSize){
+        //Writing config file
+        new GridSize(worldSize, worldSize);
+        try{
+
+            FileWriter file = new FileWriter("Configuration.json");
+            file.write("{\n" +
+                    "  \"gridSize\": {\n" +
+                    "    \"height\": "+worldSize +",\n" +
+                    "    \"width\": "+worldSize +"\n" +
+                    "  },\n" +
+                    "  \"robotVisionField\": {\n" +
+                    "    \"visibility\":"+worldSize +"\n" +
+                    "  }\n" +
+                    "}");
+            file.close();}
+        catch (IOException e){
+            System.out.println("Invalid format for height");
+        }
+    }
     /**
      * The startServer function creates a new server socket on port 1234.
      * It then listens for connections from clients and accepts them.
@@ -199,10 +225,9 @@ public class Server implements Runnable {
 
             List<IObstacle> list = SetObstacles();//checks if obstacles were passed in arguments
 
-
+            setHeightAndWidth(worldSize);
+            getConfig();
             world = new World(list);
-            world.setHeightAndWidth(worldSize);
-            World.getConfig();
             world.setMaxWorldSpace();
             getServerInputs();
 
@@ -240,6 +265,19 @@ public class Server implements Runnable {
             }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+    public static ServerConfig getConfig() {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
+
+            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
+            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
+            return serverConfig;
+        } catch (Exception ex) {
+            System.out.println("Failed to read from Server Config: " + ex.getMessage());
+            throw new RuntimeException(ex);
         }
     }
 

@@ -228,7 +228,7 @@ public class ClientHandler implements Runnable {
     }
 
     public void sendServerConfig(BufferedWriter bufferedWriter){
-        ServerConfig serverConfig = World.getConfig();
+        ServerConfig serverConfig = Server.getConfig();
         String serverConfigJson = jsonHelper.ServerConfigToJson(serverConfig);
 
         try {
