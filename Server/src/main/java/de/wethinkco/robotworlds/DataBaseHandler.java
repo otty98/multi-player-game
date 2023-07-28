@@ -20,6 +20,21 @@ class DatabaseHandler implements IDatabase {
 
 
 
+    /**
+     * The DatabaseHandler function is used to save and load data from the database.
+     *
+     *
+     * @param worldName Identify the world that is being saved or loaded
+     * @param world Get the world's name
+        private void createdata(connection) throws sqlexception {
+            jsonobject data = new jsonobject();
+
+
+     * @param Command Determine whether to save or load data from the database
+     *
+     * @return A jsonobject
+     *
+     */
     DatabaseHandler(String worldName, World world, String Command){
         this.world = world;
         // uses WorldDBConnect to connect to the database and perform database operations

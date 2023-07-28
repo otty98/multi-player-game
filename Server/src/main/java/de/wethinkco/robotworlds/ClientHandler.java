@@ -53,9 +53,15 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // Everything in this method is run on a separate thread. We want to listen for messages
-    // on a separate thread because listening (bufferedReader.readLine()) is a blocking operation.
-    // A blocking operation means the caller waits for the callee to finish its operation.
+    /**
+     * The run function is the main function of this class. It listens for messages from a client and then
+     * sends them to every other client. If the message received is null, it closes everything gracefully.
+
+     *
+     *
+     * @return Void, but i want to return a boolean value
+     *
+     */
     @Override
     public void run() {
         String jsonFromClient = "";
@@ -86,6 +92,16 @@ public class ClientHandler implements Runnable {
         closeEverything(socket, bufferedReader, bufferedWriter);
 
     }
+    /**
+     * The isRobotValid function checks if the robot is valid.
+     *
+     *
+     * @param robot Check if the robot is dead or reloading
+     * @param requestMessage Get the robot name from the request message
+     *
+     * @return A response message if the robot is dead or does not exist
+     *
+     */
     private ResponseMessage isRobotValid(Robot robot, RequestMessage requestMessage){
         ResponseMessage responseMessage = null;
         if (world.getRobotByName(requestMessage.getRobot()) == null && !(requestMessage instanceof LaunchRequestMessage)){
@@ -106,6 +122,23 @@ public class ClientHandler implements Runnable {
         return responseMessage;
     }
 
+    /**
+     * The HandleRequestMessage function is responsible for handling the request message that was sent by the client.
+     * It first checks if the robot is valid, and if it isn't then it sends an error response to the client.
+     * If it is valid, then we check what type of request message was sent by using instanceof and call execute on that specific type of requestMessage.
+     * The execute function returns a responseMessage which we send back to our client using SendResponse().
+
+     *
+     * @param requestMessage Check if the robot is valid
+    private responsemessage isrobotvalid(robot robot, requestmessage requestmessage){
+            map&lt;string, object&gt; mapdata = new hashmap&lt;&gt;();
+
+            if (robot == null &amp;&amp; !(requestmessage instanceof launchrequestmessage)){
+                mapdata
+     *
+     * @return A responsemessage
+     *
+     */
     private void HandleRequestMessage(RequestMessage requestMessage) {
         ResponseMessage responseMessage = null;
 
@@ -137,6 +170,16 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * The SendResponse function takes a ResponseMessage object and converts it to JSON, then sends the JSON string
+     * over the socket connection.
+
+     *
+     * @param responseMessage Send a response to the client
+     *
+     * @return Nothing
+     *
+     */
     private void SendResponse(ResponseMessage responseMessage){
         String jsonToSend = jsonHelper.ResponseMessageToJson(responseMessage);
         System.out.println("response "+ jsonToSend);
@@ -197,6 +240,15 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * The toString function is used to print out the client's username and all the robots in their world.
+     *
+     *
+     *
+     * @return A string containing the client's username and a list of robots
+     *
+
+     */
     @Override
     public String toString() {
         return "ClientHandler{" +

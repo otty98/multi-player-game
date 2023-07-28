@@ -184,6 +184,19 @@ public class World {
                 .orElse(null);
     }
 
+    /**
+     * The obstaclesInAllDirection function takes in a robot's position and the target robot.
+     * It then creates four positions, one for each direction (north, south, east and west).
+     * These positions are used to check if there is an obstacle or another robot in the way of that position.
+     * If there is an obstacle or another robot in the way of that position, it will be added to a list which will be returned at the end of this function.
+
+     *
+     * @param robotPosition Get the position of the robot
+     * @param target Check if the robot is in the path of another robot
+     *
+     * @return A list of all the objects that are in the path of a robot
+     *
+     */
     public List<IWorldObject> obstaclesInAllDirection(Position robotPosition, Robot target){
         List<PositionAndDirection> positions = new ArrayList<>();
         Position north = new Position(robotPosition.getX(),robotPosition.getY() + this.visibility);

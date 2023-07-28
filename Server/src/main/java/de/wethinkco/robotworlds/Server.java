@@ -67,7 +67,6 @@ public class Server implements Runnable {
      *
      * @return A thread that runs in the background and listens for commands from the server
      *
-     * @docauthor Trelent
      */
     public void getServerInputs(){
 
@@ -147,6 +146,16 @@ public class Server implements Runnable {
         }
         return list;
     }
+    /**
+     * The SetObstacles function takes the obstaclePos string and parses it into an array of strings.
+     * It then converts these strings to integers, which are used as coordinates for a new SquareObstacle object.
+     * This object is added to a list of IObstacles, which is returned by the function. If pitsOn is true, this list will also contain all the pit objects created in SetPits().
+
+     *
+     *
+     * @return A list of iobstacle objects
+     *
+     */
     public List<IObstacle> SetObstacles(){
         List<IObstacle> list = new ArrayList<>();
         if (pitsOn){
@@ -170,6 +179,16 @@ public class Server implements Runnable {
     }
 
 
+    /**
+     * The startServer function creates a new server socket on port 1234.
+     * It then listens for connections from clients and accepts them.
+     * When a client connects, the startServer function creates a new ClientHandler object to handle that client's requests.
+
+     *
+     *
+     * @return Void
+     *
+     */
     public void startServer() {
         try {
             ;
@@ -206,6 +225,13 @@ public class Server implements Runnable {
     }
 
     // Close the server socket gracefully.
+    /**
+     * The closeServerSocket function closes the server socket.
+
+     *
+     * @return Nothing
+     *
+     */
     public void closeServerSocket() {
         world.resetEverything();
         try {
@@ -217,6 +243,17 @@ public class Server implements Runnable {
         }
     }
 
+    /**
+     * The run function is the main function of the server. It creates a new
+     * ServerSocket and waits for clients to connect. When a client connects, it
+     * creates a new ClientHandler thread to handle that client's requests. The run
+     * function also handles all the commands sent by clients, If any other command is sent by a client, an error message
+     * will be returned to that user informing them that their command was invalid.
+     *
+     *
+     * @return The server's socket
+     *
+     */
     @Override
     public void run() {
         startServer();
