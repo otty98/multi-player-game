@@ -11,7 +11,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DatabaseHandler implements IDatabase {
+class DatabaseHandler implements IDatabase {
     String worldName;
     GridSize gridSize;
     World world;
@@ -74,8 +74,9 @@ public class DatabaseHandler implements IDatabase {
                 eachObstacle.put("type", rs2.getString("type_id"));
                 row.add(eachObstacle);
 
-                worldData.put("obstacles", row);
+
             }
+            worldData.put("obstacles", row);
             statement.close();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -87,41 +88,50 @@ public class DatabaseHandler implements IDatabase {
 
 
 
+
+
     /**
      * The createData function creates a new world in the database.
-     * It first inserts the name of the world into the table, and then retrieves its ID.
-     * Then it iterates through all obstacles in that world, inserting each one into its own row in
-     * the table with a foreign key to link it to its parent (the newly created) row
-     * in. The function also converts obstacle types from their string representation to an integer ID.
+     * It does this by inserting the name of the world into the worlds table, and then inserting all obstacles associated with that world into their own table.
+     *
+     *
+     * @param connection Pass the connection to the database
+
+     *
+     * @return A boolean value
+     *
      */
     @Override
     public void createData(final Connection connection) throws SQLException {
         try {
-            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES ("+worldName+","+GridSize.getHeight()+")";
-            Statement insertWorldStmt = connection.createStatement();
+            String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES (?,?)";
+            PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
+
+            insertWorldStmt.setString(1,worldName);
+            insertWorldStmt.setInt(2,GridSize.getHeight());
 
 
             // Execute the insert statement to add the world name to the "worlds" table
-            boolean gotAResultSet = insertWorldStmt.execute(insertWorldQuery); // ?
+            insertWorldStmt.executeUpdate(); // ?
 
-            if (gotAResultSet) {
-                throw new RuntimeException("Unexpectedly got a SQL result set.");
-            } else {
-                final int updateCount = insertWorldStmt.getUpdateCount();
-                if (updateCount == 1) {
-                    System.out.println("World name inserted successfully!");
-                } else {
-                    throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
-                }
+//            if (gotAResultSet) {
+//                throw new RuntimeException("Unexpectedly got a SQL result set.");
+//            } else {
+//                final int updateCount = insertWorldStmt.getUpdateCount();
+//                if (updateCount == 1) {
+//                    System.out.println("World name inserted successfully!");
+//                } else {
+//                    throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
+//                }
                 // Retrieve the generated ID of the inserted row (world) in the "worlds" table
-                int worldId;
-                try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
-                    if (generatedKeys.next()) {
-                        worldId = generatedKeys.getInt(1);
-                    } else {
-                        throw new SQLException("Creating world failed, no ID obtained.");
-                    }
-                }
+//                int worldId;
+//                try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
+//                    if (generatedKeys.next()) {
+//                        worldId = generatedKeys.getInt(1);
+//                    } else {
+//                        throw new SQLException("Creating world failed, no ID obtained.");
+//                    }
+//                }
 
                 String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
                 PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
@@ -134,31 +144,43 @@ public class DatabaseHandler implements IDatabase {
 
 
 
-//                            insertObstacleStmt.setInt(3, );
-//                            insertObstacleStmt.setInt(4, ));
+                    insertObstacleStmt.setString(3, worldName);
+                    if (obstacle instanceof PitObstacle ) {
+                        insertObstacleStmt.setString(4, "pit");
+                    } else if (obstacle instanceof SquareObstacle) {
+                        insertObstacleStmt.setString(4, "obstacle");
+                    }
+
+                    // Must implement mineObstacle
+//                    else if(obstacle instanceof MineObstacle){
+//                        insertObstacleStmt.setString(4, "mine");
+//                    }
                     insertObstacleStmt.executeUpdate();
                 }
 
                 System.out.println("Data created successfully!");
 
-                }
-            }
-        catch (SQLException e){
+            } catch (SQLException e){
             e.printStackTrace();
         }
     }
 
 
-//    private int getWorldIdByName(String name){
-//
-//    }
-//
-//    private int getTypeIdByTypeName(String typeName){
-//
-//    }
 
 
 
+    /**
+     * The handleData function is called when the server sends a message to the client.
+     * The data parameter contains all of the information that was sent by the server.
+     * In this case, it will be a JSONObject containing two keys: &quot;size&quot; and &quot;obstacles&quot;.
+     * The value for each key will be an integer or JSONArray respectively.  You can use these values to update your world model accordingly.
+
+     *
+     * @param data Get the world size and obstacles from the server
+     *
+     * @return The world size and the obstacles in a jsonobject
+     *
+     */
     @Override
     public void handleData(JSONObject data) {
 

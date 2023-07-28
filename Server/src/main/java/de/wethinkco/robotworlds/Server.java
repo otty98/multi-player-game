@@ -1,6 +1,7 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.world.*;
+import de.wethinkco.robotworlds.DatabaseHandler;
 import org.json.JSONObject;
 import picocli.CommandLine;
 
@@ -8,6 +9,7 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.*;
+
 
 /**
  * Server commands:
@@ -22,7 +24,7 @@ import java.util.*;
         description = {"Initializes the Robot Worlds Server."}
 )
 public class Server implements Runnable {
-    DataBaseHandler data;
+
     @CommandLine.Option(
             names = {"-p", "--port"},
             description = {"Sets the port number"}
@@ -91,7 +93,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DataBaseHandler data = new DataBaseHandler(world_name, world, "save");
+                                DatabaseHandler data = new DatabaseHandler(world_name, world, "save");
 
                             }
                             else{
@@ -102,7 +104,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DataBaseHandler data = new DataBaseHandler(world_name, world, "restore");
+                                DatabaseHandler data = new DatabaseHandler(world_name, world, "restore");
 
                             }
                             else{
