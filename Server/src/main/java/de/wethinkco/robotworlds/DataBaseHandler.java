@@ -46,6 +46,8 @@ class DatabaseHandler implements IDatabase {
 
     }
 
+
+
     @Override
 
     // tutorialspoint.com/sqlite/sqlite_java.htm
@@ -119,24 +121,7 @@ class DatabaseHandler implements IDatabase {
             // Execute the insert statement to add the world name to the "worlds" table
             insertWorldStmt.executeUpdate(); // ?
 
-//            if (gotAResultSet) {
-//                throw new RuntimeException("Unexpectedly got a SQL result set.");
-//            } else {
-//                final int updateCount = insertWorldStmt.getUpdateCount();
-//                if (updateCount == 1) {
-//                    System.out.println("World name inserted successfully!");
-//                } else {
-//                    throw new RuntimeException("Expected 1 row to be inserted, but got " + updateCount);
-//                }
-                // Retrieve the generated ID of the inserted row (world) in the "worlds" table
-//                int worldId;
-//                try (ResultSet generatedKeys = insertWorldStmt.getGeneratedKeys()) {
-//                    if (generatedKeys.next()) {
-//                        worldId = generatedKeys.getInt(1);
-//                    } else {
-//                        throw new SQLException("Creating world failed, no ID obtained.");
-//                    }
-//                }
+
 
                 String insertObstacleQuery = "INSERT INTO obstacles (pos_x, pos_y, world_id, type_id) VALUES (?, ?, ?, ?)"; //HELP!
                 PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
