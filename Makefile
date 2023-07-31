@@ -21,3 +21,6 @@ bigger_world:
 	mvn test -Dtest="LaunchRobotTests#worldFullyOccupiedShouldFail, LaunchRobotTests#duplicateRobotNameShouldFail, LaunchRobotTests#canLaunchAnotherRobot" $(client)
 	fuser -k 5000/tcp
 	sleep 2
+
+
+

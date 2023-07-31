@@ -15,11 +15,18 @@ class DatabaseHandler implements IDatabase {
     String worldName;
     GridSize gridSize;
     World world;
-    static String DISK_DB_URL = "jdbc:sqlite:worlddb.db";
+    public Connection connection1;
 
+    DatabaseHandler(String worldName, World world, String DISK_DB_URL){
+        this.worldName = worldName;
+        this.world = world;
+        try {
+            this.connection1 = DriverManager.getConnection(DISK_DB_URL);
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
 
-
-
+    }
     /**
      * The DatabaseHandler function is used to save and load data from the database.
      * @param worldName Identify the world that is being saved or loaded
@@ -28,7 +35,7 @@ class DatabaseHandler implements IDatabase {
             jsonobject data = new jsonobject();
      * @param Command Determine whether to save or load data from the database
      */
-    DatabaseHandler(String worldName, World world, String Command){
+    DatabaseHandler(String worldName, World world, String Command, String DISK_DB_URL){
         this.world = world;
         // uses WorldDBConnect to connect to the database and perform database operations
         this.worldName = worldName;
@@ -41,6 +48,7 @@ class DatabaseHandler implements IDatabase {
                 handleData(data);
             }
         }catch (SQLException e){
+            e.printStackTrace();
             System.out.println("error");
         }
 
@@ -56,7 +64,11 @@ class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
-        DatabaseHandler b = new DatabaseHandler("world1", new World(), "save");
+        World world = new World(new ArrayList<>());
+        DatabaseHandler b = new DatabaseHandler("world1", world, "restore", "jdbc:sqlite:Server/worlddb.db");
+        System.out.println(world.getObstacles().size());
+//        DatabaseHandler b  = new DatabaseHandler("testWorld", new World(), "restore");
+
     }
 
     @Override
@@ -109,7 +121,7 @@ class DatabaseHandler implements IDatabase {
      * @param connection Pass the connection to the database
      */
     @Override
-    public void createData(final Connection connection) throws SQLException {
+    public void createData(final Connection connection){
         try {
             String insertWorldQuery = "INSERT INTO worlds(name, size) VALUES (?,?)";
             PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
@@ -200,6 +212,14 @@ class DatabaseHandler implements IDatabase {
         world.setMaxWorldSpace();
 
         System.out.println(worldName + " successfully loaded");
+    }
+
+    public void closeConnection(){
+        try {
+            this.connection1.close();
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
     }
 
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="de.wethinkco.robotworlds.RobotStateTest" time="0.131" tests="2" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="de.wethinkco.robotworlds.RobotStateTest" time="0.129" tests="2" errors="0" skipped="0" failures="0">
   <properties>
     <property name="sun.desktop" value="gnome"/>
     <property name="awt.toolkit" value="sun.awt.X11.XToolkit"/>
@@ -16,7 +16,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="/home/leehle/.sdkman/candidates/java/11.0.16-amzn/lib"/>
-    <property name="sun.java.command" value="/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter18370816667659597170.jar /home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/surefire 2023-07-28T11-30-20_130-jvmRun1 surefire502438779414450364tmp surefire_01654780719030413436tmp"/>
+    <property name="sun.java.command" value="/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter14960819564539714606.jar /home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/surefire 2023-07-31T11-31-23_201-jvmRun1 surefire13014228724929686297tmp surefire_04241230503860925898tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="test" value="LaunchRobotTests#validLaunchShouldSucceed, RobotStateTest#invalidStateRequestShouldFail, RobotStateTest#stateCommandShouldSucceed, MovementAcceptanceTests#AtEdgeTest, LaunchRobotTests#invalidLaunchShouldFail, RobotLookTests#EmptyWorldLookTest"/>
     <property name="surefire.test.class.path" value="/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/test-classes:/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/classes:/home/leehle/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.13/jackson-core-asl-1.9.13.jar:/home/leehle/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.13.4.1/jackson-databind-2.13.4.1.jar:/home/leehle/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.13.4/jackson-annotations-2.13.4.jar:/home/leehle/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.13.4/jackson-core-2.13.4.jar:/home/leehle/.m2/repository/de/wethinkco/robotworlds/Shared/1.0-SNAPSHOT/Shared-1.0-SNAPSHOT.jar:/home/leehle/.m2/repository/com/google/code/gson/gson/2.9.0/gson-2.9.0.jar:/home/leehle/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/home/leehle/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/leehle/.m2/repository/org/json/json/20230227/json-20230227.jar:/home/leehle/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.0/junit-jupiter-5.10.0.jar:/home/leehle/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/home/leehle/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/leehle/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/home/leehle/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/leehle/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar:/home/leehle/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/home/leehle/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/home/leehle/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.13/jackson-mapper-asl-1.9.13.jar:"/>
@@ -33,7 +33,7 @@
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.awt.graphicsenv" value="sun.awt.X11GraphicsEnvironment"/>
-    <property name="surefire.real.class.path" value="/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter18370816667659597170.jar"/>
+    <property name="surefire.real.class.path" value="/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Client/target/surefire/surefirebooter14960819564539714606.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="11.0.16+8-LTS"/>
     <property name="user.name" value="leehle"/>
@@ -59,7 +59,7 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="55.0"/>
   </properties>
-  <testcase name="stateCommandShouldSucceed" classname="de.wethinkco.robotworlds.RobotStateTest" time="0.07">
+  <testcase name="stateCommandShouldSucceed" classname="de.wethinkco.robotworlds.RobotStateTest" time="0.066">
     <system-out><![CDATA[valid state response = {"type":"success","result":"OK","data":{"message":"state"},"state":{"type":"sniper","robotName":"HAL","position":[0,0],"direction":"NORTH","shields":10,"shots":1,"status":"NORMAL","max_SHOTS":1,"obstacles":[{"x":0,"y":0}]}}
 ]]></system-out>
   </testcase>

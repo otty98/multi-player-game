@@ -37,7 +37,7 @@ public class World {
     private List<IObstacle> obstacles;
 
     public World() {
-        this.obstacles = getObstacles();
+        this.obstacles = createObstacles();
 //        this.random = new Random();
     }
 

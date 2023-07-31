@@ -97,7 +97,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world, "save");
+                                DatabaseHandler data = new DatabaseHandler(world_name, world, "save", "jdbc:sqlite:Server/worlddb.db");
 
                             }
                             else{
@@ -108,7 +108,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world, "restore");
+                                DatabaseHandler data = new DatabaseHandler(world_name, world, "restore", "jdbc:sqlite:Server/worlddb.db");
 
                             }
                             else{

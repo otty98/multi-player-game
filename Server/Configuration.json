@@ -1,0 +1,9 @@
+{
+  "gridSize": {
+    "height": 6,
+    "width": 6
+  },
+  "robotVisionField": {
+    "visibility":6
+  }
+}
