@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.world.*;
-import de.wethinkco.robotworlds.DatabaseHandler;
+import de.wethinkco.robotworlds.protocol.world.PitObstacle;
 import org.json.JSONObject;
 import picocli.CommandLine;
 

@@ -131,6 +131,7 @@ public class World {
     }
     public void resetEverything(){
         this.connectedRobots = new ArrayList<>();
+        GridSize grid = new GridSize(1,1);
         this.obstacles = new ArrayList<>();
     }
 

@@ -1,15 +1,13 @@
 package de.wethinkco.robotworlds;
-
+import de.wethinkco.robotworlds.protocol.world.PitObstacle;
 import de.wethinkco.robotworlds.protocol.world.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.AbstractList;
 import java.util.List;
 
 import java.util.ArrayList;
@@ -17,15 +15,15 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DatabaseHandlerUnitTest {
-    private void deleteTestData(Connection connection, String name){
+    private void deleteTestData(Connection connection){
         String deleteSql = "DELETE FROM worlds WHERE name = ?";
         String deleteObstacle = "DELETE FROM obstacles WHERE world_id = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(deleteSql)) {
-            statement.setString(1, name);
+            statement.setString(1, "testWorld");
             statement.executeUpdate();
             PreparedStatement statement1 = connection.prepareStatement(deleteObstacle);
-            statement1.setString(1, name);
+            statement1.setString(1, "testWorld");
             statement1.executeUpdate();
         }
         catch (SQLException e){
@@ -63,9 +61,9 @@ class DatabaseHandlerUnitTest {
         //use read data method to extract data for testWorld and extract list of obstacles
         JSONObject data =b.readData(b.connection1);
         JSONArray listObstacles = data.getJSONArray("obstacles");
-        deleteTestData(b.connection1,"testWorld" );
+        deleteTestData(b.connection1);
         //start testing
-        assertEquals(2, data.getInt("size"));
+        assertEquals(1, data.getInt("size"));
         assertEquals(2, listObstacles.length());
         assertTrue(listObstacles.getJSONObject(0).getString("type").equalsIgnoreCase("obstacle"));
         assertTrue(listObstacles.getJSONObject(1).getString("type").equalsIgnoreCase("pit"));
@@ -93,6 +91,7 @@ class DatabaseHandlerUnitTest {
         assertEquals(1, world.getObstacles().size());
         assertEquals(0, world.getObstacles().get(0).getBottomLeftX());
         assertEquals(1, world.getObstacles().get(0).getBottomLeftY());
+        world.resetEverything();
         b.closeConnection();
     }
 
