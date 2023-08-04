@@ -17,8 +17,8 @@ public class DataBaseHandlerAcceptanceTest {
 
     @Test
     public void restoreWorld(){
-        World world = new World(new ArrayList<>());
-        assertEquals(world.getObstacles().size(), 0);
+        World world = new World(new ArrayList<>(), 1);
+        assertEquals(1 ,world.getObstacles().size() );
         DatabaseHandler b = new DatabaseHandler("world1", world, "restore", "jdbc:sqlite:worlddb.db");
         assertEquals(world.getObstacles().size(), 2);
         world.resetEverything();

@@ -64,9 +64,9 @@ class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
-        World world = new World(new ArrayList<>());
-        DatabaseHandler b = new DatabaseHandler("world1", world, "restore", "jdbc:sqlite:Server/worlddb.db");
-        System.out.println(world.getObstacles().size());
+//        World world = new World(new ArrayList<>());
+//        DatabaseHandler b = new DatabaseHandler("world1", world, "restore", "jdbc:sqlite:Server/worlddb.db");
+//        System.out.println(world.getObstacles().size());
 //        DatabaseHandler b  = new DatabaseHandler("testWorld", new World(), "restore");
 
     }
@@ -143,9 +143,6 @@ class DatabaseHandler implements IDatabase {
                     // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
                     insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
                     insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
-
-
-
                     insertObstacleStmt.setString(3, worldName);
                     if (obstacle instanceof PitObstacle ) {
                         insertObstacleStmt.setString(4, "pit");
@@ -206,7 +203,7 @@ class DatabaseHandler implements IDatabase {
             updateWorldSpecs(worldSize, obstacleList);
         }
     private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
-        Server.setHeightAndWidth(worldSize);
+        Server.writeConfig(worldSize);
         Server.getConfig();
         world.setObstacles(obstacles);
         world.setMaxWorldSpace();

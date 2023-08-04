@@ -36,14 +36,72 @@ public class World {
 
     private List<IObstacle> obstacles;
 
+    private boolean pitsOn = false;
+
     public World() {
         this.obstacles = createObstacles();
 //        this.random = new Random();
     }
 
-
-    public World(List<IObstacle> obstacles){
+    public World(List<IObstacle> obstacles,int worldSize){
         this.obstacles = obstacles;
+        GridSize grid = new GridSize(worldSize, worldSize);
+    }
+    public World(int worldSize, boolean pitsOn, String ObsArgument){
+        this.pitsOn = pitsOn;
+        this.obstacles = SetObstacles(ObsArgument);
+        GridSize grid = new GridSize(worldSize, worldSize);
+    }
+    public int getWidth(){
+        return this.width;
+    }
+    public int getHeight(){
+        return this.height;
+    }
+    public List<IObstacle> SetPits(){
+        int worldSize = GridSize.getHeight();
+        List<IObstacle> list = new ArrayList<IObstacle>();
+        Random random = new Random();
+        int NoOfPits = random.nextInt(worldSize*worldSize)+1;
+        System.out.println(NoOfPits+" pits placed at the following positions:");
+        for(int i = 1; i <= NoOfPits; i++){
+            int x = random.nextInt(worldSize)-(worldSize/2);
+            int y = random.nextInt(worldSize)-(worldSize/2);
+            System.out.println(i+". ("+x+","+y+")");
+            list.add(new PitObstacle(x,y));
+        }
+        return list;
+    }
+    /**
+     * The SetObstacles function takes the obstaclePos string and parses it into an array of strings.
+     * It then converts these strings to integers, which are used as coordinates for a new SquareObstacle object.
+     * This object is added to a list of IObstacles, which is returned by the function. If pitsOn is true, this list will also contain all the pit objects created in SetPits().
+
+     *
+     *
+     * @return A list of iobstacle objects
+     *
+     */
+    public List<IObstacle> SetObstacles(String obstaclePos){
+        List<IObstacle> list = new ArrayList<>();
+        if (pitsOn){
+            list = SetPits();}
+        if (obstaclePos.equalsIgnoreCase("none")){
+            System.out.println("No Obstacles");
+        }
+        else{
+            String[] obstaclePosition = obstaclePos.split(",");
+            try{
+                int obsX = Integer.parseInt(obstaclePosition[0]);
+                int obsY = Integer.parseInt(obstaclePosition[1]);
+                IObstacle obstacle = new SquareObstacle(obsX,obsY);
+                list.add(obstacle);
+                System.out.println("Obstacle set at position "+obsX+","+obsY);}
+            catch (NumberFormatException | ArrayIndexOutOfBoundsException e){
+                System.out.println("Invalid format for obstacle\nDefaulting to no obstacle.");
+            }
+        }
+        return list;
     }
     public void setZeroWorldSpace(){
         this.maxSpace = 0;

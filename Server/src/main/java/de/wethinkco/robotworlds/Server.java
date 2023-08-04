@@ -47,7 +47,7 @@ public class Server implements Runnable {
             names = {"--pits-on"},
             description = {"Activates world pits 'false' by default"}
     )
-    private boolean pitsOn = false;
+    private boolean pitsOn= false;
     private static Server server;
     @CommandLine.Option(
             names = {"-o", "--obstacle"},
@@ -138,54 +138,11 @@ public class Server implements Runnable {
      * @return A list of iobstacle objects
 
      */
-    public List<IObstacle> SetPits(){
-        List<IObstacle> list = new ArrayList<IObstacle>();
-        Random random = new Random();
-        int NoOfPits = random.nextInt(worldSize*worldSize)+1;
-        System.out.println(NoOfPits+" pits placed at the following positions:");
-        for(int i = 1; i <= NoOfPits; i++){
-            int x = random.nextInt(worldSize)-(worldSize/2);
-            int y = random.nextInt(worldSize)-(worldSize/2);
-            System.out.println(i+". ("+x+","+y+")");
-            list.add(new PitObstacle(x,y));
-        }
-        return list;
-    }
-    /**
-     * The SetObstacles function takes the obstaclePos string and parses it into an array of strings.
-     * It then converts these strings to integers, which are used as coordinates for a new SquareObstacle object.
-     * This object is added to a list of IObstacles, which is returned by the function. If pitsOn is true, this list will also contain all the pit objects created in SetPits().
-
-     *
-     *
-     * @return A list of iobstacle objects
-     *
-     */
-    public List<IObstacle> SetObstacles(){
-        List<IObstacle> list = new ArrayList<>();
-        if (pitsOn){
-        list = SetPits();}
-        if (obstaclePos.equalsIgnoreCase("none")){
-            System.out.println("No Obstacles");
-        }
-        else{
-            String[] obstaclePosition = obstaclePos.split(",");
-            try{
-                int obsX = Integer.parseInt(obstaclePosition[0]);
-                int obsY = Integer.parseInt(obstaclePosition[1]);
-                IObstacle obstacle = new SquareObstacle(obsX,obsY);
-                list.add(obstacle);
-                System.out.println("Obstacle set at position "+obsX+","+obsY);}
-            catch (NumberFormatException | ArrayIndexOutOfBoundsException e){
-                System.out.println("Invalid format for obstacle\nDefaulting to no obstacle.");
-            }
-        }
-        return list;
-    }
 
 
 
-    public static void setHeightAndWidth(int worldSize){
+
+    public static void writeConfig(int worldSize){
         //Writing config file
         new GridSize(worldSize, worldSize);
         try{
@@ -220,14 +177,10 @@ public class Server implements Runnable {
             ;
             this.serverSocket = new ServerSocket(PORT);
             System.out.println("Server running on port "+ PORT);
-
             // Listen for connections (clients to connect) on port 1234.
-
-            List<IObstacle> list = SetObstacles();//checks if obstacles were passed in arguments
-
-            setHeightAndWidth(worldSize);
+            writeConfig(worldSize);
             getConfig();
-            world = new World(list);
+            world = new World(worldSize, pitsOn, obstaclePos );
             world.setMaxWorldSpace();
             getServerInputs();
 

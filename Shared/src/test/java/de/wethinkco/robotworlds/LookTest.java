@@ -29,7 +29,7 @@ public class LookTest {
         GridSize grid = new GridSize(200, 100);
         RobotVisionField visionField = new RobotVisionField(10);
         Robot robot = new Robot();
-        World world = new World(list);
+        World world = new World(list, 200);
 
         ResponseMessage responseMessage= test.execute(robot, world);
         assertEquals("OK",responseMessage.getResult());

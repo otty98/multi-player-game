@@ -33,7 +33,7 @@ class DatabaseHandlerUnitTest {
 
     @Test
     public void readDataTest(){
-        World world = new World(new ArrayList<>());
+        World world = new World(new ArrayList<>(), 1);
         DatabaseHandler b = new DatabaseHandler("world1", world, "jdbc:sqlite:worlddb.db");
         JSONObject data =b.readData(b.connection1);
         assertEquals( 2, data.getInt("size"));
@@ -50,7 +50,7 @@ class DatabaseHandlerUnitTest {
         list.add(new PitObstacle(2,0));
 
         //Create a world that will have the list of 2 obstacles
-        World world = new World(list);
+        World world = new World(list, 1);
 
         //Creating a database handler that will create a world called testWord based on the above world object.
         DatabaseHandler b = new DatabaseHandler("testWorld", world, "jdbc:sqlite:worlddb.db" );
@@ -73,7 +73,7 @@ class DatabaseHandlerUnitTest {
 
     @Test
     public void handleDataTest(){
-        World world = new World(new ArrayList<>());
+        World world = new World(new ArrayList<>(), 1);
         JSONObject TestData = new JSONObject();
         List<JSONObject> sampleObstacles = new ArrayList<>();
         JSONObject obstacle = new JSONObject();

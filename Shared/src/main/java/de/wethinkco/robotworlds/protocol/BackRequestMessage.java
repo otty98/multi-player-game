@@ -49,7 +49,11 @@ public class BackRequestMessage extends RequestMessage {
             } else if (newPositionResponse == NewPositionResponse.ROBOT_BLOCKED) {
                 mapData.put("message", "There is a robot in the way.");
                 return new SuccessResponseMessage("Blocked", mapData, target);
-            } else
+            } else if (newPositionResponse == NewPositionResponse.PIT){
+                target.setStatus(RobotStatus.DEAD);
+                mapData.put("message", "Your robot has fallen in a pit and is dead.");
+                return new ErrorResponseMessage("ERROR", mapData);
+            }else
             {
                 mapData.put("message", "Sorry, I cannot go outside my safe zone.");
                 return new SuccessResponseMessage("Blocked", mapData, target);
