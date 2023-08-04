@@ -1,9 +1,6 @@
 package de.wethinkco.robotworlds;
 
-import de.wethinkco.robotworlds.protocol.world.IObstacle;
-import de.wethinkco.robotworlds.protocol.world.PitObstacle;
-import de.wethinkco.robotworlds.protocol.world.SquareObstacle;
-import de.wethinkco.robotworlds.protocol.world.World;
+import de.wethinkco.robotworlds.protocol.world.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.jupiter.api.AfterEach;
@@ -12,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.AbstractList;
 import java.util.List;
 
 import java.util.ArrayList;
@@ -36,7 +34,7 @@ class DatabaseHandlerUnitTest {
 
 
     @Test
-    public void readData(){
+    public void readDataTest(){
         World world = new World(new ArrayList<>());
         DatabaseHandler b = new DatabaseHandler("world1", world, "jdbc:sqlite:worlddb.db");
         JSONObject data =b.readData(b.connection1);
@@ -47,7 +45,7 @@ class DatabaseHandlerUnitTest {
     }
 
     @Test
-    public void createData(){
+    public void createDataTest(){
         //Create 2 obstacles and add them to a list
         List<IObstacle> list = new ArrayList<>();
         list.add(new SquareObstacle(1,0));
@@ -65,13 +63,36 @@ class DatabaseHandlerUnitTest {
         //use read data method to extract data for testWorld and extract list of obstacles
         JSONObject data =b.readData(b.connection1);
         JSONArray listObstacles = data.getJSONArray("obstacles");
-
+        deleteTestData(b.connection1,"testWorld" );
         //start testing
-        assertEquals(1, data.getInt("size"));
+        assertEquals(2, data.getInt("size"));
         assertEquals(2, listObstacles.length());
         assertTrue(listObstacles.getJSONObject(0).getString("type").equalsIgnoreCase("obstacle"));
         assertTrue(listObstacles.getJSONObject(1).getString("type").equalsIgnoreCase("pit"));
-        deleteTestData(b.connection1,"testWorld" );
+
+        b.closeConnection();
+    }
+
+    @Test
+    public void handleDataTest(){
+        World world = new World(new ArrayList<>());
+        JSONObject TestData = new JSONObject();
+        List<JSONObject> sampleObstacles = new ArrayList<>();
+        JSONObject obstacle = new JSONObject();
+        obstacle.put("type", "obstacle");
+        obstacle.put("pos_x", 0);
+        obstacle.put("pos_y", 1);
+        sampleObstacles.add(obstacle);
+        TestData.put("size", 2);
+        TestData.put("obstacles", sampleObstacles);
+        //Creating a database handler that will create a world called testWord based on the above world object.
+        DatabaseHandler b = new DatabaseHandler("world1", world, "jdbc:sqlite:worlddb.db" );
+        assertEquals(0, world.getObstacles().size());
+        assertEquals(1, GridSize.getHeight());
+        b.handleData(TestData);
+        assertEquals(1, world.getObstacles().size());
+        assertEquals(0, world.getObstacles().get(0).getBottomLeftX());
+        assertEquals(1, world.getObstacles().get(0).getBottomLeftY());
         b.closeConnection();
     }
 

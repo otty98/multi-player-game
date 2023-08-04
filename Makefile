@@ -22,5 +22,6 @@ bigger_world:
 	fuser -k 5000/tcp
 	sleep 2
 
-
+database_test:
+	mvn test -Dtest="DataBaseHandlerAcceptanceTest" -pl Server
 

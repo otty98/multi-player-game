@@ -45,6 +45,7 @@ unit-test-job:   # This job runs in the test stage.
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn -pl Shared test
+    - mvn -pl Server test -Dtest="DatabaseHandlerUnitTest"
 
 
 acceptance-test-job:
