@@ -1,5 +1,5 @@
 client = -pl Client
-all :normal_world_tests world_with_obstacles bigger_world
+all :normal_world_tests world_with_obstacles bigger_world database_test
 
 
 normal_world_tests:
