@@ -35,30 +35,17 @@ cache:         # setting cache paths. caching speeds up processing time.
 
 build-job:
   stage: build
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - .m2/repository
-      - target
   script:
     - mvn clean install -DskipTests
     - mvn compile
-  artifacts:
-    paths:
-      - target/
 
 unit-test-job:
   stage: u_test
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - .m2/repository
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn -pl Shared test
     - mvn -pl Server test -Dtest="DatabaseHandlerUnitTest"
-  dependencies:
-    - build-job
+
 
 acceptance-test-job:
   stage: a_test
