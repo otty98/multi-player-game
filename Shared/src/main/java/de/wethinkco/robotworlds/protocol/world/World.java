@@ -1,16 +1,11 @@
 package de.wethinkco.robotworlds.protocol.world;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
 import de.wethinkco.robotworlds.protocol.NewPositionResponse;
 import de.wethinkco.robotworlds.protocol.Position;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 
-import java.awt.*;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.nio.file.Paths;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

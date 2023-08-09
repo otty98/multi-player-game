@@ -196,6 +196,7 @@ public class Server implements Runnable {
                 // The operating system schedules the threads.
                 thread.start();
             }
+            ClientHandler.clientHandlers = new ArrayList<>();
             world.resetEverything();
         } catch (IOException e) {
             closeServerSocket();
