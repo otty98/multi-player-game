@@ -33,20 +33,32 @@ cache:         # setting cache paths. caching speeds up processing time.
     - target 
 
 
-build-job:       # This job runs in the build stage, which runs first.
+build-job:
   stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .m2/repository
+      - target
   script:
     - mvn clean install -DskipTests
     - mvn compile
-    
+  artifacts:
+    paths:
+      - target/
 
-unit-test-job:   # This job runs in the test stage.
-  stage: u_test    # It only starts when the job in the build stage completes successfully. # executing the reference server before runing the tests
+unit-test-job:
+  stage: u_test
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .m2/repository
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn -pl Shared test
     - mvn -pl Server test -Dtest="DatabaseHandlerUnitTest"
-
+  dependencies:
+    - build-job
 
 acceptance-test-job:
   stage: a_test
