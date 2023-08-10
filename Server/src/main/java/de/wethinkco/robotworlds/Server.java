@@ -246,6 +246,7 @@ public class Server implements Runnable {
      */
     public void closeServerSocket() {
         world.resetEverything();
+        ClientHandler.clientHandlers = new ArrayList<>();
         try {
             if (serverSocket != null) {
                 serverSocket.close();
