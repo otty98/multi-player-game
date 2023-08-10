@@ -38,6 +38,9 @@ build-job:
   script:
     - mvn clean install -DskipTests
     - mvn compile
+  artifacts:
+    paths:
+      - Shared/target/
 
 unit-test-job:
   stage: u_test
@@ -45,6 +48,11 @@ unit-test-job:
     - echo "Running tests... This will take about 60 seconds."
     - mvn -pl Shared test
     - mvn -pl Server test -Dtest="DatabaseHandlerUnitTest"
+  needs:
+    - job: build-job
+      artifacts: true
+
+
 
 
 acceptance-test-job:
