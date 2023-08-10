@@ -23,5 +23,5 @@ bigger_world:
 	sleep 2
 
 database_test:
-	mvn test -Dtest="DataBaseHandlerAcceptanceTest" -pl Server
+	mvn test -Dtest="DataBaseHandlerAcceptanceTest" -pl Server -DfailIfNoTests=false
 
