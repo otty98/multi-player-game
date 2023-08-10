@@ -9,9 +9,9 @@ public interface IDatabase {
 
     void connect();
 
-    JSONObject readData(Connection connection);
+    void readData(Connection connection);
 
     void createData(Connection connection) throws SQLException;
 
-    void handleData(JSONObject data);
+
 }

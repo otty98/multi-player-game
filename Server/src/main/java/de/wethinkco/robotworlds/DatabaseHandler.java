@@ -13,43 +13,45 @@ import java.util.List;
 
 class DatabaseHandler implements IDatabase {
     String worldName;
-    GridSize gridSize;
-    World world;
+    int worldSize;
+
+    private JSONObject restoreData;
+
+    List<IObstacle> obstacles;
     public Connection connection1;
 
-    DatabaseHandler(String worldName, World world, String DISK_DB_URL){
+    DatabaseHandler(String worldName, String DISK_DB_URL) {
         this.worldName = worldName;
-        this.world = world;
-        try {
-            this.connection1 = DriverManager.getConnection(DISK_DB_URL);
-        }catch (SQLException e){
+        try (final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
+            this.connection1 = connection;
+            readData(connection);
+
+        } catch (SQLException e) {
             e.printStackTrace();
         }
-
     }
+
+
     /**
      * The DatabaseHandler function is used to save and load data from the database.
      * @param worldName Identify the world that is being saved or loaded
-     * @param world Get the world's name
+     * @param worldSize Get the world's size
         private void createdata(connection) throws sqlexception {
             jsonobject data = new jsonobject();
-     * @param Command Determine whether to save or load data from the database
+     * @param obstacles get the worlds obstacles
      */
-    DatabaseHandler(String worldName, World world, String Command, String DISK_DB_URL){
-        this.world = world;
+    DatabaseHandler(String worldName, int worldSize, List<IObstacle> obstacles, String DISK_DB_URL){
+        this.worldSize = worldSize;
+        this.obstacles = obstacles;
         // uses WorldDBConnect to connect to the database and perform database operations
         this.worldName = worldName;
         try(final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
-            if (Command.equalsIgnoreCase("save")) {
-                createData(connection);
-            }
-            else {
-                JSONObject data = readData(connection);
-                handleData(data);
-            }
-        }catch (SQLException e){
+            this.connection1 = connection;
+            createData(connection);
+
+        }
+        catch (SQLException e){
             e.printStackTrace();
-            System.out.println("error");
         }
 
     }
@@ -72,7 +74,7 @@ class DatabaseHandler implements IDatabase {
     }
 
     @Override
-    public JSONObject readData(Connection connection) {
+    public void readData(Connection connection) {
         JSONObject worldData = new JSONObject();
         try {
             //Getting size from the worlds tables
@@ -107,12 +109,14 @@ class DatabaseHandler implements IDatabase {
             e.printStackTrace();
         }
         System.out.println(worldData);
-        return worldData;
+        this.restoreData = worldData;
     }
 
 
 
-
+    public JSONObject getRestoreData(){
+        return this.restoreData;
+    }
 
 
     /**
@@ -127,7 +131,7 @@ class DatabaseHandler implements IDatabase {
             PreparedStatement insertWorldStmt = connection.prepareStatement(insertWorldQuery);
 
             insertWorldStmt.setString(1,worldName);
-            insertWorldStmt.setInt(2,GridSize.getHeight());
+            insertWorldStmt.setInt(2,worldSize);
 
 
             // Execute the insert statement to add the world name to the "worlds" table
@@ -139,7 +143,7 @@ class DatabaseHandler implements IDatabase {
                 PreparedStatement insertObstacleStmt = connection.prepareStatement(insertObstacleQuery);
 
                 //INTERPHASES CONFUSE ME
-                for (IObstacle obstacle : world.getObstacles()) {
+                for (IObstacle obstacle : obstacles) {
                     // I DON'T KNOW HOW TO GET THE RELEVANT VALUES, HELP!!!
                     insertObstacleStmt.setInt(1, obstacle.getBottomLeftX());
                     insertObstacleStmt.setInt(2, obstacle.getBottomLeftY());
@@ -178,38 +182,8 @@ class DatabaseHandler implements IDatabase {
      *
      *
      */
-    @Override
-    public void handleData(JSONObject data) {
 
-        int worldSize = data.getInt("size");
-        JSONArray obstacles = data.getJSONArray("obstacles");
-        List<IObstacle> obstacleList = new ArrayList<>();
-        IObstacle obstacle;
-        for (Object eachObstacle: obstacles) {
-            JSONObject oneObstacle = (JSONObject) eachObstacle;
-            switch (oneObstacle.getString("type").toLowerCase()) {
-                case "mine":
-                    break;
-                case "obstacle":
-                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
-                    obstacleList.add(obstacle);
-                    break;
-                case "pit":
-                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
-                    obstacleList.add(obstacle);
-                    break;
-            }
-        }
-            updateWorldSpecs(worldSize, obstacleList);
-        }
-    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
-        Server.writeConfig(worldSize);
-        Server.getConfig();
-        world.setObstacles(obstacles);
-        world.setMaxWorldSpace();
 
-        System.out.println(worldName + " successfully loaded");
-    }
 
     public void closeConnection(){
         try {

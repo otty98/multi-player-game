@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.world.*;
 import de.wethinkco.robotworlds.protocol.world.PitObstacle;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import picocli.CommandLine;
 
@@ -63,6 +64,38 @@ public class Server implements Runnable {
     public Server() {
 
     }
+    public void handleData(JSONObject data) {
+
+        int worldSize = data.getInt("size");
+        JSONArray obstacles = data.getJSONArray("obstacles");
+        List<IObstacle> obstacleList = new ArrayList<>();
+        IObstacle obstacle;
+        for (Object eachObstacle: obstacles) {
+            JSONObject oneObstacle = (JSONObject) eachObstacle;
+            switch (oneObstacle.getString("type").toLowerCase()) {
+                case "mine":
+                    break;
+                case "obstacle":
+                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                    obstacleList.add(obstacle);
+                    break;
+                case "pit":
+                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                    obstacleList.add(obstacle);
+                    break;
+            }
+        }
+        updateWorldSpecs(worldSize, obstacleList);
+    }
+
+    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
+        Server.writeConfig(worldSize);
+        Server.getConfig();
+        world.setObstacles(obstacles);
+        world.setMaxWorldSpace();
+
+        System.out.println("world successfully restored");
+    }
     /**
      * The getServerInputs function is a thread that allows the user to input commands into the server.
      * The function takes no parameters and returns nothing.
@@ -97,7 +130,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world, "save", "jdbc:sqlite:Server/worlddb.db");
+                                DatabaseHandler data = new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
 
                             }
                             else{
@@ -108,8 +141,8 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, world, "restore", "jdbc:sqlite:Server/worlddb.db");
-
+                                DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:Server/worlddb.db");
+                                handleData(data.getRestoreData());
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'RESTORE'");
