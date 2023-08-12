@@ -93,7 +93,7 @@ public class Server implements Runnable {
         world.setObstacles(obstacles);
         world.setMaxWorldSpace();
 
-        System.out.println("world successfully restored");
+        System.out.println("World successfully restored.");
     }
     /**
      * The getServerInputs function is a thread that allows the user to input commands into the server.
@@ -129,7 +129,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
+                                new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
 
                             }
                             else{
