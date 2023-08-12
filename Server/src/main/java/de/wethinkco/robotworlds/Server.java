@@ -8,7 +8,6 @@ import de.wethinkco.robotworlds.protocol.world.PitObstacle;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import picocli.CommandLine;
-
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.ServerSocket;

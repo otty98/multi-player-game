@@ -1,7 +1,5 @@
 package de.wethinkco.robotworlds;
 
-import org.json.JSONObject;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 

@@ -1,13 +1,8 @@
 package de.wethinkco.robotworlds;
 
 import de.wethinkco.robotworlds.protocol.world.*;
-
-import org.json.JSONArray;
-
 import org.json.JSONObject;
-
 import java.sql.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +15,7 @@ class DatabaseHandler implements IDatabase {
     List<IObstacle> obstacles;
     public Connection connection1;
 
+
     DatabaseHandler(String worldName, String DISK_DB_URL) {
         this.worldName = worldName;
         try (final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
@@ -30,7 +26,6 @@ class DatabaseHandler implements IDatabase {
             e.printStackTrace();
         }
     }
-
 
     /**
      * The DatabaseHandler function is used to save and load data from the database.
@@ -55,7 +50,6 @@ class DatabaseHandler implements IDatabase {
         }
 
     }
-
 
 
     @Override
@@ -112,12 +106,9 @@ class DatabaseHandler implements IDatabase {
         this.restoreData = worldData;
     }
 
-
-
     public JSONObject getRestoreData(){
         return this.restoreData;
     }
-
 
     /**
      * The createData function creates a new world in the database.
@@ -169,9 +160,6 @@ class DatabaseHandler implements IDatabase {
     }
 
 
-
-
-
     /**
      * The handleData function is called when the server sends a message to the client.
      * The data parameter contains all the information that was sent by the server.
@@ -182,8 +170,6 @@ class DatabaseHandler implements IDatabase {
      *
      *
      */
-
-
 
     public void closeConnection(){
         try {
