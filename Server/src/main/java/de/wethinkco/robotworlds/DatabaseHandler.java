@@ -165,10 +165,6 @@ class DatabaseHandler implements IDatabase {
      * The data parameter contains all the information that was sent by the server.
      * In this case, it will be a JSONObject containing two keys: &quot;size&quot; and &quot;obstacles&quot;.
      * The value for each key will be an integer or JSONArray respectively.  You can use these values to update your world model accordingly.
-     *
-     * @param data Get the world size and obstacles from the server
-     *
-     *
      */
 
     public void closeConnection(){

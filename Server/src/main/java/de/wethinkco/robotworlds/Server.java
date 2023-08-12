@@ -129,6 +129,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
+
                                 new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
 
                             }
@@ -170,9 +171,6 @@ public class Server implements Runnable {
      * @return A list of iobstacle objects
 
      */
-
-
-
 
     public static void writeConfig(int worldSize){
         //Writing config file
