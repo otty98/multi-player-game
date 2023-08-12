@@ -3,7 +3,6 @@ package de.wethinkco.robotworlds;
 import static org.junit.jupiter.api.Assertions.*;
 
 import de.wethinkco.robotworlds.protocol.world.IObstacle;
-import de.wethinkco.robotworlds.DatabaseHandler;
 import org.json.JSONObject;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;

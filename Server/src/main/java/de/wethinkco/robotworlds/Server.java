@@ -14,6 +14,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.file.Paths;
 import java.util.*;
+import java.sql.*;
 
 
 /**
@@ -95,6 +96,26 @@ public class Server implements Runnable {
 
         System.out.println("World successfully restored.");
     }
+
+    private boolean world_nameExists(String world_name){
+        boolean exists = false;
+
+        try(Connection connection = DriverManager.getConnection("jdbc:sqlite:Server/worlddb.db")){
+           String query = "SELECT COUNT(*) AS count FROM worlds WHERE name = ?";
+           PreparedStatement preparedStatement = connection.prepareStatement(query);
+           preparedStatement.setString(1, world_name);
+
+           ResultSet resultSet = preparedStatement.executeQuery();
+
+           if (resultSet.next()){
+               int count = resultSet.getInt("count");
+               exists = count > 0;
+           }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return  exists;
+    }
     /**
      * The getServerInputs function is a thread that allows the user to input commands into the server.
      * The function takes no parameters and returns nothing.
@@ -130,10 +151,13 @@ public class Server implements Runnable {
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
 
-                                new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
+                                if(world_nameExists(world_name)){
+                                    System.out.println("A world with the same name already exists");
+                                }else {
+                                    new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
+                                }
 
-                            }
-                            else{
+                            } else{
                                 System.out.println("Please enter a name to save the world. eg 'SAVE myWorld'");
                             }
                         }

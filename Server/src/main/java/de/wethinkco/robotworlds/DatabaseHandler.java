@@ -159,7 +159,6 @@ class DatabaseHandler implements IDatabase {
         }
     }
 
-
     /**
      * The handleData function is called when the server sends a message to the client.
      * The data parameter contains all the information that was sent by the server.
