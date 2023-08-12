@@ -61,9 +61,9 @@ public class Server implements Runnable {
     }
 //    public WorldDBConnect worldDBConnect;
 
-    public Server() {
-
-    }
+//    public Server() {
+//
+//    }
     public void handleData(JSONObject data) {
 
         int worldSize = data.getInt("size");
