@@ -42,7 +42,13 @@ class DatabaseHandler implements IDatabase {
         this.worldName = worldName;
         try(final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
             this.connection1 = connection;
-            createData(connection);
+            boolean exists = world_nameExists(worldName);
+            if(!exists){
+            createData(connection);}
+            else{
+                System.out.println(worldName +" already exists, please select another name.");
+            }
+
 
         }
         catch (SQLException e){
@@ -57,6 +63,25 @@ class DatabaseHandler implements IDatabase {
     // tutorialspoint.com/sqlite/sqlite_java.htm
     public void connect() {
 
+    }
+    private boolean world_nameExists(String world_name){
+        boolean exists = false;
+
+        try(Connection connection = DriverManager.getConnection("jdbc:sqlite:Server/worlddb.db")){
+            String query = "SELECT COUNT(*) AS count FROM worlds WHERE name = ?";
+            PreparedStatement preparedStatement = connection.prepareStatement(query);
+            preparedStatement.setString(1, world_name);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()){
+                int count = resultSet.getInt("count");
+                exists = count > 0;
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return  exists;
     }
 
     public static void main(String[] args) {
