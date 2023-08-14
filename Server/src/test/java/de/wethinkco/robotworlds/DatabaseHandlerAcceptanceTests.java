@@ -4,47 +4,35 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import de.wethinkco.robotworlds.protocol.world.IObstacle;
 import org.json.JSONObject;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 class DatabaseHandlerAcceptanceTests {
-    private static Connection connection;
-    private static final String DISK_DB_URL = "jdbc:sqlite:TestDB.db"; // Modify this URL
+    private static final String DISK_DB_URL = "jdbc:sqlite:worlddb.db"; // Modify this URL
 
-    @BeforeAll
-    static void setUp() throws SQLException {
-        connection = DriverManager.getConnection(DISK_DB_URL);
-        // Initialize your test database if needed
-    }
-
-    @AfterAll
-    static void tearDown() throws SQLException {
-        connection.close();
-    }
 
     @Test
-    void testDataReadWrite() {
+    public void testDataReadWrite() {
         List<IObstacle> obstacles = new ArrayList<>();
         // Create some test obstacles and add them to the list
 
         // Create a new DatabaseHandler instance
-        DatabaseHandler dbHandler = new DatabaseHandler("testWorld", 2, obstacles, DISK_DB_URL);
+        DatabaseHandler dbHandler = new DatabaseHandler("testWorld", 5, obstacles, DISK_DB_URL);
 
         // Call the createData method
-        dbHandler.createData(connection);
+        DatabaseHandler dbHandler2 = new DatabaseHandler("testWorld",  DISK_DB_URL);
 
         // Call the readData method
-        dbHandler.readData(connection);
 
         // Retrieve the restored data
-        JSONObject restoredData = dbHandler.getRestoreData();
+        JSONObject restoredData = dbHandler2.getRestoreData();
+        deleteTestData();
 
         // Assert the restored data matches your expectations
         assertEquals(5, restoredData.getInt("size")); // Adjust the expected value
@@ -53,6 +41,22 @@ class DatabaseHandlerAcceptanceTests {
 
         // Close the connection
         dbHandler.closeConnection();
+    }
+
+    private void deleteTestData(){
+        String deleteSql = "DELETE FROM worlds WHERE name = ?";
+        String deleteObstacle = "DELETE FROM obstacles WHERE world_id = ?";
+
+        try (Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
+            PreparedStatement statement = connection.prepareStatement(deleteSql);
+            statement.setString(1, "testWorld");
+            statement.executeUpdate();
+            PreparedStatement statement1 = connection.prepareStatement(deleteObstacle);
+            statement1.setString(1, "testWorld");
+            statement1.executeUpdate();
+        }
+        catch (SQLException e){
+            e.printStackTrace();}
     }
 }
 //package de.wethinkco.robotworlds;

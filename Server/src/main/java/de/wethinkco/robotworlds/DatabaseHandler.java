@@ -42,7 +42,7 @@ class DatabaseHandler implements IDatabase {
         this.worldName = worldName;
         try(final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
             this.connection1 = connection;
-            boolean exists = world_nameExists(worldName);
+            boolean exists = world_nameExists(worldName, connection);
             if(!exists){
             createData(connection);}
             else{
@@ -64,10 +64,10 @@ class DatabaseHandler implements IDatabase {
     public void connect() {
 
     }
-    private boolean world_nameExists(String world_name){
+    private boolean world_nameExists(String world_name, Connection connection){
         boolean exists = false;
 
-        try(Connection connection = DriverManager.getConnection("jdbc:sqlite:Server/worlddb.db")){
+        try{
             String query = "SELECT COUNT(*) AS count FROM worlds WHERE name = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(query);
             preparedStatement.setString(1, world_name);
