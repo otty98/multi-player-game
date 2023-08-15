@@ -85,10 +85,19 @@ class DatabaseHandler implements IDatabase {
     }
 
     public static void main(String[] args) {
+<<<<<<< Updated upstream
 //        World world = new World(new ArrayList<>());
 //        DatabaseHandler b = new DatabaseHandler("world1", world, "restore", "jdbc:sqlite:Server/worlddb.db");
 //        System.out.println(world.getObstacles().size());
 //        DatabaseHandler b  = new DatabaseHandler("testWorld", new World(), "restore");
+=======
+        for(int x =10; x <= 20;x++){
+            if(x==13){
+                continue;
+            }
+            System.out.println(x);
+        }
+>>>>>>> Stashed changes
 
     }
 
@@ -151,7 +160,7 @@ class DatabaseHandler implements IDatabase {
 
 
             // Execute the insert statement to add the world name to the "worlds" table
-            insertWorldStmt.executeUpdate(); // ?
+            insertWorldStmt.executeUpdate();
 
 
 

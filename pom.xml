@@ -11,6 +11,7 @@
         <module>Shared</module>
         <module>Client</module>
         <module>Server</module>
+        <module>WebServer</module>
     </modules>
 
     <packaging>pom</packaging>
