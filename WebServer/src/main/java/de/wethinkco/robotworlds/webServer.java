@@ -1,6 +1,6 @@
 package de.wethinkco.robotworlds;
 
-public class Main {
+public class webServer {
     public static void main(String[] args) {
         System.out.println("Hello world!");
     }
