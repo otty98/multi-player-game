@@ -145,6 +145,7 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
+
                                 DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:Server/worlddb.db");
                                 handleData(data.getRestoreData());
                             }
