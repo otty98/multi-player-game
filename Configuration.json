@@ -1,17 +1,9 @@
 {
   "gridSize": {
-<<<<<<< Updated upstream
-    "height": 1,
-    "width": 1
+    "height": 2,
+    "width": 2
   },
   "robotVisionField": {
-    "visibility":1
-=======
-    "height": 6,
-    "width": 6
-  },
-  "robotVisionField": {
-    "visibility":6
->>>>>>> Stashed changes
+    "visibility":2
   }
 }
