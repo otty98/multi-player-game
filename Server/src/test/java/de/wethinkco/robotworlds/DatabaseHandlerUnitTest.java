@@ -62,6 +62,10 @@ class DatabaseHandlerUnitTest {
         b.closeConnection();
     }
 
+    /**
+     * Tests the @link DatabaseHandler#createData method.
+     */
+
     @Test
     public void createDataTest(){
         //Create 2 obstacles and add them to a list
