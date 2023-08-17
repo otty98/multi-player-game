@@ -13,6 +13,10 @@ import java.util.List;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Establishes a database connection before each test.
+ */
+
 class DatabaseHandlerUnitTest {
     Connection connection;
     @BeforeEach
