@@ -48,6 +48,9 @@ class DatabaseHandlerUnitTest {
         e.printStackTrace();}
     }
 
+    /**
+     * Tests the {@link DatabaseHandler#readData(Connection)} method.
+     */
 
     @Test
     public void readDataTest(){
