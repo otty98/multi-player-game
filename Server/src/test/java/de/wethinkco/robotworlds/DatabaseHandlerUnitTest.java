@@ -29,6 +29,10 @@ class DatabaseHandlerUnitTest {
         }
     }
 
+    /**
+     * Deletes test data from the database.
+     */
+
     private void deleteTestData(){
         String deleteSql = "DELETE FROM worlds WHERE name = ?";
         String deleteObstacle = "DELETE FROM obstacles WHERE world_id = ?";
