@@ -209,7 +209,7 @@ public class Server implements Runnable {
      */
     public void startServer() {
         try {
-            ;
+
             this.serverSocket = new ServerSocket(PORT);
             System.out.println("Server running on port "+ PORT);
             // Listen for connections (clients to connect) on port 1234.
