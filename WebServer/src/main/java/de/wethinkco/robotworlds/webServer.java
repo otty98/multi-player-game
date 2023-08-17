@@ -57,6 +57,11 @@ public class webServer {
                     context.status(404).result("World not found");
                 }
         });
+        server.get("/commands/dump", context -> {
+            System.out.println(world.toString());
+            // Instead of printing, send the response as JSON
+            context.json(world.toString());
+        });
 
     }
     public static void writeConfig(int worldSize){
