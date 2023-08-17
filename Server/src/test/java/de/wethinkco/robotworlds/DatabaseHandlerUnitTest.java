@@ -89,4 +89,10 @@ class DatabaseHandlerUnitTest {
         b.closeConnection();
     }
 
+    @Test
+    public void testCloseConnection() {
+        DatabaseHandler b = new DatabaseHandler("world1", "jdbc:sqlite:worlddb.db");
+        b.closeConnection();
+        // Add assertions to verify that the connection is closed
+    }
 }
