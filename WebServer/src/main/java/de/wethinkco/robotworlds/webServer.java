@@ -52,19 +52,7 @@ public class webServer {
                 DatabaseHandler databaseHandler = new DatabaseHandler(worldName, DISK_DB_URL);
 
                 JSONObject worldData = databaseHandler.getRestoreData();
-                JSONArray obstacles = worldData.getJSONArray("obstacles");
-                List<IObstacle> ob1 = new ArrayList<>();
-                for (Object eachObstacle: obstacles){
-                    JSONObject oneObstacle = (JSONObject) eachObstacle;
-                    if(oneObstacle.getString("type").equalsIgnoreCase("pit")){
-                        IObstacle obs = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
-                        ob1.add(obs);
-                    } else if (oneObstacle.getString("type").equalsIgnoreCase("obstacle")) {
-                        IObstacle obs = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
-                        ob1.add(obs);
-                    }
-                }
-                server1.updateWorldSpecs(worldData.getInt("size"), ob1);
+                world.handleData(worldData);
                 if (worldData != null){
                     context.json(worldData);
                 }else{
