@@ -17,10 +17,12 @@ public class webServer {
         Javalin server = Javalin.create() // the javalin instance represents the web application
                 .start(7000);
         server.get("/world/{worldName}", context -> {
-                String worldName = context.pathParam("world1");
+                String worldName = context.pathParam("worldName");
                 System.out.println("Received request for world: " + worldName);
 //                String DISK_DB_URL = "jdbc:sqlite:/Server/worlddb.db";
-                String DISK_DB_URL = "jdbc:sqlite:/home/leehle/Documents/jhb17_brownfields_ben_silbermann/Server/worlddb.db";
+                String DISK_DB_URL = "jdbc:sqlite:worlddb.db";
+//                String DISK_DB_URL = "jdbc:sqlite:" + ClassLoader.getSystemResource("Server/worlddb.db").getFile();
+
                 DatabaseHandler databaseHandler = new DatabaseHandler(worldName, DISK_DB_URL);
 
                 JSONObject worldData = databaseHandler.getRestoreData();

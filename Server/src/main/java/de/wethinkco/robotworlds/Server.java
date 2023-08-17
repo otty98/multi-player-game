@@ -134,7 +134,7 @@ public class Server implements Runnable {
                                 String world_name = saveCommand[1];
 
 
-                                new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
+                                new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:worlddb.db");
 
 
                             } else{
@@ -146,7 +146,7 @@ public class Server implements Runnable {
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
 
-                                DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:Server/worlddb.db");
+                                DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:worlddb.db");
                                 handleData(data.getRestoreData());
                             }
                             else{
