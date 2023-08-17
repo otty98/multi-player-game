@@ -88,7 +88,7 @@ public class Server implements Runnable {
         updateWorldSpecs(worldSize, obstacleList);
     }
 
-    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
+    public void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
         Server.writeConfig(worldSize);
         Server.getConfig();
         world.setObstacles(obstacles);

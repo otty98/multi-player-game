@@ -4,10 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.*;
-import de.wethinkco.robotworlds.protocol.world.GridSize;
-import de.wethinkco.robotworlds.protocol.world.ServerConfig;
-import de.wethinkco.robotworlds.protocol.world.World;
-import de.wethinkco.robotworlds.protocol.world.PitObstacle;
+import de.wethinkco.robotworlds.protocol.world.*;
 import io.javalin.Javalin;
 
 import java.io.FileWriter;
@@ -15,8 +12,11 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 import de.wethinkco.robotworlds.DatabaseHandler;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 
@@ -42,6 +42,7 @@ public class webServer {
         world.setMaxWorldSpace();
 //        getServerInputs();
         server.get("/world/{worldName}", context -> {
+                Server server1 = new Server();
                 String worldName = context.pathParam("worldName");
                 System.out.println("Received request for world: " + worldName);
 //                String DISK_DB_URL = "jdbc:sqlite:/Server/worlddb.db";
@@ -51,6 +52,19 @@ public class webServer {
                 DatabaseHandler databaseHandler = new DatabaseHandler(worldName, DISK_DB_URL);
 
                 JSONObject worldData = databaseHandler.getRestoreData();
+                JSONArray obstacles = worldData.getJSONArray("obstacles");
+                List<IObstacle> ob1 = new ArrayList<>();
+                for (Object eachObstacle: obstacles){
+                    JSONObject oneObstacle = (JSONObject) eachObstacle;
+                    if(oneObstacle.getString("type").equalsIgnoreCase("pit")){
+                        IObstacle obs = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                        ob1.add(obs);
+                    } else if (oneObstacle.getString("type").equalsIgnoreCase("obstacle")) {
+                        IObstacle obs = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                        ob1.add(obs);
+                    }
+                }
+                server1.updateWorldSpecs(worldData.getInt("size"), ob1);
                 if (worldData != null){
                     context.json(worldData);
                 }else{
