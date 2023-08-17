@@ -5,7 +5,6 @@ import de.wethinkco.robotworlds.protocol.*;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
 import de.wethinkco.robotworlds.protocol.world.ServerConfig;
 import de.wethinkco.robotworlds.protocol.world.World;
-
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;

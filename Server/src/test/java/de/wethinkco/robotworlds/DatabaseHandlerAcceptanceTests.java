@@ -1,4 +1,5 @@
 package de.wethinkco.robotworlds;
+
 import static org.junit.jupiter.api.Assertions.*;
 import de.wethinkco.robotworlds.protocol.world.IObstacle;
 import org.json.JSONObject;
@@ -55,7 +56,26 @@ class DatabaseHandlerAcceptanceTests {
         catch (SQLException e){
             e.printStackTrace();}
     }
+
+    @Test
+    public void testEmptyDatabase() {
+        // Create a new DatabaseHandler instance with an empty database
+        DatabaseHandler dbHandler = new DatabaseHandler("emptyWorld", DISK_DB_URL);
+
+        // Call the readData method
+
+        // Retrieve the restored data
+        JSONObject restoredData = dbHandler.getRestoreData();
+        dbHandler.closeConnection();
+
+        // Assert that the restored data is empty
+        assertTrue(restoredData.isEmpty());
+    }
+
 }
+
+
+
 //package de.wethinkco.robotworlds;
 //
 //import de.wethinkco.robotworlds.protocol.world.World;
