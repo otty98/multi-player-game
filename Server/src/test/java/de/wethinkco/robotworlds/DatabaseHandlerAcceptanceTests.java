@@ -1,11 +1,8 @@
 package de.wethinkco.robotworlds;
-
 import static org.junit.jupiter.api.Assertions.*;
-
 import de.wethinkco.robotworlds.protocol.world.IObstacle;
 import org.json.JSONObject;
 import org.junit.jupiter.api.Test;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
