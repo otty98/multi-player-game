@@ -81,6 +81,12 @@ class DatabaseHandlerUnitTest {
         b.closeConnection();
     }
 
-
+    @Test
+    public void testEmptyDatabase() {
+        DatabaseHandler b = new DatabaseHandler("nonExistentWorld", "jdbc:sqlite:worlddb.db");
+        JSONObject data = b.getRestoreData();
+        assertTrue(data.isEmpty());
+        b.closeConnection();
+    }
 
 }
