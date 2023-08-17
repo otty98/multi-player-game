@@ -94,6 +94,10 @@ class DatabaseHandlerUnitTest {
         b.closeConnection();
     }
 
+    /**
+     * Tests reading from an empty database.
+     */
+
     @Test
     public void testEmptyDatabase() {
         DatabaseHandler b = new DatabaseHandler("nonExistentWorld", "jdbc:sqlite:worlddb.db");
