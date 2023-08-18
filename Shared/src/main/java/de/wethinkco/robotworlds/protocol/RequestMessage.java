@@ -29,6 +29,7 @@ import java.util.List;
 public abstract class RequestMessage {
 
     public RequestMessage(){
+        LaunchRequestMessage x = new LaunchRequestMessage();
 
     }
 

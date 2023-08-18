@@ -1,11 +1,19 @@
 package de.wethinkco.robotworlds.protocol.world;
 
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.wethinkco.robotworlds.protocol.NewPositionResponse;
 import de.wethinkco.robotworlds.protocol.Position;
 import de.wethinkco.robotworlds.protocol.robots.Robot;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -21,10 +29,10 @@ public class World {
     private int height = GridSize.getHeight();
 
     private final Position CENTRE = new Position(0, 0);
-    private final double right = (double) width /2;
-    private final double bottom = (double) -height /2;
-    private final double top = (double) height /2;
-    private final double left = (double) -width /2;
+    private double right = (double) width /2;
+    private double bottom = (double) -height /2;
+    private double top = (double) height /2;
+    private double left = (double) -width /2;
 
     private final int visibility = RobotVisionField.getVisibility();
 //    private final Random random;
@@ -33,8 +41,9 @@ public class World {
 
     private boolean pitsOn = false;
 
+    //this constructor creates a default world with size 1 and no obstacles;
     public World() {
-        this.obstacles = createObstacles();
+        this.obstacles = new ArrayList<>();
 //        this.random = new Random();
     }
 
@@ -52,6 +61,81 @@ public class World {
     }
     public int getHeight(){
         return this.height;
+    }
+
+    public void handleData(JSONObject data) {
+
+        int worldSize = data.getInt("size");
+
+        JSONArray obstacles = data.getJSONArray("obstacles");
+        List<IObstacle> obstacleList = new ArrayList<>();
+        IObstacle obstacle;
+        for (Object eachObstacle: obstacles) {
+            JSONObject oneObstacle = (JSONObject) eachObstacle;
+            switch (oneObstacle.getString("type").toLowerCase()) {
+                case "mine":
+                    break;
+                case "obstacle":
+                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                    obstacleList.add(obstacle);
+                    break;
+                case "pit":
+                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                    obstacleList.add(obstacle);
+                    break;
+            }
+        }
+        updateWorldSpecs(worldSize, obstacleList);
+    }
+
+    public void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
+        writeConfig(worldSize);
+        setHeightAndWidth(worldSize);
+        getConfig();
+        setObstacles(obstacles);
+        setMaxWorldSpace();
+
+        System.out.println("World successfully restored.");
+    }
+
+    public static ServerConfig getConfig() {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
+
+            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
+            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
+            return serverConfig;
+        } catch (Exception ex) {
+            System.out.println("Failed to read from Server Config: " + ex.getMessage());
+            throw new RuntimeException(ex);
+        }
+    }
+
+    public void setHeightAndWidth(int worldSize) {
+        this.height = worldSize;
+        this.width = worldSize;
+    }
+
+    public static void writeConfig(int worldSize){
+        //Writing config file
+
+        try{
+
+            FileWriter file = new FileWriter("Configuration.json");
+            file.write("{\n" +
+                    "  \"gridSize\": {\n" +
+                    "    \"height\": "+worldSize +",\n" +
+                    "    \"width\": "+worldSize +"\n" +
+                    "  },\n" +
+                    "  \"robotVisionField\": {\n" +
+                    "    \"visibility\":"+worldSize +"\n" +
+                    "  }\n" +
+                    "}");
+            file.close();}
+        catch (IOException e){
+            System.out.println("Invalid format for height");
+        }
     }
     public List<IObstacle> SetPits(){
         int worldSize = GridSize.getHeight();
@@ -137,7 +221,6 @@ public class World {
     }
 
     public void setMaxWorldSpace(){
-        System.out.println("width:"+width );
         System.out.println("obstacles: "+obstacles.size());
         if(width == 1){
             this.maxSpace = 1 - obstacles.size();
@@ -230,10 +313,10 @@ public class World {
 
     @Override
     public String toString() {
-        return "World{"
-                + "connectedRobots=" + connectedRobots
-                + ", CENTRE=" + CENTRE
-                + ", obstacles=" + obstacles + '}';
+        return "{\"size\":2," +
+                "\"obstacles\":[{\"pos_y\":1,\"pos_x\":0,\"type\":\"obstacle\"}," +
+                "{\"pos_y\":1,\"pos_x\":1,\"type\":\"pit\"}," +
+                "{\"pos_y\":2,\"pos_x\":1,\"type\":\"mine\"}]}";
     }
 
     public List<Robot> getRobots() {

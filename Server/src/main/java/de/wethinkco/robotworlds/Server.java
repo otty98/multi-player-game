@@ -64,38 +64,7 @@ public class Server implements Runnable {
 //    public Server() {
 //
 //    }
-    public void handleData(JSONObject data) {
 
-        int worldSize = data.getInt("size");
-        JSONArray obstacles = data.getJSONArray("obstacles");
-        List<IObstacle> obstacleList = new ArrayList<>();
-        IObstacle obstacle;
-        for (Object eachObstacle: obstacles) {
-            JSONObject oneObstacle = (JSONObject) eachObstacle;
-            switch (oneObstacle.getString("type").toLowerCase()) {
-                case "mine":
-                    break;
-                case "obstacle":
-                    obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
-                    obstacleList.add(obstacle);
-                    break;
-                case "pit":
-                    obstacle = new PitObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
-                    obstacleList.add(obstacle);
-                    break;
-            }
-        }
-        updateWorldSpecs(worldSize, obstacleList);
-    }
-
-    private void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
-        Server.writeConfig(worldSize);
-        Server.getConfig();
-        world.setObstacles(obstacles);
-        world.setMaxWorldSpace();
-
-        System.out.println("World successfully restored.");
-    }
 
 
     /**
@@ -134,7 +103,7 @@ public class Server implements Runnable {
                                 String world_name = saveCommand[1];
 
 
-                                new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:Server/worlddb.db");
+                                new DatabaseHandler(world_name, GridSize.getHeight(), world.getObstacles(), "jdbc:sqlite:worlddb.db");
 
 
                             } else{
@@ -145,8 +114,9 @@ public class Server implements Runnable {
                             String[] saveCommand = command.split(" ");
                             if(saveCommand.length > 1){
                                 String world_name = saveCommand[1];
-                                DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:Server/worlddb.db");
-                                handleData(data.getRestoreData());
+
+                                DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:worlddb.db");
+                                world.handleData(data.getRestoreData());
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'RESTORE'");
@@ -176,26 +146,7 @@ public class Server implements Runnable {
 
      */
 
-    public static void writeConfig(int worldSize){
-        //Writing config file
-        new GridSize(worldSize, worldSize);
-        try{
 
-            FileWriter file = new FileWriter("Configuration.json");
-            file.write("{\n" +
-                    "  \"gridSize\": {\n" +
-                    "    \"height\": "+worldSize +",\n" +
-                    "    \"width\": "+worldSize +"\n" +
-                    "  },\n" +
-                    "  \"robotVisionField\": {\n" +
-                    "    \"visibility\":"+worldSize +"\n" +
-                    "  }\n" +
-                    "}");
-            file.close();}
-        catch (IOException e){
-            System.out.println("Invalid format for height");
-        }
-    }
     /**
      * The startServer function creates a new server socket on port 1234.
      * It then listens for connections from clients and accepts them.
@@ -208,12 +159,12 @@ public class Server implements Runnable {
      */
     public void startServer() {
         try {
-            ;
+
             this.serverSocket = new ServerSocket(PORT);
             System.out.println("Server running on port "+ PORT);
             // Listen for connections (clients to connect) on port 1234.
-            writeConfig(worldSize);
-            getConfig();
+            World.writeConfig(worldSize);
+            World.getConfig();
             world = new World(worldSize, pitsOn, obstaclePos );
             world.setMaxWorldSpace();
             getServerInputs();
@@ -256,19 +207,7 @@ public class Server implements Runnable {
             e.printStackTrace();
         }
     }
-    public static ServerConfig getConfig() {
-        try {
-            ObjectMapper mapper = new ObjectMapper();
-            mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
 
-            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
-            System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
-            return serverConfig;
-        } catch (Exception ex) {
-            System.out.println("Failed to read from Server Config: " + ex.getMessage());
-            throw new RuntimeException(ex);
-        }
-    }
 
     /**
      * The run function is the main function of the server. It creates a new
