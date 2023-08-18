@@ -32,4 +32,12 @@ public class WebServerTest {
         assertEquals(200, response.getStatus());
         assertEquals("Hello, world!", response.getBody());
     }
+
+    @Test
+    @DisplayName("POST /hello")
+    public void shouldPostHelloWorld(){
+        HttpResponse<String> response = Unirest.post("http://localhost:7000/hello").asString();
+        assertEquals(200, response.getStatus());
+        assertEquals("Hello, world!", response.getBody());
+    }
 }
