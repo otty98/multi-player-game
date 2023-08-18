@@ -31,6 +31,7 @@ public class JsonHelper {
             message = mapper.readValue(json, RequestMessage.class);
             System.out.println(message.getArguments()+message.getCommand()+ " after mapping");
         } catch (IOException e) {
+            e.printStackTrace();
             message = new invalidRequestMessage();
 
         }
