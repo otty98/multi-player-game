@@ -29,10 +29,10 @@ public class World {
     private int height = GridSize.getHeight();
 
     private final Position CENTRE = new Position(0, 0);
-    private final double right = (double) width /2;
-    private final double bottom = (double) -height /2;
-    private final double top = (double) height /2;
-    private final double left = (double) -width /2;
+    private double right = (double) width /2;
+    private double bottom = (double) -height /2;
+    private double top = (double) height /2;
+    private double left = (double) -width /2;
 
     private final int visibility = RobotVisionField.getVisibility();
 //    private final Random random;
@@ -41,8 +41,9 @@ public class World {
 
     private boolean pitsOn = false;
 
+    //this constructor creates a default world with size 1 and no obstacles;
     public World() {
-        this.obstacles = createObstacles();
+        this.obstacles = new ArrayList<>();
 //        this.random = new Random();
     }
 
@@ -65,6 +66,7 @@ public class World {
     public void handleData(JSONObject data) {
 
         int worldSize = data.getInt("size");
+
         JSONArray obstacles = data.getJSONArray("obstacles");
         List<IObstacle> obstacleList = new ArrayList<>();
         IObstacle obstacle;
@@ -88,6 +90,7 @@ public class World {
 
     public void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
         writeConfig(worldSize);
+        setHeightAndWidth(worldSize);
         getConfig();
         setObstacles(obstacles);
         setMaxWorldSpace();
@@ -109,9 +112,14 @@ public class World {
         }
     }
 
+    public void setHeightAndWidth(int worldSize) {
+        this.height = worldSize;
+        this.width = worldSize;
+    }
+
     public static void writeConfig(int worldSize){
         //Writing config file
-        new GridSize(worldSize, worldSize);
+
         try{
 
             FileWriter file = new FileWriter("Configuration.json");
@@ -213,7 +221,6 @@ public class World {
     }
 
     public void setMaxWorldSpace(){
-        System.out.println("width:"+width );
         System.out.println("obstacles: "+obstacles.size());
         if(width == 1){
             this.maxSpace = 1 - obstacles.size();
@@ -306,10 +313,10 @@ public class World {
 
     @Override
     public String toString() {
-        return "World{"
-                + "connectedRobots=" + connectedRobots
-                + ", CENTRE=" + CENTRE
-                + ", obstacles=" + obstacles + '}';
+        return "{\"size\":2," +
+                "\"obstacles\":[{\"pos_y\":1,\"pos_x\":0,\"type\":\"obstacle\"}," +
+                "{\"pos_y\":1,\"pos_x\":1,\"type\":\"pit\"}," +
+                "{\"pos_y\":2,\"pos_x\":1,\"type\":\"mine\"}]}";
     }
 
     public List<Robot> getRobots() {

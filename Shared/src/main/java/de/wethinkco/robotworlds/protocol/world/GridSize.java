@@ -5,8 +5,8 @@ import org.codehaus.jackson.annotate.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 
 public class GridSize {
-    private static int height =1;
-    private static int width =1;
+    private static int height;
+    private static int width;
 
     public GridSize(){
 
@@ -23,7 +23,7 @@ public class GridSize {
 
     public void setHeight(int height) {
 
-        this.height = height;
+        GridSize.height = height;
     }
 
     public static int getWidth() {
@@ -33,7 +33,7 @@ public class GridSize {
 
     public void setWidth(int width) {
 
-        this.width = width;
+        GridSize.width = width;
     }
 
     @Override

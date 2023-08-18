@@ -16,7 +16,7 @@ class DatabaseHandler implements IDatabase {
     public Connection connection1;
 
 
-    DatabaseHandler(String worldName, String DISK_DB_URL) {
+    DatabaseHandler(String worldName, String DISK_DB_URL){
         this.worldName = worldName;
         try (final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
             this.connection1 = connection;
@@ -134,7 +134,7 @@ class DatabaseHandler implements IDatabase {
 
             statement.close();
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.out.println(worldName + " Not Found");
         }
         System.out.println(worldData);
         this.restoreData = worldData;

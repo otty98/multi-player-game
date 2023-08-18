@@ -1,0 +1,40 @@
+-------------------------------------------------------------------------------
+Test set: de.wethinkco.robotworlds.LaunchRobotTests
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.048 s <<< FAILURE! - in de.wethinkco.robotworlds.LaunchRobotTests
+de.wethinkco.robotworlds.LaunchRobotTests.canLaunchAnotherRobot  Time elapsed: 0.019 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+
+de.wethinkco.robotworlds.LaunchRobotTests.duplicateRobotNameShouldFail  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+
+de.wethinkco.robotworlds.LaunchRobotTests.worldFullyOccupiedShouldFail  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+
+de.wethinkco.robotworlds.LaunchRobotTests.validLaunchShouldSucceed  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+
+de.wethinkco.robotworlds.LaunchRobotTests.invalidLaunchShouldFail  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+
+de.wethinkco.robotworlds.LaunchRobotTests.worldWithObstacleIsFullShouldFail  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.RuntimeException: Error connecting to Robot Worlds server.
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at de.wethinkco.robotworlds.LaunchRobotTests.connectToServer(LaunchRobotTests.java:29)
+
