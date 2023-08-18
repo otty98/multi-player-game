@@ -17,21 +17,10 @@ public class webServer {
     private static World world;
     private static String clientUsername;
 
-    public webServer(World world){
-        this.world = world;
+    public webServer(){
     }
 
-    public static void main(String[] args) {
-
-
-        Javalin server = Javalin.create() // the javalin instance represents the web application
-                .start(7000);
-
-
-        World.writeConfig(1);
-        World.getConfig();
-        world = new World();
-        world.setMaxWorldSpace();
+    public void handleGetRequests(Javalin server, World world){
         server.get("/world/", context -> {
             context.contentType("application/json");
             System.out.println(world.toString());
@@ -41,36 +30,41 @@ public class webServer {
         });
 //        getServerInputs();
         server.get("/world/{worldName}", context -> {
-                String worldName = context.pathParam("worldName");
+            String worldName = context.pathParam("worldName");
 
 
-                System.out.println("Received request for world: " + worldName);
+            System.out.println("Received request for world: " + worldName);
 //                String DISK_DB_URL = "jdbc:sqlite:/Server/worlddb.db";
-                String DISK_DB_URL = "jdbc:sqlite:worlddb.db";
+            String DISK_DB_URL = "jdbc:sqlite:worlddb.db";
 //                String DISK_DB_URL = "jdbc:sqlite:" + ClassLoader.getSystemResource("Server/worlddb.db").getFile();
-                try {
-                    DatabaseHandler databaseHandler = new DatabaseHandler(worldName, DISK_DB_URL);
+            try {
+                DatabaseHandler databaseHandler = new DatabaseHandler(worldName, DISK_DB_URL);
 
-                    JSONObject worldData = databaseHandler.getRestoreData();
+                JSONObject worldData = databaseHandler.getRestoreData();
 //                System.out.println(worldData);
-                    world.handleData(worldData);
-                    if (worldData != null) {
-                        context.contentType("application/json");
-                        System.out.println(world.toString());
-                        context.json(world.toString());
-                    } else {
-                        context.status(404).result("World not found");
-                    }
-                }
-                catch (JSONException e){
+                world.handleData(worldData);
+                if (worldData != null) {
+                    context.contentType("application/json");
+                    System.out.println(world.toString());
+                    context.json(world.toString());
+                } else {
                     context.status(404).result("World not found");
                 }
+            }
+            catch (JSONException e){
+                context.status(404).result("World not found");
+            }
         });
         server.get("/commands/dump", context -> {
             System.out.println(world.toString());
             // Instead of printing, send the response as JSON
             context.result(world.toString());
         });
+
+
+    };
+
+    public void handlePostRequests(Javalin server,World world){
         server.post("/robot/{name}", context -> {
             JsonHelper json = new JsonHelper();
             context.contentType("application/json");
@@ -92,6 +86,24 @@ public class webServer {
             context.json(response);
 
         });
+    }
+
+    public void startServer(){
+        Javalin server = Javalin.create() // the javalin instance represents the web application
+                .start(7000);
+        World.writeConfig(1);
+        World.getConfig();
+        world = new World();
+        world.setMaxWorldSpace();
+        handlePostRequests(server, world);
+        handleGetRequests(server, world);
+
+    }
+    public static void main(String[] args) {
+        webServer server = new webServer();
+        server.startServer();
+
+
 
     }
 
