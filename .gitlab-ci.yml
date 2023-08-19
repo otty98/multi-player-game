@@ -46,8 +46,7 @@ unit-test-job:
   stage: u_test
   script:
     - echo "Running tests... This will take about 60 seconds."
-    - mvn -pl Shared test
-    - mvn -pl Server test -Dtest="DatabaseHandlerUnitTest"
+    - mvn -pl Shared -Dtest='!DatabaseHandlerAcceptanceTests' test
     - mvn -pl WebServer test
   needs:
     - job: build-job

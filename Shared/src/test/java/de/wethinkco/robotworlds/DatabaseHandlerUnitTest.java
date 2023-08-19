@@ -23,7 +23,7 @@ class DatabaseHandlerUnitTest {
     @BeforeEach
     public void createConnection(){
         try{
-            this.connection = DriverManager.getConnection("jdbc:sqlite:worlddb.db");
+            this.connection = DriverManager.getConnection("jdbc:sqlite:../worlddb.db");
         }
         catch (SQLException e){
             System.out.println(e.getMessage());
@@ -55,7 +55,7 @@ class DatabaseHandlerUnitTest {
 
     @Test
     public void readDataTest(){
-        DatabaseHandler b = new DatabaseHandler("world1", "jdbc:sqlite:worlddb.db");
+        DatabaseHandler b = new DatabaseHandler("world1", "jdbc:sqlite:../worlddb.db");
         JSONObject data = b.getRestoreData();
         assertEquals( 2, data.getInt("size"));
         JSONArray listObstacles = data.getJSONArray("obstacles");
@@ -77,7 +77,7 @@ class DatabaseHandlerUnitTest {
         //Create a world that will have the list of 2 obstacles
 
         //Creating a database handler that will create a world called testWord based on the above world object.
-        DatabaseHandler b = new DatabaseHandler("testWorld", 1, list, "jdbc:sqlite:worlddb.db" );
+        DatabaseHandler b = new DatabaseHandler("testWorld", 1, list, "jdbc:sqlite:../worlddb.db" );
 
         //accessing create data method to read the worlds details and create new rows in our database
 
@@ -101,7 +101,7 @@ class DatabaseHandlerUnitTest {
 
     @Test
     public void testEmptyDatabase() {
-        DatabaseHandler b = new DatabaseHandler("nonExistentWorld", "jdbc:sqlite:worlddb.db");
+        DatabaseHandler b = new DatabaseHandler("nonExistentWorld", "jdbc:sqlite:../worlddb.db");
         JSONObject data = b.getRestoreData();
         assertTrue(data.isEmpty());
         b.closeConnection();
@@ -109,7 +109,7 @@ class DatabaseHandlerUnitTest {
 
     @Test
     public void testCloseConnection() {
-        DatabaseHandler b = new DatabaseHandler("world1", "jdbc:sqlite:worlddb.db");
+        DatabaseHandler b = new DatabaseHandler("world1", "jdbc:sqlite:../worlddb.db");
         b.closeConnection();
         // Add assertions to verify that the connection is closed
     }

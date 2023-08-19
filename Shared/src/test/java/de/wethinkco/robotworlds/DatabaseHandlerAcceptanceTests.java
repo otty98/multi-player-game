@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 class DatabaseHandlerAcceptanceTests {
-    private static final String DISK_DB_URL = "jdbc:sqlite:worlddb.db"; // Modify this URL
+    private static final String DISK_DB_URL = "jdbc:sqlite:../worlddb.db"; // Modify this URL
 
 
     @Test
@@ -56,7 +56,7 @@ class DatabaseHandlerAcceptanceTests {
             statement1.executeUpdate();
         }
         catch (SQLException e){
-            e.printStackTrace();}
+            System.out.println(e.getMessage());}
     }
 
     @Test
