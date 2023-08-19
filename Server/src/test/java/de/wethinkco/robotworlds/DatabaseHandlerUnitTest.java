@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds;
 
+import de.wethinkco.robotworlds.database.DatabaseHandler;
 import de.wethinkco.robotworlds.protocol.world.*;
 import org.json.JSONArray;
 import org.json.JSONObject;

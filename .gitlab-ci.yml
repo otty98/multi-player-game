@@ -48,6 +48,7 @@ unit-test-job:
     - echo "Running tests... This will take about 60 seconds."
     - mvn -pl Shared test
     - mvn -pl Server test -Dtest="DatabaseHandlerUnitTest"
+    - mvn -pl WebServer test
   needs:
     - job: build-job
       artifacts: true

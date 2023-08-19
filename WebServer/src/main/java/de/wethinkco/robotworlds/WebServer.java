@@ -1,5 +1,6 @@
 package de.wethinkco.robotworlds;
 
+import de.wethinkco.robotworlds.database.DatabaseHandler;
 import de.wethinkco.robotworlds.helpers.JsonHelper;
 import de.wethinkco.robotworlds.protocol.RequestMessage;
 import de.wethinkco.robotworlds.protocol.ResponseMessage;
@@ -12,40 +13,57 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-public class webServer {
+/**
+ * The type Web server.
+ */
+public class WebServer {
 
-    private static World world;
+    private World world;
+    /**
+     * The Server.
+     */
+    Javalin server;
+    private String DISK_DB_URL;
     private static String clientUsername;
+    private String location;
 
-    public webServer(){
+    /**
+     * Instantiates a new Web server.
+     */
+    public WebServer(String location){
+        this.server = Javalin.create();
+        this.location = location;
+        handleGetRequests();
+        handlePostRequests();
     }
 
-    public void handleGetRequests(Javalin server, World world){
+    /**
+     * Handle get requests.
+     */
+    public void handleGetRequests(){
+
         server.get("/world/", context -> {
             context.contentType("application/json");
-            System.out.println(world.toString());
+            System.out.println("Received request for current world");
+            System.out.println("RESPONSE: "+world.toString());
             context.json(world.toString());
 
-
         });
-//        getServerInputs();
+
         server.get("/world/{worldName}", context -> {
             String worldName = context.pathParam("worldName");
 
 
-            System.out.println("Received request for world: " + worldName);
-//                String DISK_DB_URL = "jdbc:sqlite:/Server/worlddb.db";
-            String DISK_DB_URL = "jdbc:sqlite:worlddb.db";
-//                String DISK_DB_URL = "jdbc:sqlite:" + ClassLoader.getSystemResource("Server/worlddb.db").getFile();
+            System.out.println("Received REQUEST for world: " + worldName);
+
             try {
                 DatabaseHandler databaseHandler = new DatabaseHandler(worldName, DISK_DB_URL);
 
                 JSONObject worldData = databaseHandler.getRestoreData();
-//                System.out.println(worldData);
-                world.handleData(worldData);
+                world.handleData(worldData, location);
                 if (worldData != null) {
                     context.contentType("application/json");
-                    System.out.println(world.toString());
+                    System.out.println("RESPONSE: "+world.toString());
                     context.json(world.toString());
                 } else {
                     context.status(404).result("World not found");
@@ -64,7 +82,10 @@ public class webServer {
 
     };
 
-    public void handlePostRequests(Javalin server,World world){
+    /**
+     * Handle post requests.
+     */
+    public void handlePostRequests(){
         server.post("/robot/{name}", context -> {
             JsonHelper json = new JsonHelper();
             context.contentType("application/json");
@@ -77,36 +98,59 @@ public class webServer {
             command.put("arguments", argument);
             command.put("robot", robotName );
             RequestMessage requestMessage =json.JsonToRequestMessage(command.toString());
-            System.out.println(requestMessage.getClass());
             Robot robot = world.getRobotByName(robotName);
             ResponseMessage responseMessage = requestMessage.execute(robot, world);
-            System.out.println("before mapping: "+ responseMessage);
             String response = json.ResponseMessageToJson(responseMessage);
-            System.out.println("after mapping: "+ response);
             context.json(response);
 
         });
     }
 
+    /**
+     * Create world.
+     */
+    public void createWorld(String location){
+        World.writeConfig(location, 1);
+        World.getConfig(location);
+        this.world = new World();
+    }
+
+    /**
+     * Stop server.
+     */
+    public void stopServer(){
+        this.server.stop();
+    }
+
+    /**
+     * Start server.
+     */
     public void startServer(){
-        Javalin server = Javalin.create() // the javalin instance represents the web application
-                .start(7000);
-        World.writeConfig(1);
-        World.getConfig();
-        world = new World();
-        world.setMaxWorldSpace();
-        handlePostRequests(server, world);
-        handleGetRequests(server, world);
+        Javalin object=this.server.start(7000);
 
     }
+
+    public boolean isRunning(){
+        return server.jettyServer().started;
+
+    }
+    public void setDISK_DB_URL(String url){
+        this.DISK_DB_URL = url;
+    }
+
+    /**
+     * The entry point of application.
+     *
+     * @param args the input arguments
+     */
     public static void main(String[] args) {
-        webServer server = new webServer();
+
+        WebServer server = new WebServer("Configuration.json");
         server.startServer();
 
-
+//        server.setDISK_DB_URL("jdbc:sqlite:worlddb.db");
+//        server.startServer();
+//        server.createWorld("Configuration.json");
 
     }
-
-
-
 }

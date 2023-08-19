@@ -11,6 +11,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Paths;
@@ -44,6 +45,7 @@ public class World {
     //this constructor creates a default world with size 1 and no obstacles;
     public World() {
         this.obstacles = new ArrayList<>();
+        setMaxWorldSpace();
 //        this.random = new Random();
     }
 
@@ -63,7 +65,7 @@ public class World {
         return this.height;
     }
 
-    public void handleData(JSONObject data) {
+    public void handleData(JSONObject data, String location) {
 
         int worldSize = data.getInt("size");
 
@@ -85,25 +87,25 @@ public class World {
                     break;
             }
         }
-        updateWorldSpecs(worldSize, obstacleList);
+        updateWorldSpecs(worldSize, obstacleList, location);
     }
 
-    public void updateWorldSpecs(int worldSize, List<IObstacle> obstacles){
-        writeConfig(worldSize);
+    public void updateWorldSpecs(int worldSize, List<IObstacle> obstacles, String location){
+        writeConfig(location,worldSize);
         setHeightAndWidth(worldSize);
-        getConfig();
+        getConfig(location);
         setObstacles(obstacles);
         setMaxWorldSpace();
 
         System.out.println("World successfully restored.");
     }
 
-    public static ServerConfig getConfig() {
-        try {
+    public static ServerConfig getConfig(String location) {
+
+            try {
             ObjectMapper mapper = new ObjectMapper();
             mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
-
-            ServerConfig serverConfig = mapper.readValue(Paths.get("Configuration.json").toFile(), ServerConfig.class);
+            ServerConfig serverConfig = mapper.readValue(Paths.get(location).toFile(), ServerConfig.class);
             System.out.println("World Size= "+serverConfig.getGridSize()+"\nVisibility= "+ serverConfig.getRobotVisionField());
             return serverConfig;
         } catch (Exception ex) {
@@ -117,12 +119,12 @@ public class World {
         this.width = worldSize;
     }
 
-    public static void writeConfig(int worldSize){
+    public static void writeConfig(String location, int worldSize){
         //Writing config file
 
         try{
 
-            FileWriter file = new FileWriter("Configuration.json");
+            FileWriter file = new FileWriter(location);
             file.write("{\n" +
                     "  \"gridSize\": {\n" +
                     "    \"height\": "+worldSize +",\n" +
@@ -232,35 +234,7 @@ public class World {
 
         System.out.println("Maximum positions: "+maxSpace);
     }
-//    public void setHeightAndWidth(int worldSize){
-//        //Writing config file
-//        width = worldSize;
-//        height = worldSize;
-//        int visibility;
-//        if (worldSize == 1){
-//            visibility = 1;
-//        }else {
-//            visibility = worldSize/2;
-//        }
-//        RobotVisionField robotVisionField = new RobotVisionField(visibility);
-//        GridSize gridSize = new GridSize(worldSize,worldSize);
-//        try{
-//
-//            FileWriter file = new FileWriter("Configuration.json");
-//            file.write("{\n" +
-//                    "  \"gridSize\": {\n" +
-//                    "    \"height\": "+worldSize +",\n" +
-//                    "    \"width\": "+worldSize +"\n" +
-//                    "  },\n" +
-//                    "  \"robotVisionField\": {\n" +
-//                    "    \"visibility\":"+worldSize +"\n" +
-//                    "  }\n" +
-//                    "}");
-//            file.close();}
-//        catch (IOException e){
-//            System.out.println("Invalid format for height");
-//        }
-//    }
+
 
     public int getMaxSpace() {
         return maxSpace;
@@ -308,15 +282,31 @@ public class World {
         maxSpace -=1;
         connectedRobots.add(newRobot);
     }
+    public JSONArray getObstaclesAsJson(){
+        JSONArray allObstacles = new JSONArray();
+        for(IObstacle eachObstacle:obstacles){
+            JSONObject oneObstacle= new JSONObject();
+            oneObstacle.put("posX", eachObstacle.getBottomLeftX());
+            oneObstacle.put("posY", eachObstacle.getBottomLeftY());
+            if(eachObstacle instanceof PitObstacle){
+                oneObstacle.put("type", "pit");
+            } else if (eachObstacle instanceof SquareObstacle) {
+                oneObstacle.put("type", "obstacle");
 
-
+            }
+//            else if (eachObstacle instanceof MineObstacle) { //need to add mines
+//                oneObstacle.put("type", "mine");
+//
+//            }
+            allObstacles.put(oneObstacle);
+        }
+        return allObstacles;
+    }
 
     @Override
     public String toString() {
-        return "{\"size\":2," +
-                "\"obstacles\":[{\"pos_y\":1,\"pos_x\":0,\"type\":\"obstacle\"}," +
-                "{\"pos_y\":1,\"pos_x\":1,\"type\":\"pit\"}," +
-                "{\"pos_y\":2,\"pos_x\":1,\"type\":\"mine\"}]}";
+        return "{\"size\":"+getHeight()+"," +
+                "\"obstacles\":"+getObstaclesAsJson()+"}";
     }
 
     public List<Robot> getRobots() {

@@ -1,43 +1,74 @@
 package de.wethinkco.robotworlds;
 
-import io.javalin.Javalin;
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WebServerTest {
-    private Javalin server;
+    ;
+
+    private final String location = new File(System.getProperty("user.dir")).getParent()+"/Configuration.json";
+    private final WebServer server = new WebServer(location);
 
     @BeforeEach
-    public void setUp() {
-        this.server = Javalin.create();
-        this.server.get("/hello", context -> context.result("Hello, world!"));
-        this.server.start(7000);
+    public void setUp()  {
+        server.setDISK_DB_URL("jdbc:sqlite:../worlddb.db");
+        this.server.createWorld(location);
+
     }
 
-    @AfterEach
-    public void tearDown() {
-        this.server.stop();
+
+
+    @Test
+    @DisplayName("GET /world")
+    public void testGetCurrentWorld() {
+        server.startServer();
+        HttpResponse<String> response = Unirest.get("http://localhost:7000/world").asString();
+        assertEquals(200, response.getStatus());
+        assertEquals("{\"size\":1,\"obstacles\":[]}", response.getBody());
+        this.server.stopServer();
     }
 
     @Test
-    @DisplayName("GET /hello")
-    public void shouldGetHelloWorld() {
-        HttpResponse<String> response = Unirest.get("http://localhost:7000/hello").asString();
+    @DisplayName("GET /world/{worldName}")
+    public void testGetSavedWorld() {
+        server.startServer();
+        HttpResponse<String> response = Unirest.get("http://localhost:7000/world/world1").asString();
         assertEquals(200, response.getStatus());
-        assertEquals("Hello, world!", response.getBody());
+        assertEquals("{\"size\":2,\"obstacles\":[" +
+                "{\"posX\":0,\"posY\":1,\"type\":\"obstacle\"}," +
+                "{\"posX\":1,\"posY\":1,\"type\":\"pit\"}]}", response.getBody());
+        this.server.stopServer();
     }
 
     @Test
-    @DisplayName("POST /hello")
-    public void shouldPostHelloWorld(){
-        HttpResponse<String> response = Unirest.post("http://localhost:7000/hello").asString();
+    @DisplayName("POST /robot/{robotName}")
+    public void shouldPostHelloWorld() throws InterruptedException {
+        server.startServer();
+        Thread.sleep(5000);
+        HttpResponse<String> response = Unirest.post("http://localhost:7000/robot/hal").body("{command:launch, arguments:sniper}").asString();
         assertEquals(200, response.getStatus());
-        assertEquals("Hello, world!", response.getBody());
+        assertEquals("{\"type\":\"success\"," +
+                "\"result\":\"OK\"," +
+                "\"data\":{\"shield\":10," +
+                          "\"visibility\":1," +
+                          "\"position\":[0,0],\"shots\":1," +
+                          "\"direction\":\"NORTH\"," +
+                          "\"status\":\"NORMAL\"}," +
+                "\"state\":{\"type\":\"sniper\"," +
+                            "\"robotName\":\"hal\"," +
+                            "\"position\":[0,0]," +
+                            "\"direction\":\"NORTH\"," +
+                            "\"shields\":10,\"shots\":1," +
+                            "\"status\":\"NORMAL\",\"max_SHOTS\":1," +
+                            "\"obstacles\":[{\"x\":0,\"y\":0}]}}", response.getBody());
+        this.server.stopServer();
     }
 }

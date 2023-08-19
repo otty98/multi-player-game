@@ -1,12 +1,13 @@
-package de.wethinkco.robotworlds;
+package de.wethinkco.robotworlds.database;
 
+import de.wethinkco.robotworlds.database.IDatabase;
 import de.wethinkco.robotworlds.protocol.world.*;
 import org.json.JSONObject;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-class DatabaseHandler implements IDatabase {
+public class DatabaseHandler implements IDatabase {
     String worldName;
     int worldSize;
 
@@ -16,7 +17,7 @@ class DatabaseHandler implements IDatabase {
     public Connection connection1;
 
 
-    DatabaseHandler(String worldName, String DISK_DB_URL){
+    public DatabaseHandler(String worldName, String DISK_DB_URL){
         this.worldName = worldName;
         try (final Connection connection = DriverManager.getConnection(DISK_DB_URL)) {
             this.connection1 = connection;
@@ -35,7 +36,7 @@ class DatabaseHandler implements IDatabase {
             jsonobject data = new jsonobject();
      * @param obstacles get the worlds obstacles
      */
-    DatabaseHandler(String worldName, int worldSize, List<IObstacle> obstacles, String DISK_DB_URL){
+    public DatabaseHandler(String worldName, int worldSize, List<IObstacle> obstacles, String DISK_DB_URL){
         this.worldSize = worldSize;
         this.obstacles = obstacles;
         // uses WorldDBConnect to connect to the database and perform database operations
@@ -134,9 +135,9 @@ class DatabaseHandler implements IDatabase {
 
             statement.close();
         } catch (SQLException e) {
+            e.printStackTrace();
             System.out.println(worldName + " Not Found");
         }
-        System.out.println(worldData);
         this.restoreData = worldData;
     }
 

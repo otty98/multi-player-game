@@ -1,18 +1,12 @@
 package de.wethinkco.robotworlds;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import de.wethinkco.robotworlds.database.DatabaseHandler;
 import de.wethinkco.robotworlds.protocol.world.*;
-import de.wethinkco.robotworlds.protocol.world.PitObstacle;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import picocli.CommandLine;
-import java.io.FileWriter;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.file.Paths;
 import java.util.*;
 
 
@@ -116,7 +110,7 @@ public class Server implements Runnable {
                                 String world_name = saveCommand[1];
 
                                 DatabaseHandler data = new DatabaseHandler(world_name,"jdbc:sqlite:worlddb.db");
-                                world.handleData(data.getRestoreData());
+                                world.handleData(data.getRestoreData(), "Configuration.json");
                             }
                             else{
                                 System.out.println("Please enter a name to save the world. eg 'RESTORE'");
@@ -163,8 +157,8 @@ public class Server implements Runnable {
             this.serverSocket = new ServerSocket(PORT);
             System.out.println("Server running on port "+ PORT);
             // Listen for connections (clients to connect) on port 1234.
-            World.writeConfig(worldSize);
-            World.getConfig();
+            World.writeConfig("Configuration.json",worldSize);
+            World.getConfig("Configuration.json");
             world = new World(worldSize, pitsOn, obstaclePos );
             world.setMaxWorldSpace();
             getServerInputs();
