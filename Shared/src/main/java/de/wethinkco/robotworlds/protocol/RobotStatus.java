@@ -1,7 +1,7 @@
 package de.wethinkco.robotworlds.protocol;
 
 public enum RobotStatus {
-    RELOAD, REPAIR, NORMAL, DEAD
+    RELOAD, REPAIR, NORMAL, DEAD, SETMINE
 
 /**
  *     RELOAD - the robot is reloading weapons

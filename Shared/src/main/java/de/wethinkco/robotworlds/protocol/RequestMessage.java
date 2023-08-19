@@ -15,6 +15,7 @@ import java.util.List;
         property = "command"
 )
 @JsonSubTypes({
+        @JsonSubTypes.Type(value = MineRequestMessage.class, name = "mine"),
         @JsonSubTypes.Type(value = BackRequestMessage.class, name = "back"),
         @JsonSubTypes.Type(value = FireRequestMessage.class, name = "fire"),
         @JsonSubTypes.Type(value = ForwardRequestMessage.class, name = "forward"),

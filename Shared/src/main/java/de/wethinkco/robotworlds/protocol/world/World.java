@@ -65,6 +65,10 @@ public class World {
         return this.height;
     }
 
+    public void addObstacle(IObstacle obstacle){
+        obstacles.add(obstacle);
+    }
+
     public void handleData(JSONObject data, String location) {
 
         int worldSize = data.getInt("size");
@@ -374,7 +378,8 @@ public class World {
                     updatePositionAfterObstacleBlocked(target, obstacle);
                     if(obstacle instanceof SquareObstacle){
                     return NewPositionResponse.OBSTACLE_BLOCKED;}
-                    else return NewPositionResponse.PIT;
+                    else if(obstacle instanceof PitObstacle) return NewPositionResponse.PIT;
+                    else return NewPositionResponse.MINE;
                 }
             } catch (RuntimeException e){
                 return NewPositionResponse.INVALID_MOVEMENT;
