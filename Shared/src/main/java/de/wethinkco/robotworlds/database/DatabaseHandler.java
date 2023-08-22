@@ -49,13 +49,10 @@ public class DatabaseHandler implements IDatabase {
             else{
                 System.out.println(worldName +" already exists, please select another name.");
             }
-
-
         }
         catch (SQLException e){
             e.printStackTrace();
         }
-
     }
 
 
@@ -72,7 +69,6 @@ public class DatabaseHandler implements IDatabase {
             String query = "SELECT COUNT(*) AS count FROM worlds WHERE name = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(query);
             preparedStatement.setString(1, world_name);
-
             ResultSet resultSet = preparedStatement.executeQuery();
 
             if (resultSet.next()){
@@ -85,22 +81,7 @@ public class DatabaseHandler implements IDatabase {
         return  exists;
     }
 
-    public static void main(String[] args) {
 
-//        World world = new World(new ArrayList<>());
-//        DatabaseHandler b = new DatabaseHandler("world1", world, "restore", "jdbc:sqlite:Server/worlddb.db");
-//        System.out.println(world.getObstacles().size());
-//        DatabaseHandler b  = new DatabaseHandler("testWorld", new World(), "restore");
-
-        for(int x =10; x <= 20;x++){
-            if(x==13){
-                continue;
-            }
-            System.out.println(x);
-        }
-
-
-    }
 
     @Override
     public void readData(Connection connection) {
@@ -129,9 +110,8 @@ public class DatabaseHandler implements IDatabase {
                 eachObstacle.put("pos_y", rs2.getInt("pos_y"));
                 eachObstacle.put("type", rs2.getString("type_id"));
                 row.add(eachObstacle);
-                worldData.put("obstacles", row);
-
             }
+            worldData.put("obstacles", row);
 
             statement.close();
         } catch (SQLException e) {
@@ -180,10 +160,9 @@ public class DatabaseHandler implements IDatabase {
                         insertObstacleStmt.setString(4, "obstacle");
                     }
 
-                    // Must implement mineObstacle
-//                    else if(obstacle instanceof MineObstacle){
-//                        insertObstacleStmt.setString(4, "mine");
-//                    }
+                    else if(obstacle instanceof MineObstacle){
+                        insertObstacleStmt.setString(4, "mine");
+                    }
                     insertObstacleStmt.executeUpdate();
                 }
 

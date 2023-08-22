@@ -33,6 +33,8 @@ public class WebServer {
     public WebServer(String location){
         this.server = Javalin.create();
         this.location = location;
+        setDISK_DB_URL("jdbc:sqlite:worlddb.db");
+        createWorld(location);
         handleGetRequests();
         handlePostRequests();
     }
@@ -87,24 +89,25 @@ public class WebServer {
      */
     public void handlePostRequests(){
         server.post("/robot/{name}", context -> {
-            JsonHelper json = new JsonHelper();
-            context.contentType("application/json");
-            String robotName = context.pathParam("name");
-            String body = context.body();
-            JSONObject command = new JSONObject(body);
-            String arguments =command.getString("arguments");
-            List<Object> argument = new ArrayList<>();
-            argument.add(arguments);
-            command.put("arguments", argument);
-            command.put("robot", robotName );
-            RequestMessage requestMessage =json.JsonToRequestMessage(command.toString());
-            Robot robot = world.getRobotByName(robotName);
-            ResponseMessage responseMessage = requestMessage.execute(robot, world);
-            String response = json.ResponseMessageToJson(responseMessage);
-            context.json(response);
+                JsonHelper json = new JsonHelper();
+                context.contentType("application/json");
+                String robotName = context.pathParam("name");
+                String body = context.body();
+                JSONObject command = new JSONObject(body);
+                String arguments = command.getString("arguments");
+                List<Object> argument = new ArrayList<>();
+                argument.add(arguments);
+                command.put("arguments", argument);
+                command.put("robot", robotName );
+                RequestMessage requestMessage = json.JsonToRequestMessage(command.toString());
+                Robot robot = world.getRobotByName(robotName);
+                ResponseMessage responseMessage = requestMessage.execute(robot, world);
+                String response = json.ResponseMessageToJson(responseMessage);
+                context.json(response);
 
         });
     }
+
 
     /**
      * Create world.

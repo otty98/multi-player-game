@@ -11,7 +11,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Paths;
@@ -70,7 +69,7 @@ public class World {
     }
 
     public void handleData(JSONObject data, String location) {
-
+        System.out.println("From"+ data);
         int worldSize = data.getInt("size");
 
         JSONArray obstacles = data.getJSONArray("obstacles");
@@ -80,6 +79,8 @@ public class World {
             JSONObject oneObstacle = (JSONObject) eachObstacle;
             switch (oneObstacle.getString("type").toLowerCase()) {
                 case "mine":
+                    obstacle = new MineObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
+                    obstacleList.add(obstacle);
                     break;
                 case "obstacle":
                     obstacle = new SquareObstacle(oneObstacle.getInt("pos_x"), oneObstacle.getInt("pos_y"));
@@ -298,10 +299,10 @@ public class World {
                 oneObstacle.put("type", "obstacle");
 
             }
-//            else if (eachObstacle instanceof MineObstacle) { //need to add mines
-//                oneObstacle.put("type", "mine");
-//
-//            }
+            else if (eachObstacle instanceof MineObstacle) { //need to add mines
+                oneObstacle.put("type", "mine");
+
+            }
             allObstacles.put(oneObstacle);
         }
         return allObstacles;
