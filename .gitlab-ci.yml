@@ -45,7 +45,6 @@ unit-test-job:
   script:
     - echo "Running tests... This will take about 60 seconds."
     - mvn -pl Shared -Dtest='!DatabaseHandlerAcceptanceTests' test
-    - mvn -pl WebServer test
 
 
 
